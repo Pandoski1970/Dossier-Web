@@ -3,179 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0c0e">
-  <meta name="description" content="DOSSIER — Un archivio investigativo digitale. Casi, cronologie, mappe e connessioni in un'unica esperienza editoriale.">
-  <title>DOSSIER — Ogni caso lascia una traccia</title>
-  <link rel="icon" type="image/png" href="assets/dossier-icon.png">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="Dossier — archivio investigativo digitale. Esplora casi, fascicoli, mappe e cronologie.">
+  <title>DOSSIER — Archivio investigativo</title>
+  <link rel="icon" href="assets/dossier-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="header">
-    <a class="brand" href="#top" aria-label="Dossier, homepage">
-      <img src="assets/dossier-icon.png" alt="" class="brand-icon">
-      <span>DOSSIER<span class="red">.</span></span>
-    </a>
-    <button class="menu-button" id="menuButton" aria-label="Apri menu" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a href="#archivio">Archivio</a><a href="#strumenti">Strumenti</a><a href="#approccio">Approccio</a>
-      <a class="nav-button" href="#scopri">Scopri Dossier <b>↗</b></a>
-    </nav>
-  </header>
+<header class="site-header">
+  <a class="wordmark" href="#inizio"><img src="assets/dossier-icon.png" alt=""><span>DOSSIER<span class="accent">.</span></span></a>
+  <button class="menu-toggle" aria-label="Apri menu" aria-expanded="false"><i></i><i></i></button>
+  <nav class="navigation">
+    <a href="#esperienza">Esperienza</a><a href="#strumenti">Strumenti</a><a href="#schermate">Schermate</a>
+    <a class="nav-cta" href="#scopri">Scopri Dossier <span>↗</span></a>
+  </nav>
+</header>
 
-  <main id="top">
-    <section class="hero shell">
-      <div class="hero-text reveal">
-        <div class="eyebrow"><i></i> DIGITAL CASE ARCHIVE <span>•</span> EDIZIONE 001</div>
-        <p class="overline">NON È SOLO MEMORIA.</p>
-        <h1>Ogni caso<br>lascia una <em>traccia.</em></h1>
-        <p class="intro">Un archivio investigativo da esplorare. Storie da ricostruire. Connessioni da portare alla luce.</p>
-        <p class="body-copy">DOSSIER organizza casi, informazioni e strumenti di analisi in un'esperienza editoriale pensata per osservare i dettagli e seguire i fatti.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#archivio">Entra nell'archivio <span>↗</span></a>
-          <a class="quiet-link" href="#strumenti">Esplora gli strumenti <span>↓</span></a>
-        </div>
-        <div class="hero-meta"><span>RICERCA · DOCUMENTAZIONE · ANALISI</span><span>01 / 05</span></div>
-      </div>
-
-      <div class="hero-visual reveal" aria-label="Composizione grafica di un fascicolo Dossier">
-        <div class="visual-top"><span>ARCHIVE / CASE FILE</span><span class="status"><i></i> SYSTEM ACTIVE</span></div>
-        <div class="case-paper">
-          <div class="paper-head"><span>UFFICIO ARCHIVIO<br>SEZIONE DOCUMENTAZIONE</span><span class="paper-no">N° 0241<br>VOL. 01</span></div>
-          <div class="paper-rule"></div>
-          <div class="paper-stamp">DOSSIER<br><b>RISERVATO</b></div>
-          <div class="paper-title">THE<br><em>UNSOLVED</em><br>RECORDS</div>
-          <div class="paper-redact r1"></div><div class="paper-redact r2"></div><div class="paper-redact r3"></div>
-          <div class="paper-bottom"><span>DOCUMENTI / CRONOLOGIE / RISCONTRI</span><span>— D</span></div>
-          <div class="paper-seal">D</div>
-        </div>
-        <div class="visual-caption"><span>FIG. 01 — IL FASCICOLO</span><span>OSSERVA. COLLEGA. COMPRENDI.</span></div>
-        <span class="vertical-note">DOSSIER / DIGITAL ARCHIVE / 2026</span>
-      </div>
-    </section>
-
-    <div class="ticker"><div class="ticker-track">
-      <span>OMICIDI</span><b>✳</b><span>CASI GIUDIZIARI</span><b>✳</b><span>MISTERI</span><b>✳</b><span>TERRORISMO</span><b>✳</b><span>CRIMINALITÀ ORGANIZZATA</span><b>✳</b><span>OMICIDI</span><b>✳</b><span>CASI GIUDIZIARI</span><b>✳</b><span>MISTERI</span><b>✳</b>
-    </div></div>
-
-
-    <section class="screens-section shell" id="anteprima">
-      <div class="section-label"><span>01 / DENTRO DOSSIER</span><span>INTERFACCIA REALE · SCREENSHOT APP</span></div>
-      <div class="section-intro screens-heading">
-        <h2>Un archivio da<br><em>esplorare.</em></h2>
-        <p>Schermate reali dell'app: panoramica dei casi, fascicoli, mappa globale, ricerca e cronologia. L'interfaccia è la protagonista.</p>
-      </div>
-      <div class="screens-gallery">
-        <figure class="screen-shot screen-main">
-          <img src="assets/screenshots/dossier-screen-1.webp" alt="Dossier: schermata principale con archivio e mappa dei casi" loading="lazy">
-          <figcaption><span>01</span><b>Panoramica</b><small>ARCHIVIO / MAPPA DEI CASI</small></figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="assets/screenshots/dossier-screen-2.webp" alt="Dossier: dettaglio di un fascicolo investigativo" loading="lazy">
-          <figcaption><span>02</span><b>Fascicolo</b><small>DETTAGLIO DEL CASO</small></figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="assets/screenshots/dossier-screen-3.webp" alt="Dossier: mappa geografica interattiva" loading="lazy">
-          <figcaption><span>03</span><b>Mappa globale</b><small>GEOGRAFIA DEI CASI</small></figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="assets/screenshots/dossier-screen-4.webp" alt="Dossier: ricerca per tipologia e casi più noti" loading="lazy">
-          <figcaption><span>04</span><b>Ricerca</b><small>CATEGORIE / RISULTATI</small></figcaption>
-        </figure>
-        <figure class="screen-shot">
-          <img src="assets/screenshots/dossier-screen-5.webp" alt="Dossier: timeline globale dei casi" loading="lazy">
-          <figcaption><span>05</span><b>Timeline</b><small>ORDINE CRONOLOGICO</small></figcaption>
-        </figure>
-      </div>
-      <p class="screens-note">Le immagini mostrano schermate dell'app fornite per questa presentazione.</p>
-    </section>
-
-    <section class="section shell" id="archivio">
-      <div class="section-label"><span>01 / L'ARCHIVIO</span><span>UN PUNTO DI ACCESSO, MOLTE PROSPETTIVE</span></div>
-      <div class="section-intro">
-        <h2>Non solo storie.<br><em>Un sistema di ricerca.</em></h2>
-        <p>Un archivio consultabile per attraversare casi, categorie, luoghi e periodi. Ogni dettaglio è un possibile punto di partenza.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card card-large">
-          <div class="card-label"><span>ARCHIVIO GENERALE</span><span>A—01</span></div>
-          <div class="counter">241<span>+</span></div>
-          <h3>Fascicoli da esplorare</h3>
-          <p>Un catalogo organizzato per categorie e informazioni correlate, da consultare e approfondire.</p>
-          <div class="chips"><span>CASI</span><span>PERSONE</span><span>LUOGHI</span><span>PERIODI</span></div>
-          <div class="card-foot"><span>CASE INDEX</span><span>↗</span></div>
-        </article>
-        <article class="feature-card">
-          <div class="card-label"><span>RICERCA</span><span>A—02</span></div>
-          <div class="search-ui"><span>⌕</span><span>cerca nel dossier...</span><kbd>⌘ K</kbd></div>
-          <div class="search-line"><i></i><div><b>Ricerca full-text</b><small>Titoli · Sintesi · Fonti · Tag</small></div></div>
-          <div class="search-line"><i class="muted"></i><div><b>Ricerca contestuale</b><small>Categorie · Periodi · Regioni</small></div></div>
-          <div class="card-foot"><span>RICERCA STRUTTURATA</span><span>↗</span></div>
-        </article>
-        <article class="feature-card map-card">
-          <div class="card-label"><span>GEOGRAFIA DEI CASI</span><span>A—03</span></div>
-          <div class="map-visual">
-            <div class="map-lines"></div>
-            <svg viewBox="0 0 420 180" role="img" aria-label="Mappa astratta con collegamenti"><path d="M18 112 L60 82 96 92 130 55 170 70 204 30 244 48 278 22 312 54 350 42 402 72 M22 152 L68 128 105 144 150 112 192 128 232 94 274 110 315 82 360 102 410 90"/><path class="route" d="M60 82 Q115 10 204 30 T312 54 T350 42"/><circle cx="60" cy="82" r="4"/><circle cx="204" cy="30" r="4"/><circle cx="312" cy="54" r="4"/><circle cx="350" cy="42" r="4"/></svg>
-            <span class="map-tag">GEO / LAYER 01</span><span class="map-coord">51°30'26"N</span>
-          </div>
-          <h3>Una prospettiva geografica</h3><p>Mappe e livelli per osservare la distribuzione dei casi nello spazio.</p>
-          <div class="card-foot"><span>MAPPE & LAYER</span><span>↗</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section class="manifesto">
-      <div class="shell manifesto-inner">
-        <div class="section-label"><span>03 / IL PRINCIPIO</span><span>OSSERVARE PRIMA DI CONCLUDERE</span></div>
-        <p>I dettagli non sono rumore.<br><em>Sono il punto di partenza.</em></p>
-        <div class="manifesto-foot"><span>DOCUMENTARE. COLLEGARE. COMPRENDERE.</span><span class="stamp">FACTS<br>OVER<br>FICTION</span></div>
-      </div>
-    </section>
-
-    <section class="section shell" id="strumenti">
-      <div class="section-label"><span>04 / GLI STRUMENTI</span><span>OLTRE LA CONSULTAZIONE</span></div>
-      <div class="section-intro">
-        <h2>Leggi i fatti.<br><em>Segui le connessioni.</em></h2>
-        <p>Strumenti integrati per passare dalla singola informazione a una visione più ampia del caso.</p>
-      </div>
-      <div class="tools-list">
-        <article class="tool"><span class="tool-index">01</span><span class="tool-symbol">⌘</span><div><h3>Grafo delle connessioni</h3><p>Esplora relazioni tra persone, luoghi, categorie, periodi e tag.</p></div><span class="tool-type">INTERACTIVE GRAPH</span><b>↗</b></article>
-        <article class="tool"><span class="tool-index">02</span><span class="tool-symbol">◷</span><div><h3>Cronologia globale</h3><p>Osserva eventi e sequenze temporali per ricostruire il contesto.</p></div><span class="tool-type">TIMELINE</span><b>↗</b></article>
-        <article class="tool"><span class="tool-index">03</span><span class="tool-symbol">▥</span><div><h3>Statistiche e flussi</h3><p>Leggi distribuzioni, categorie ed esiti attraverso visualizzazioni.</p></div><span class="tool-type">ANALYTICS</span><b>↗</b></article>
-        <article class="tool"><span class="tool-index">04</span><span class="tool-symbol">▤</span><div><h3>Fascicoli e annotazioni</h3><p>Approfondisci i casi e organizza le tue note di consultazione.</p></div><span class="tool-type">CASE FILES</span><b>↗</b></article>
-        <article class="tool"><span class="tool-index">05</span><span class="tool-symbol">♫</span><div><h3>Lettura vocale</h3><p>Ascolta i contenuti con i controlli di riproduzione disponibili.</p></div><span class="tool-type">AUDIO READER</span><b>↗</b></article>
-      </div>
-    </section>
-
-    <section class="approach" id="approccio">
-      <div class="shell approach-grid">
-        <div><div class="section-label"><span>05 / INTEGRITÀ</span><span>IL CONTESTO CONTA</span></div><h2>Distinguere<br>i fatti dalle <em>ipotesi.</em></h2></div>
-        <div class="approach-copy">
-          <p>La documentazione richiede contesto. Fatti confermati, elementi di cronaca, dichiarazioni e ipotesi devono essere letti con attenzione e non confusi tra loro.</p>
-          <div class="legend">
-            <div><i class="confirmed"></i><b>Fatti confermati</b><small>Informazioni supportate da riscontri</small></div>
-            <div><i class="reported"></i><b>Elementi di cronaca</b><small>Informazioni riportate dalle fonti</small></div>
-            <div><i class="statement"></i><b>Dichiarazioni</b><small>Attribuite ai rispettivi soggetti</small></div>
-            <div><i class="hypothesis"></i><b>Ipotesi</b><small>Da valutare, non da confondere con i fatti</small></div>
-          </div>
+<main id="inizio">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="live-dot"></span> ARCHIVIO INVESTIGATIVO DIGITALE <span class="eyebrow-id">N° 001</span></div>
+      <p class="hero-kicker">OSSERVA I DETTAGLI.</p>
+      <h1>Ogni caso<br>ha una <em>storia.</em></h1>
+      <p class="hero-lead">Un archivio digitale per esplorare casi, ricostruire cronologie e seguire le connessioni tra i fatti.</p>
+      <div class="hero-actions"><a class="button button-red" href="#esperienza">Esplora Dossier <span>↗</span></a><a class="text-link" href="#schermate">Guarda l'app <span>↓</span></a></div>
+      <div class="hero-foot"><span>CASI · MAPPE · CRONOLOGIE · CONNESSIONI</span><span>01 / 04</span></div>
+    </div>
+    <div class="hero-art" aria-label="Fascicolo grafico Dossier">
+      <div class="art-top"><span>CASE ARCHIVE / DIGITAL EDITION</span><span>CONFIDENTIAL</span></div>
+      <div class="folder">
+        <div class="folder-tab">DOSSIER / ARCHIVIO</div>
+        <div class="folder-content">
+          <div class="folder-meta"><span>UFFICIO DOCUMENTAZIONE</span><span>VOL. 01 — 2026</span></div>
+          <div class="folder-rule"></div>
+          <div class="folder-stamp">CASE<br><b>FILE</b></div>
+          <div class="folder-title">THE<br><em>TRUTH</em><br>IS IN<br>THE DETAILS.</div>
+          <div class="redaction redaction-a"></div><div class="redaction redaction-b"></div>
+          <div class="folder-bottom"><span>DOCUMENTI / RISCONTRI / CONTESTO</span><span>— D</span></div>
+          <div class="folder-seal">D</div>
         </div>
       </div>
-    </section>
+      <div class="art-bottom"><span>FIG. 01 — IL FASCICOLO</span><span>ARCHIVE SERIES</span></div>
+    </div>
+  </section>
 
-    <section class="closing shell" id="scopri">
-      <div class="closing-panel">
-        <img src="assets/dossier-icon.png" alt="Icona dell'app Dossier" class="closing-icon">
-        <div class="closing-copy"><div class="eyebrow">DOSSIER / DIGITAL CASE ARCHIVE</div><h2>La ricerca<br><em>continua.</em></h2><p>Un archivio, molte prospettive. Scopri l'approccio Dossier alla documentazione investigativa.</p><span class="availability">LINK DI DISTRIBUZIONE DA CONFIGURARE</span></div>
-        <div class="closing-mark">END OF<br>PREVIEW<br><b>— D</b></div>
+  <div class="ticker"><div class="ticker-inner"><span>OMICIDI</span><b>✳</b><span>MISTERI</span><b>✳</b><span>CASI GIUDIZIARI</span><b>✳</b><span>TERRORISMO</span><b>✳</b><span>CRIMINALITÀ ORGANIZZATA</span><b>✳</b><span>OMICIDI</span><b>✳</b><span>MISTERI</span><b>✳</b><span>CASI GIUDIZIARI</span></div></div>
+
+  <section class="section wrap" id="esperienza">
+    <div class="section-head"><span>01 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
+    <div class="intro-grid"><h2>La complessità<br>messa <em>a fuoco.</em></h2><p>Dossier riunisce informazioni e strumenti di consultazione in un'interfaccia pensata per orientarsi tra casi, luoghi, persone e periodi.</p></div>
+    <div class="overview-grid">
+      <article class="overview-card stat-card">
+        <div class="card-top"><span>IL CATALOGO</span><span>01—A</span></div>
+        <div class="stat-number">241</div><h3>Fascicoli in archivio</h3><p>Un catalogo di casi da consultare, filtrare e approfondire.</p>
+        <div class="mini-tags"><span>CASI</span><span>CATEGORIE</span><span>LUOGHI</span></div>
+      </article>
+      <article class="overview-card">
+        <div class="card-top"><span>STATO DEI CASI</span><span>02—A</span></div>
+        <div class="status-pair"><div><strong class="red-text">73</strong><span>IRRISOLTI</span></div><div><strong class="green-text">168</strong><span>RISOLTI</span></div></div>
+        <div class="status-bars"><i></i><i></i></div>
+        <p>Una lettura immediata dello stato dei fascicoli presenti nel catalogo.</p>
+      </article>
+      <article class="overview-card map-card">
+        <div class="card-top"><span>GEOGRAFIA</span><span>03—A</span></div>
+        <div class="map-graphic"><div class="map-grid"></div><svg viewBox="0 0 360 150" aria-hidden="true"><path d="M4 105 43 82 76 94 112 51 143 68 177 27 212 49 245 19 281 50 317 37 357 67M12 139 58 119 94 133 137 104 177 119 216 86 257 102 298 75 346 96"/><path class="route" d="M43 82Q105 4 177 27T281 50T317 37"/><circle cx="43" cy="82" r="4"/><circle cx="177" cy="27" r="4"/><circle cx="281" cy="50" r="4"/><circle cx="317" cy="37" r="4"/></svg><span>GLOBAL CASE MAP</span></div>
+        <h3>Mappe dei casi</h3><p>Esplora la dimensione geografica delle vicende documentate.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="statement-band"><div class="wrap statement-inner"><div class="section-head"><span>02 / IL METODO</span><span>DOCUMENTARE CON ATTENZIONE</span></div><p>Prima i fatti.<br><em>Poi le connessioni.</em></p><div class="statement-foot"><span>OSSERVARE · CONTESTUALIZZARE · APPROFONDIRE</span><span class="round-seal">FACTS<br>OVER<br>FICTION</span></div></div></section>
+
+  <section class="section wrap" id="strumenti">
+    <div class="section-head"><span>03 / GLI STRUMENTI</span><span>OLTRE LA SINGOLA NOTIZIA</span></div>
+    <div class="intro-grid"><h2>Esplora il quadro<br><em>completo.</em></h2><p>Ogni strumento offre un diverso modo di leggere il catalogo e mettere in relazione le informazioni.</p></div>
+    <div class="tool-list">
+      <article class="tool-row"><span class="tool-number">01</span><span class="tool-icon">⌘</span><div><h3>Connessioni</h3><p>Un grafo interattivo per esplorare relazioni tra elementi dei casi.</p></div><span class="tool-label">NETWORK GRAPH</span><b>↗</b></article>
+      <article class="tool-row"><span class="tool-number">02</span><span class="tool-icon">◷</span><div><h3>Timeline globale</h3><p>Eventi e casi disposti in ordine cronologico.</p></div><span class="tool-label">CHRONOLOGY</span><b>↗</b></article>
+      <article class="tool-row"><span class="tool-number">03</span><span class="tool-icon">◎</span><div><h3>Mappe</h3><p>Una prospettiva geografica sui casi e sui luoghi collegati.</p></div><span class="tool-label">CASE MAPPING</span><b>↗</b></article>
+      <article class="tool-row"><span class="tool-number">04</span><span class="tool-icon">⌕</span><div><h3>Ricerca e filtri</h3><p>Trova contenuti attraverso categorie e criteri di consultazione.</p></div><span class="tool-label">DISCOVERY</span><b>↗</b></article>
+      <article class="tool-row"><span class="tool-number">05</span><span class="tool-icon">▤</span><div><h3>Fascicoli</h3><p>Consulta dettagli, dati, persone e fonti associati ai singoli casi.</p></div><span class="tool-label">CASE FILES</span><b>↗</b></article>
+    </div>
+  </section>
+
+  <section class="screens-section" id="schermate">
+    <div class="wrap">
+      <div class="section-head"><span>04 / DENTRO DOSSIER</span><span>INTERFACCIA REALE DELL'APP</span></div>
+      <div class="intro-grid"><h2>Il progetto,<br><em>da vicino.</em></h2><p>Una selezione di schermate reali: dalla panoramica ai fascicoli, dalla mappa globale alla ricerca e alla timeline.</p></div>
+      <div class="screen-grid">
+        <figure class="screen screen-feature"><img src="assets/screenshots/dossier-screen-1.webp" alt="Schermata principale di Dossier con catalogo e mappa" loading="lazy"><figcaption><span>01</span><div><b>Panoramica</b><small>HOME / ARCHIVIO</small></div></figcaption></figure>
+        <figure class="screen"><img src="assets/screenshots/dossier-screen-2.webp" alt="Dettaglio del fascicolo di un caso" loading="lazy"><figcaption><span>02</span><div><b>Fascicolo</b><small>CASE DETAIL</small></div></figcaption></figure>
+        <figure class="screen"><img src="assets/screenshots/dossier-screen-3.webp" alt="Mappa globale interattiva dei casi" loading="lazy"><figcaption><span>03</span><div><b>Mappa</b><small>GLOBAL MAP</small></div></figcaption></figure>
+        <figure class="screen"><img src="assets/screenshots/dossier-screen-4.webp" alt="Ricerca e categorie nell'app Dossier" loading="lazy"><figcaption><span>04</span><div><b>Ricerca</b><small>DISCOVERY</small></div></figcaption></figure>
+        <figure class="screen"><img src="assets/screenshots/dossier-screen-5.webp" alt="Timeline cronologica globale nell'app Dossier" loading="lazy"><figcaption><span>05</span><div><b>Timeline</b><small>CHRONOLOGY</small></div></figcaption></figure>
       </div>
-    </section>
-  </main>
+      <p class="gallery-note">Schermate originali dell'app Dossier, fornite per la presentazione del progetto.</p>
+    </div>
+  </section>
 
-  <footer class="footer shell"><a class="brand" href="#top"><img src="assets/dossier-icon.png" alt="" class="brand-icon"><span>DOSSIER<span class="red">.</span></span></a><span>UN ARCHIVIO INVESTIGATIVO DIGITALE</span><span>© 2026 DOSSIER</span><a href="#top">TORNA SU ↑</a></footer>
-  <script src="script.js"></script>
-</body>
-</html>
+  <section class="principles wrap">
+    <div class="section-head"><span>05 / PRINCIPI</span><span>IL CONTESTO È PARTE DELLA STORIA</span></div>
+    <div class="principle-grid"><h2>Leggere con<br><em>consapevolezza.</em></h2><div><p>La documentazione di un caso richiede attenzione al contesto e alla natura delle informazioni. Fatti, resoconti, dichiarazioni e ipotesi non sono la stessa cosa.</p><div class="legend"><span><i class="fact"></i>Fatti documentati</span><span><i class="report"></i>Resoconti</span><span><i class="quote"></i>Dichiarazioni</span><span><i class="hypo"></i>Ipotesi</span></div></div></div>
+  </section>
+
+  <section class="final-cta wrap" id="scopri"><div class="cta-box"><img src="assets/dossier-icon.png" alt="Icona Dossier"><div><span class="eyebrow">DOSSIER / DIGITAL CASE ARCHIVE</span><h2>La ricerca<br><em>continua.</em></h2><p>Esplora il progetto e scopri un nuovo modo di consultare un archivio investigativo digitale.</p><small>LINK DI DISTRIBUZIONE NON ANCORA CONFIGURATO</small></div><span class="cta-index">END OF<br>PREVIEW<br><b>— D</b></span></div></section>
+</main>
+
+<footer class="site-footer wrap"><a class="wordmark" href="#inizio"><img src="assets/dossier-icon.png" alt=""><span>DOSSIER<span class="accent">.</span></span></a><span>ARCHIVIO INVESTIGATIVO DIGITALE</span><span>© 2026 DOSSIER</span><a href="#inizio">TORNA SU ↑</a></footer>
+<script src="script.js"></script>
+</body></html>

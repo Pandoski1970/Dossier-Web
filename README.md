@@ -1,19 +1,16 @@
 # DOSSIER — Sito ufficiale
 
-Landing page statica, responsive, in HTML/CSS/JavaScript puro.
+Landing page statica responsive per GitHub Pages.
 
-## Pubblicazione su GitHub Pages
-1. Carica il contenuto di questa cartella nella root del repository `Dossier-Web` (non la cartella esterna).
-2. Sovrascrivi `index.html`, `styles.css`, `script.js` e `README.md`.
-3. Mantieni `assets/dossier-icon.png`.
-4. In Settings → Pages verifica `Deploy from a branch`, `main`, `/(root)`.
+## File
+- `index.html` — struttura e contenuti
+- `styles.css` — identità visiva e layout responsive
+- `script.js` — menu mobile e animazioni leggere
+- `assets/dossier-icon.png` — icona originale
+- `assets/screenshots/` — cinque schermate originali dell'app, ottimizzate in WebP
 
-## Personalizzazioni ancora da completare
-- Aggiungere screenshot reali dell'app nelle sezioni prodotto.
-- Inserire il link App Store quando sarà disponibile.
-- Configurare eventuali contatti e privacy policy ufficiali.
+## Pubblicazione
+Caricare il contenuto di questa cartella nella root del repository `Dossier-Web`, mantenendo la struttura `assets/`. GitHub Pages deve pubblicare da `main` e `/(root)`.
 
-I numeri e le funzionalità riportati devono essere verificati rispetto alla versione effettivamente distribuita prima della pubblicazione.
-
-## Screenshot reali
-La cartella `assets/screenshots/` contiene cinque schermate originali dell'app, ottimizzate in WebP e mostrate nella galleria della landing page.
+## Note
+Il link di distribuzione non è stato inventato: la sezione finale segnala che deve essere configurato quando sarà disponibile.
