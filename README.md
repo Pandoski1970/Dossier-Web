@@ -1,37 +1,19 @@
 # DOSSIER — Sito ufficiale
 
-Landing page statica e responsive per Dossier, costruita sulla base del progetto SwiftUI originale.
+Landing page statica, responsive, in HTML/CSS/JavaScript puro.
 
-## Avvio locale
+## Pubblicazione su GitHub Pages
+1. Carica il contenuto di questa cartella nella root del repository `Dossier-Web` (non la cartella esterna).
+2. Sovrascrivi `index.html`, `styles.css`, `script.js` e `README.md`.
+3. Mantieni `assets/dossier-icon.png`.
+4. In Settings → Pages verifica `Deploy from a branch`, `main`, `/(root)`.
 
-```bash
-python3 -m http.server 8000
-```
+## Personalizzazioni ancora da completare
+- Aggiungere screenshot reali dell'app nelle sezioni prodotto.
+- Inserire il link App Store quando sarà disponibile.
+- Configurare eventuali contatti e privacy policy ufficiali.
 
-Apri http://localhost:8000.
+I numeri e le funzionalità riportati devono essere verificati rispetto alla versione effettivamente distribuita prima della pubblicazione.
 
-## Pubblicazione con GitHub Pages
-
-Il workflow in `.github/workflows/pages.yml` pubblica automaticamente il contenuto del repository quando viene eseguito un push sul branch `main`.
-
-Nel repository GitHub abilita **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-
-## Design system verificato nel progetto iOS
-
-I token sono ripresi da `Dossier/Design/Theme.swift`:
-
-- Background: `#0E0E10`
-- Surface: `#1A1A1E`
-- Surface raised: `#24242A`
-- Ink: `#EDE6D6`
-- Ink dim: `#9A9488`
-- Hairline: `#33333A`
-- Accent crimson: `#C8102E`
-- Display font: DM Serif Display
-- Typewriter font: Special Elite
-
-L'icona in `assets/dossier-icon.png` è estratta da `AppIconNoir` del progetto originale.
-
-## Nota sui link di distribuzione
-
-Il link App Store non è configurato perché non è stato trovato un URL pubblico verificato nel progetto. Non vengono inseriti link o contatti inventati.
+## Screenshot reali
+La cartella `assets/screenshots/` contiene cinque schermate originali dell'app, ottimizzate in WebP e mostrate nella galleria della landing page.
