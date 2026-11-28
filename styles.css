@@ -168,3 +168,96 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .navigation a.is-active{color:var(--paper)}
 .navigation a.is-active:after{right:0}
 .screen.image-unavailable:after{content:"ANTEPRIMA NON DISPONIBILE";display:block;padding:18px;color:var(--muted);font:8px var(--mono);letter-spacing:1px}
+
+
+/* Interactive previews — restrained motion, editorial surfaces, mobile-first dialog. */
+.interactive-card,.tool-row-action{cursor:pointer}
+.interactive-card:focus-visible,.tool-row-action:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+.interactive-card:before{
+  content:"APRI ANTEPRIMA ↗";position:absolute;right:20px;bottom:18px;
+  color:var(--red);font:9px var(--mono);letter-spacing:1.4px;opacity:.0;
+  transform:translateY(5px);transition:opacity .25s,transform .25s
+}
+.interactive-card:hover:before,.interactive-card:focus-visible:before{opacity:1;transform:translateY(0)}
+.tool-row-action:after{content:"APRI ↗";margin-left:auto;color:var(--red);font:9px var(--mono);letter-spacing:1px;opacity:0;transition:opacity .2s}
+.tool-row-action:hover:after,.tool-row-action:focus-visible:after{opacity:1}
+.dialog-backdrop{
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  padding:22px;background:#050507d9;backdrop-filter:blur(13px);
+  animation:backdrop-in .25s ease both
+}
+.dialog-backdrop[hidden]{display:none}
+.detail-dialog{
+  position:relative;width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;
+  padding:clamp(25px,5vw,54px);color:var(--paper);
+  border:1px solid #71636a66;border-radius:5px;
+  background:
+    linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+    radial-gradient(ellipse at 100% 0,#3a202a55,transparent 55%),
+    #151519;
+  background-size:38px 100%,auto,auto;
+  box-shadow:0 35px 110px #000c,inset 0 1px #ffffff12;
+  animation:dialog-in .38s cubic-bezier(.2,.8,.2,1) both;
+  scrollbar-color:#51434a #151519
+}
+.dialog-close{
+  position:absolute;right:18px;top:16px;width:42px;height:42px;border:1px solid #ffffff26;
+  border-radius:50%;background:#ffffff08;color:var(--paper);font-size:27px;line-height:1;
+  cursor:pointer;transition:background .2s,transform .2s
+}
+.dialog-close:hover{background:#d3133b2b;transform:rotate(90deg)}
+.dialog-kicker,.dialog-section-label{display:flex;justify-content:space-between;gap:16px;color:#a49a8e;font:9px var(--mono);letter-spacing:1.7px}
+.dialog-kicker{padding-right:48px}
+.detail-dialog h2{margin:26px 0 12px;font:600 clamp(43px,8vw,72px)/.98 "Playfair Display",serif;letter-spacing:-2px}
+.detail-dialog h2 .accent{color:var(--red)}
+.dialog-intro{max-width:560px;color:#b8b0a4;font-size:14px;line-height:1.8}
+.dialog-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0 34px}
+.dialog-stats>div{padding:18px 16px;border:1px solid #ffffff19;background:#ffffff06}
+.dialog-stats strong{display:block;font:600 clamp(33px,6vw,48px)/1 "Playfair Display",serif}
+.dialog-stats span{display:block;margin-top:9px;color:#a49a8e;font:9px var(--mono);letter-spacing:1.2px}
+.dialog-section-label{padding:13px 0;border-top:1px solid #ffffff2a;border-bottom:1px solid #ffffff19}
+.case-preview-list{display:grid}
+.case-preview{display:grid;grid-template-columns:94px 1fr auto;gap:15px;align-items:center;padding:17px 0;border-bottom:1px solid #ffffff16}
+.case-year{color:var(--red);font:9px var(--mono);letter-spacing:1px}
+.case-preview h3{margin:0 0 5px;font:600 17px "Playfair Display",serif}
+.case-preview p{margin:0;color:#a49a8e;font-size:11px}
+.case-status{font:8px var(--mono);letter-spacing:1px;white-space:nowrap}
+.case-status.resolved{color:var(--green)}.case-status.unresolved{color:var(--red)}
+.dialog-footnote{margin:22px 0 0;color:#8e877d;font-size:10px;line-height:1.7}
+.map-detail-art{position:relative;overflow:hidden;margin:25px 0 15px;border:1px solid #ffffff20;background:radial-gradient(ellipse at center,#202b2e,#101316 72%);aspect-ratio:2.2}
+.map-detail-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:30px 30px}
+.map-detail-art svg{position:absolute;inset:5%;width:90%;height:90%}
+.map-detail-art .continent{fill:#74766d22;stroke:#a59c8c77;stroke-width:1.2}
+.map-route-line{fill:none;stroke:#d3133b;stroke-width:2;stroke-dasharray:6 6;animation:route-dash 15s linear infinite}
+.map-pins circle{fill:var(--red);stroke:#f1eadc;stroke-width:2;filter:drop-shadow(0 0 7px #d3133b88);animation:pin-pulse 2.5s ease-in-out infinite}
+.map-pins circle:nth-child(2){animation-delay:.4s}.map-pins circle:nth-child(3){animation-delay:.8s}.map-pins circle:nth-child(4){animation-delay:1.2s}
+.map-detail-caption{position:absolute;bottom:12px;left:15px;color:#a49a8e;font:8px var(--mono);letter-spacing:1.5px}
+.map-legend{display:flex;flex-wrap:wrap;gap:18px;margin:15px 0 28px;color:#b6aea2;font:9px var(--mono);letter-spacing:.7px}
+.map-legend span{display:flex;align-items:center;gap:7px}.map-legend i{width:7px;height:7px;border-radius:50%}
+.legend-red{background:var(--red)}.legend-green{background:var(--green)}.legend-blue{background:#6296bb}
+.place-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#ffffff1a;border:1px solid #ffffff1a}
+.place-grid>div{padding:16px;background:#17181c}
+.place-grid b{display:block;font:600 17px "Playfair Display",serif}
+.place-grid span{display:block;margin-top:5px;color:#a49a8e;font-size:10px;line-height:1.5}
+body.dialog-open{overflow:hidden}
+@keyframes backdrop-in{from{opacity:0}to{opacity:1}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes route-dash{to{stroke-dashoffset:-180}}
+@keyframes pin-pulse{0%,100%{opacity:1}50%{opacity:.55}}
+@media(max-width:600px){
+  .dialog-backdrop{padding:9px;align-items:end}
+  .detail-dialog{max-height:91vh;padding:26px 19px 24px}
+  .dialog-stats{gap:6px}.dialog-stats>div{padding:14px 10px}
+  .dialog-stats span{font-size:7px;letter-spacing:.6px}
+  .case-preview{grid-template-columns:1fr auto;gap:7px;padding:15px 0}
+  .case-year{grid-column:1/-1}
+  .case-preview h3{font-size:15px}
+  .case-preview p{font-size:10px}
+  .case-status{font-size:7px}
+  .map-detail-art{aspect-ratio:1.35}
+  .map-legend{gap:10px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dialog-backdrop,.detail-dialog,.map-route-line,.map-pins circle{animation:none!important}
+  .interactive-card,.tool-row-action,.dialog-close{transition:none!important}
+}

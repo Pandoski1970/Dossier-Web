@@ -56,7 +56,7 @@
     <div class="section-head"><span>01 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
     <div class="intro-grid"><h2>La complessità<br>messa <em>a fuoco.</em></h2><p>Dossier riunisce informazioni e strumenti di consultazione in un'interfaccia pensata per orientarsi tra casi, luoghi, persone e periodi.</p></div>
     <div class="overview-grid">
-      <article class="overview-card stat-card">
+      <article class="overview-card stat-card interactive-card" data-open-dialog="catalog-dialog" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Apri un’anteprima dei fascicoli e delle statistiche">
         <div class="card-top"><span>IL CATALOGO</span><span>01—A</span></div>
         <div class="stat-number">241</div><h3>Fascicoli in archivio</h3><p>Un catalogo di casi da consultare, filtrare e approfondire.</p>
         <div class="mini-tags"><span>CASI</span><span>CATEGORIE</span><span>LUOGHI</span></div>
@@ -67,7 +67,7 @@
         <div class="status-bars"><i></i><i></i></div>
         <p>Una lettura immediata dello stato dei fascicoli presenti nel catalogo.</p>
       </article>
-      <article class="overview-card map-card">
+      <article class="overview-card map-card interactive-card" data-open-dialog="map-dialog" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Apri la mappa interattiva dei casi">
         <div class="card-top"><span>GEOGRAFIA</span><span>03—A</span></div>
         <div class="map-graphic"><div class="map-grid"></div><svg viewBox="0 0 360 150" aria-hidden="true"><path d="M4 105 43 82 76 94 112 51 143 68 177 27 212 49 245 19 281 50 317 37 357 67M12 139 58 119 94 133 137 104 177 119 216 86 257 102 298 75 346 96"/><path class="route" d="M43 82Q105 4 177 27T281 50T317 37"/><circle cx="43" cy="82" r="4"/><circle cx="177" cy="27" r="4"/><circle cx="281" cy="50" r="4"/><circle cx="317" cy="37" r="4"/></svg><span>GLOBAL CASE MAP</span></div>
         <h3>Mappe dei casi</h3><p>Esplora la dimensione geografica delle vicende documentate.</p>
@@ -83,9 +83,9 @@
     <div class="tool-list">
       <article class="tool-row"><span class="tool-number">01</span><span class="tool-icon">⌘</span><div><h3>Connessioni</h3><p>Un grafo interattivo per esplorare relazioni tra elementi dei casi.</p></div><span class="tool-label">NETWORK GRAPH</span><b>↗</b></article>
       <article class="tool-row"><span class="tool-number">02</span><span class="tool-icon">◷</span><div><h3>Timeline globale</h3><p>Eventi e casi disposti in ordine cronologico.</p></div><span class="tool-label">CHRONOLOGY</span><b>↗</b></article>
-      <article class="tool-row"><span class="tool-number">03</span><span class="tool-icon">◎</span><div><h3>Mappe</h3><p>Una prospettiva geografica sui casi e sui luoghi collegati.</p></div><span class="tool-label">CASE MAPPING</span><b>↗</b></article>
+      <article class="tool-row tool-row-action" data-open-dialog="map-dialog" tabindex="0" role="button" aria-haspopup="dialog"><span class="tool-number">03</span><span class="tool-icon">◎</span><div><h3>Mappe</h3><p>Una prospettiva geografica sui casi e sui luoghi collegati.</p></div><span class="tool-label">CASE MAPPING</span><b>↗</b></article>
       <article class="tool-row"><span class="tool-number">04</span><span class="tool-icon">⌕</span><div><h3>Ricerca e filtri</h3><p>Trova contenuti attraverso categorie e criteri di consultazione.</p></div><span class="tool-label">DISCOVERY</span><b>↗</b></article>
-      <article class="tool-row"><span class="tool-number">05</span><span class="tool-icon">▤</span><div><h3>Fascicoli</h3><p>Consulta dettagli, dati, persone e fonti associati ai singoli casi.</p></div><span class="tool-label">CASE FILES</span><b>↗</b></article>
+      <article class="tool-row tool-row-action" data-open-dialog="catalog-dialog" tabindex="0" role="button" aria-haspopup="dialog"><span class="tool-number">05</span><span class="tool-icon">▤</span><div><h3>Fascicoli</h3><p>Consulta dettagli, dati, persone e fonti associati ai singoli casi.</p></div><span class="tool-label">CASE FILES</span><b>↗</b></article>
     </div>
   </section>
 
@@ -110,6 +110,57 @@
   </section>
 
   <section class="final-cta wrap" id="scopri"><div class="cta-box"><img src="assets/dossier-icon.png" alt="Icona Dossier"><div><span class="eyebrow">DOSSIER / DIGITAL CASE ARCHIVE</span><h2>La ricerca<br><em>continua.</em></h2><p>Esplora il progetto e scopri un nuovo modo di consultare un archivio investigativo digitale.</p><small>LINK DI DISTRIBUZIONE NON ANCORA CONFIGURATO</small></div><span class="cta-index">END OF<br>PREVIEW<br><b>— D</b></span></div></section>
+
+  <!-- Interactive previews: content examples are drawn from the app screenshots and catalog summary. -->
+  <div class="dialog-backdrop" id="catalog-dialog" hidden>
+    <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="catalog-title" tabindex="-1">
+      <button class="dialog-close" type="button" aria-label="Chiudi">×</button>
+      <div class="dialog-kicker">DOSSIER / CASE ARCHIVE <span>01—A</span></div>
+      <h2 id="catalog-title">I fascicoli<span class="accent">.</span></h2>
+      <p class="dialog-intro">Un'anteprima del catalogo: casi, contesto e stato investigativo raccolti in schede consultabili.</p>
+      <div class="dialog-stats">
+        <div><strong>241</strong><span>CASI IN ARCHIVIO</span></div>
+        <div><strong class="red-text">73</strong><span>IRRISOLTI</span></div>
+        <div><strong class="green-text">168</strong><span>RISOLTI</span></div>
+      </div>
+      <div class="dialog-section-label"><span>FASCICOLI IN EVIDENZA</span><span>SELEZIONE</span></div>
+      <div class="case-preview-list">
+        <article class="case-preview"><span class="case-year">1968 · USA</span><div><h3>Assassinio di Martin Luther King</h3><p>Memphis, Tennessee · Omicidi</p></div><span class="case-status resolved">RISOLTO</span></article>
+        <article class="case-preview"><span class="case-year">1968 · ITALIA</span><div><h3>Il Mostro di Firenze</h3><p>Provincia di Firenze · Serial killer</p></div><span class="case-status unresolved">IRRISOLTO</span></article>
+        <article class="case-preview"><span class="case-year">1992 · ITALIA</span><div><h3>Strage di Capaci</h3><p>Capaci, Palermo · Criminalità organizzata</p></div><span class="case-status resolved">RISOLTO</span></article>
+        <article class="case-preview"><span class="case-year">1978 · ITALIA</span><div><h3>Rapimento e omicidio di Aldo Moro</h3><p>Roma · Terrorismo</p></div><span class="case-status resolved">RISOLTO</span></article>
+      </div>
+      <p class="dialog-footnote">Anteprima di alcuni casi presenti nell'app. I conteggi riprendono le statistiche mostrate nella schermata principale.</p>
+    </section>
+  </div>
+
+  <div class="dialog-backdrop" id="map-dialog" hidden>
+    <section class="detail-dialog map-dialog" role="dialog" aria-modal="true" aria-labelledby="map-title" tabindex="-1">
+      <button class="dialog-close" type="button" aria-label="Chiudi">×</button>
+      <div class="dialog-kicker">DOSSIER / GEOGRAPHIC INDEX <span>03—A</span></div>
+      <h2 id="map-title">Mappa dei casi<span class="accent">.</span></h2>
+      <p class="dialog-intro">Una vista d'insieme per leggere i luoghi associati ai fascicoli. La mappa qui sotto è una rappresentazione grafica, non una cartografia navigabile.</p>
+      <div class="map-detail-art">
+        <div class="map-detail-grid"></div>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Illustrazione schematica di una mappa con punti di interesse">
+          <path class="continent" d="M70 82l38-32 62 9 28 28-15 30-38 7-20 39-43-10-23-34zM270 70l44-28 65 6 38 29-10 43-45 12-16 43-50-7-28-44zM440 68l55-24 74 17 54 45-22 39-49 7-34 48-56-14-28-50zM520 210l39-21 44 18 10 34-43 17-43-20z"/>
+          <path class="map-route-line" d="M140 122Q235 12 335 113T520 118T590 228"/>
+          <g class="map-pins"><circle cx="140" cy="122" r="8"/><circle cx="335" cy="113" r="8"/><circle cx="520" cy="118" r="8"/><circle cx="590" cy="228" r="8"/></g>
+        </svg>
+        <span class="map-detail-caption">CASE LOCATIONS / SCHEMATIC VIEW</span>
+      </div>
+      <div class="map-legend"><span><i class="legend-red"></i>Fascicolo irrisolto</span><span><i class="legend-green"></i>Fascicolo risolto</span><span><i class="legend-blue"></i>Luogo / riferimento</span></div>
+      <div class="dialog-section-label"><span>LUOGHI NEI FASCICOLI IN EVIDENZA</span><span>ITALIA · USA</span></div>
+      <div class="place-grid">
+        <div><b>Memphis</b><span>Assassinio di Martin Luther King</span></div>
+        <div><b>Firenze</b><span>Il Mostro di Firenze</span></div>
+        <div><b>Capaci</b><span>Strage di Capaci</span></div>
+        <div><b>Roma</b><span>Rapimento e omicidio di Aldo Moro</span></div>
+      </div>
+      <p class="dialog-footnote">I luoghi elencati sono riferimenti dei casi mostrati. Non viene presentata una distribuzione geografica quantitativa non verificata.</p>
+    </section>
+  </div>
+
 </main>
 
 <footer class="site-footer wrap"><a class="wordmark" href="#inizio"><img src="assets/dossier-icon.png" alt=""><span>DOSSIER<span class="accent">.</span></span></a><span>ARCHIVIO INVESTIGATIVO DIGITALE</span><span>© 2026 DOSSIER</span><a href="#inizio">TORNA SU ↑</a></footer>
