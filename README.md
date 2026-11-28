@@ -17,3 +17,6 @@ Il link di distribuzione non è stato inventato: la sezione finale segnala che d
 
 ## Direzione grafica Atelier
 Secondo passaggio di art direction: gerarchia tipografica editoriale, superfici più materiche, contrasti calibrati, microinterazioni discrete, stati di navigazione attiva e focus accessibili. I contenuti e gli screenshot originali restano invariati.
+
+## Interactive Archive upgrade
+Aggiunti ricerca testuale e filtri di stato per i quattro casi in evidenza, selezione dei fascicoli e selezione sincronizzata tra punti e luoghi nella mappa schematica. I dati restano limitati ai casi e alle statistiche già dichiarati nell'interfaccia; la mappa non dichiara coordinate geografiche reali.

@@ -90,3 +90,69 @@ document.querySelectorAll('.screen img').forEach(img=>{
     }
   });
 })();
+
+
+// Interactive archive filters and synchronized map pins/place selectors.
+(() => {
+  const cards = [...document.querySelectorAll('[data-case-card]')];
+  const search = document.getElementById('case-search');
+  const filters = [...document.querySelectorAll('[data-case-filter]')];
+  const count = document.getElementById('case-result-count');
+  const empty = document.getElementById('case-empty');
+  const selection = document.getElementById('case-selection');
+  let activeFilter = 'all';
+
+  const updateCases = () => {
+    const query = (search?.value || '').trim().toLocaleLowerCase('it');
+    let visible = 0;
+    cards.forEach(card => {
+      const matchesStatus = activeFilter === 'all' || card.dataset.status === activeFilter;
+      const matchesText = !query || card.dataset.search.includes(query);
+      const show = matchesStatus && matchesText;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (count) count.textContent = `${visible} ${visible === 1 ? 'RISULTATO' : 'RISULTATI'}`;
+    if (empty) empty.hidden = visible !== 0;
+  };
+  search?.addEventListener('input', updateCases);
+  filters.forEach(button => button.addEventListener('click', () => {
+    activeFilter = button.dataset.caseFilter;
+    filters.forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    updateCases();
+  }));
+  cards.forEach(card => card.addEventListener('click', () => {
+    cards.forEach(item => item.classList.toggle('selected', item === card));
+    const title = card.querySelector('h3')?.textContent || 'Fascicolo';
+    const location = card.querySelector('p')?.textContent || '';
+    if (selection) selection.textContent = `${title} — ${location}`;
+  }));
+
+  const mapCases = {
+    memphis: ['Memphis', 'Assassinio di Martin Luther King', '1968 · USA · Omicidi'],
+    firenze: ['Firenze', 'Il Mostro di Firenze', '1968 · Italia · Serial killer'],
+    capaci: ['Capaci', 'Strage di Capaci', '1992 · Italia · Criminalità organizzata'],
+    roma: ['Roma', 'Rapimento e omicidio di Aldo Moro', '1978 · Italia · Terrorismo']
+  };
+  const mapSelection = document.getElementById('map-selection');
+  const choosePlace = key => {
+    const item = mapCases[key];
+    if (!item) return;
+    document.querySelectorAll('[data-map-pin]').forEach(pin => pin.classList.toggle('selected', pin.dataset.mapPin === key));
+    document.querySelectorAll('[data-map-place]').forEach(place => place.classList.toggle('selected', place.dataset.mapPlace === key));
+    if (mapSelection) mapSelection.innerHTML = `<strong>${item[0]}</strong><span>${item[1]}</span><small>${item[2]}</small>`;
+  };
+  document.querySelectorAll('[data-map-pin]').forEach(pin => {
+    pin.addEventListener('click', () => choosePlace(pin.dataset.mapPin));
+    pin.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choosePlace(pin.dataset.mapPin); }
+    });
+  });
+  document.querySelectorAll('[data-map-place]').forEach(place => {
+    place.addEventListener('click', () => choosePlace(place.dataset.mapPlace));
+  });
+})();

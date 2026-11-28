@@ -123,13 +123,31 @@
         <div><strong class="red-text">73</strong><span>IRRISOLTI</span></div>
         <div><strong class="green-text">168</strong><span>RISOLTI</span></div>
       </div>
-      <div class="dialog-section-label"><span>FASCICOLI IN EVIDENZA</span><span>SELEZIONE</span></div>
-      <div class="case-preview-list">
-        <article class="case-preview"><span class="case-year">1968 · USA</span><div><h3>Assassinio di Martin Luther King</h3><p>Memphis, Tennessee · Omicidi</p></div><span class="case-status resolved">RISOLTO</span></article>
-        <article class="case-preview"><span class="case-year">1968 · ITALIA</span><div><h3>Il Mostro di Firenze</h3><p>Provincia di Firenze · Serial killer</p></div><span class="case-status unresolved">IRRISOLTO</span></article>
-        <article class="case-preview"><span class="case-year">1992 · ITALIA</span><div><h3>Strage di Capaci</h3><p>Capaci, Palermo · Criminalità organizzata</p></div><span class="case-status resolved">RISOLTO</span></article>
-        <article class="case-preview"><span class="case-year">1978 · ITALIA</span><div><h3>Rapimento e omicidio di Aldo Moro</h3><p>Roma · Terrorismo</p></div><span class="case-status resolved">RISOLTO</span></article>
+      <div class="dialog-section-label"><span>FASCICOLI IN EVIDENZA</span><span id="case-result-count">4 RISULTATI</span></div>
+      <div class="case-controls">
+        <label class="case-search-wrap"><span class="sr-only">Cerca tra i fascicoli in evidenza</span><input id="case-search" type="search" placeholder="Cerca un fascicolo…" autocomplete="off"></label>
+        <div class="case-filter-row" role="group" aria-label="Filtra i fascicoli">
+          <button class="case-filter active" type="button" data-case-filter="all" aria-pressed="true">Tutti</button>
+          <button class="case-filter" type="button" data-case-filter="resolved" aria-pressed="false">Risolti</button>
+          <button class="case-filter" type="button" data-case-filter="unresolved" aria-pressed="false">Irrisolti</button>
+        </div>
       </div>
+      <div class="case-preview-list">
+        <button class="case-preview" type="button" data-case-card data-status="resolved" data-search="martin luther king memphis tennessee omicidi usa 1968">
+          <span class="case-year">1968 · USA</span><span class="case-main"><h3>Assassinio di Martin Luther King</h3><p>Memphis, Tennessee · Omicidi</p></span><span class="case-status resolved">RISOLTO</span>
+        </button>
+        <button class="case-preview" type="button" data-case-card data-status="unresolved" data-search="mostro firenze provincia serial killer italia 1968">
+          <span class="case-year">1968 · ITALIA</span><span class="case-main"><h3>Il Mostro di Firenze</h3><p>Provincia di Firenze · Serial killer</p></span><span class="case-status unresolved">IRRISOLTO</span>
+        </button>
+        <button class="case-preview" type="button" data-case-card data-status="resolved" data-search="strage capaci palermo criminalita organizzata italia 1992">
+          <span class="case-year">1992 · ITALIA</span><span class="case-main"><h3>Strage di Capaci</h3><p>Capaci, Palermo · Criminalità organizzata</p></span><span class="case-status resolved">RISOLTO</span>
+        </button>
+        <button class="case-preview" type="button" data-case-card data-status="resolved" data-search="aldo moro roma terrorismo italia 1978">
+          <span class="case-year">1978 · ITALIA</span><span class="case-main"><h3>Rapimento e omicidio di Aldo Moro</h3><p>Roma · Terrorismo</p></span><span class="case-status resolved">RISOLTO</span>
+        </button>
+      </div>
+      <p id="case-empty" class="case-empty" hidden>Nessun fascicolo corrisponde alla ricerca.</p>
+      <div id="case-selection" class="case-selection" aria-live="polite">Seleziona un fascicolo per evidenziarlo nell'archivio.</div>
       <p class="dialog-footnote">Anteprima di alcuni casi presenti nell'app. I conteggi riprendono le statistiche mostrate nella schermata principale.</p>
     </section>
   </div>
@@ -145,18 +163,24 @@
         <svg viewBox="0 0 720 300" role="img" aria-label="Illustrazione schematica di una mappa con punti di interesse">
           <path class="continent" d="M70 82l38-32 62 9 28 28-15 30-38 7-20 39-43-10-23-34zM270 70l44-28 65 6 38 29-10 43-45 12-16 43-50-7-28-44zM440 68l55-24 74 17 54 45-22 39-49 7-34 48-56-14-28-50zM520 210l39-21 44 18 10 34-43 17-43-20z"/>
           <path class="map-route-line" d="M140 122Q235 12 335 113T520 118T590 228"/>
-          <g class="map-pins"><circle cx="140" cy="122" r="8"/><circle cx="335" cy="113" r="8"/><circle cx="520" cy="118" r="8"/><circle cx="590" cy="228" r="8"/></g>
+          <g class="map-pins">
+            <circle role="button" tabindex="0" aria-label="Memphis — Assassinio di Martin Luther King" data-map-pin="memphis" cx="140" cy="122" r="9"/>
+            <circle role="button" tabindex="0" aria-label="Firenze — Il Mostro di Firenze" data-map-pin="firenze" cx="335" cy="113" r="9"/>
+            <circle role="button" tabindex="0" aria-label="Capaci — Strage di Capaci" data-map-pin="capaci" cx="520" cy="118" r="9"/>
+            <circle role="button" tabindex="0" aria-label="Roma — Rapimento e omicidio di Aldo Moro" data-map-pin="roma" cx="590" cy="228" r="9"/>
+          </g>
         </svg>
         <span class="map-detail-caption">CASE LOCATIONS / SCHEMATIC VIEW</span>
       </div>
       <div class="map-legend"><span><i class="legend-red"></i>Fascicolo irrisolto</span><span><i class="legend-green"></i>Fascicolo risolto</span><span><i class="legend-blue"></i>Luogo / riferimento</span></div>
       <div class="dialog-section-label"><span>LUOGHI NEI FASCICOLI IN EVIDENZA</span><span>ITALIA · USA</span></div>
       <div class="place-grid">
-        <div><b>Memphis</b><span>Assassinio di Martin Luther King</span></div>
-        <div><b>Firenze</b><span>Il Mostro di Firenze</span></div>
-        <div><b>Capaci</b><span>Strage di Capaci</span></div>
-        <div><b>Roma</b><span>Rapimento e omicidio di Aldo Moro</span></div>
+        <button type="button" data-map-place="memphis"><b>Memphis</b><span>Assassinio di Martin Luther King</span></button>
+        <button type="button" data-map-place="firenze"><b>Firenze</b><span>Il Mostro di Firenze</span></button>
+        <button type="button" data-map-place="capaci"><b>Capaci</b><span>Strage di Capaci</span></button>
+        <button type="button" data-map-place="roma"><b>Roma</b><span>Rapimento e omicidio di Aldo Moro</span></button>
       </div>
+      <div id="map-selection" class="map-selection" aria-live="polite">Seleziona un punto o un luogo per consultare il fascicolo associato.</div>
       <p class="dialog-footnote">I luoghi elencati sono riferimenti dei casi mostrati. Non viene presentata una distribuzione geografica quantitativa non verificata.</p>
     </section>
   </div>
