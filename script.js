@@ -16,3 +16,23 @@ if('IntersectionObserver'in window){
   }),{threshold:.1});
   items.forEach(el=>{el.classList.add('reveal');observer.observe(el);});
 }else items.forEach(el=>el.classList.add('visible'));
+
+// Keep navigation state subtle and useful while scrolling.
+const navLinks=[...document.querySelectorAll('.navigation a[href^="#"]')];
+const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href'))).filter(Boolean);
+if('IntersectionObserver'in window && sections.length){
+  const activeObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        navLinks.forEach(link=>{
+          const active=link.getAttribute('href')==='#'+entry.target.id;
+          link.classList.toggle('is-active',active);
+        });
+      }
+    });
+  },{rootMargin:'-25% 0px -65% 0px'});
+  sections.forEach(section=>activeObserver.observe(section));
+}
+document.querySelectorAll('.screen img').forEach(img=>{
+  img.addEventListener('error',()=>{img.closest('.screen')?.classList.add('image-unavailable')},{once:true});
+});

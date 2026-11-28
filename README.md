@@ -14,3 +14,6 @@ Caricare il contenuto di questa cartella nella root del repository `Dossier-Web`
 
 ## Note
 Il link di distribuzione non è stato inventato: la sezione finale segnala che deve essere configurato quando sarà disponibile.
+
+## Direzione grafica Atelier
+Secondo passaggio di art direction: gerarchia tipografica editoriale, superfici più materiche, contrasti calibrati, microinterazioni discrete, stati di navigazione attiva e focus accessibili. I contenuti e gli screenshot originali restano invariati.
