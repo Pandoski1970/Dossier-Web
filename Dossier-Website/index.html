@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e10">
+  <meta name="description" content="DOSSIER — Un archivio investigativo per esplorare casi, prove, cronologie e connessioni.">
+  <title>DOSSIER — Archivio investigativo</title>
+  <link rel="icon" type="image/png" href="assets/dossier-icon.png">
+  <link rel="preload" href="assets/fonts/DMSerifDisplay-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/SpecialElite-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Dossier home"><span class="brand-mark">D</span><span>DOSSIER<span class="brand-dot">.</span></span></a>
+    <nav class="nav" id="nav"><a href="#archivio">Archivio</a><a href="#strumenti">Strumenti</a><a href="#metodo">Metodo</a></nav>
+    <a class="nav-cta" href="#app">SCOPRI DOSSIER <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ARCHIVIO INVESTIGATIVO DIGITALE <span class="eyebrow-line"></span> N. 001</div>
+        <h1>Ogni caso<br>lascia una <em>traccia.</em></h1>
+        <p class="hero-lead">Un archivio da esplorare. Storie da ricostruire. Connessioni da portare alla luce.</p>
+        <p class="hero-body">DOSSIER raccoglie casi reali, documentazione e strumenti di analisi in un'unica esperienza editoriale, progettata per osservare i dettagli e seguire i fatti.</p>
+        <div class="hero-actions"><a class="button button-red" href="#archivio">ESPLORA L'ARCHIVIO <span>↗</span></a><a class="text-link" href="#strumenti">Scopri gli strumenti <span>↓</span></a></div>
+        <div class="hero-foot"><span>RICERCA · DOCUMENTAZIONE · ANALISI</span><span>EDIZIONE DIGITALE</span></div>
+      </div>
+      <div class="hero-art" aria-label="Anteprima grafica di un fascicolo investigativo">
+        <div class="art-top"><span>CASE FILE / 001</span><span class="redacted">● CLASSIFIED</span></div>
+        <div class="file-sheet">
+          <div class="file-stamp">DOSSIER<br><b>ARCHIVE</b></div>
+          <div class="file-number">N° 0241</div>
+          <div class="file-title">THE<br><i>UNSOLVED</i><br>RECORDS</div>
+          <div class="file-rule"></div>
+          <div class="file-meta"><span>DOCUMENTI</span><span>CRONOLOGIE</span><span>RISCONTRI</span></div>
+          <div class="file-redaction redaction-one"></div><div class="file-redaction redaction-two"></div>
+          <div class="file-seal">D</div>
+        </div>
+        <div class="art-caption"><span>FIG. 01</span><span>UN SISTEMA. MOLTE PROSPETTIVE.</span></div>
+        <div class="side-index">DOSSIER / ARCHIVE / EST. 2026</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Categorie archivio"><div class="ticker-track"><span>OMICIDI</span><i>✳</i><span>CASI GIUDIZIARI</span><i>✳</i><span>MISTERI</span><i>✳</i><span>TERRORISMO</span><i>✳</i><span>CRIMINALITÀ ORGANIZZATA</span><i>✳</i><span>OMICIDI</span><i>✳</i><span>CASI GIUDIZIARI</span><i>✳</i><span>MISTERI</span><i>✳</i><span>TERRORISMO</span><i>✳</i></div></section>
+
+    <section class="section wrap archive" id="archivio">
+      <div class="section-kicker"><span>01 / L'ARCHIVIO</span><span>DATI, FONTI, CONTESTO</span></div>
+      <div class="section-heading"><h2>Non solo storie.<br><em>Un sistema di ricerca.</em></h2><p>Ogni fascicolo è parte di un archivio consultabile: cerca, filtra, confronta e torna sui dettagli che contano.</p></div>
+      <div class="archive-grid">
+        <article class="archive-card archive-main"><div class="card-top"><span>ARCHIVIO GENERALE</span><span class="card-index">A—01</span></div><div class="big-number">241</div><h3>Fascicoli nell'archivio</h3><p>Un catalogo di casi organizzato per categorie, luoghi, persone, periodi e parole chiave.</p><div class="mini-tags"><span>OMICIDI</span><span>MISTERI</span><span>CASI GIUDIZIARI</span></div><div class="card-bottom"><span>DATABASE CONSULTABILE</span><span>↗</span></div></article>
+        <article class="archive-card search-card"><div class="card-top"><span>RICERCA AVANZATA</span><span class="card-index">A—02</span></div><div class="search-demo"><span class="search-icon">⌕</span><span>persone, luoghi, eventi...</span><span class="search-key">⌘ K</span></div><div class="search-result"><span class="result-dot"></span><div><b>Ricerca full-text</b><small>Titoli · Sintesi · Fonti · Tag</small></div><span>↗</span></div><div class="search-result"><span class="result-dot dim"></span><div><b>Ricerca contestuale</b><small>Decenni · Categorie · Regioni</small></div><span>↗</span></div><div class="card-bottom"><span>SQLITE FTS5</span><span>02 / 02</span></div></article>
+        <article class="archive-card map-card"><div class="card-top"><span>GEOGRAFIA DEI CASI</span><span class="card-index">A—03</span></div><div class="map-art"><div class="map-grid"></div><svg viewBox="0 0 420 220" role="img" aria-label="Mappa astratta con punti investigativi"><path d="M20 140 L65 112 95 120 120 88 155 96 180 55 218 66 248 42 280 72 312 60 350 92 392 75 M22 180 L70 162 110 176 154 140 195 152 230 118 270 130 300 104 340 120 398 102"/><path class="route" d="M72 112 Q130 20 180 55 T280 72 T350 92"/><circle cx="72" cy="112" r="4"/><circle cx="180" cy="55" r="4"/><circle cx="280" cy="72" r="4"/><circle cx="350" cy="92" r="4"/></svg><span class="map-label label-one">EUROPA / 04</span><span class="map-label label-two">UK / LAYER</span></div><h3>Una prospettiva geografica</h3><p>Esplora la distribuzione dei casi con mappa, clustering, heatmap e livelli geografici.</p><div class="card-bottom"><span>MAPPE & LAYER</span><span>↗</span></div></article>
+      </div>
+    </section>
+
+    <section class="manifesto"><div class="wrap manifesto-inner"><div class="section-kicker"><span>02 / IL METODO</span><span>OSSERVARE PRIMA DI CONCLUDERE</span></div><p class="manifesto-quote">I dettagli non sono rumore.<br><em>Sono il punto di partenza.</em></p><div class="manifesto-bottom"><span>DOCUMENTARE. COLLEGARE. COMPRENDERE.</span><span class="stamp">FACTS<br>OVER<br>FICTION</span></div></div></section>
+
+    <section class="section wrap tools" id="strumenti">
+      <div class="section-kicker"><span>03 / GLI STRUMENTI</span><span>OLTRE LA CONSULTAZIONE</span></div>
+      <div class="section-heading"><h2>Leggi i fatti.<br><em>Segui le connessioni.</em></h2><p>Strumenti integrati per passare dalla singola informazione a una visione più ampia del caso.</p></div>
+      <div class="tool-list">
+        <article class="tool-row"><div class="tool-no">01</div><div class="tool-icon">⌘</div><div class="tool-copy"><h3>Grafo delle connessioni</h3><p>Visualizza relazioni tra persone, luoghi, categorie, periodi e tag attraverso una simulazione interattiva.</p></div><div class="tool-meta">FORCE-DIRECTED GRAPH</div><div class="tool-arrow">↗</div></article>
+        <article class="tool-row"><div class="tool-no">02</div><div class="tool-icon">◷</div><div class="tool-copy"><h3>Cronologia globale</h3><p>Osserva gli eventi nel tempo e ricostruisci sequenze e sovrapposizioni temporali.</p></div><div class="tool-meta">TIMELINE</div><div class="tool-arrow">↗</div></article>
+        <article class="tool-row"><div class="tool-no">03</div><div class="tool-icon">▥</div><div class="tool-copy"><h3>Statistiche e flussi</h3><p>Analizza distribuzioni, categorie ed esiti con grafici e diagrammi di flusso.</p></div><div class="tool-meta">ANALYTICS / SANKEY</div><div class="tool-arrow">↗</div></article>
+        <article class="tool-row"><div class="tool-no">04</div><div class="tool-icon">▤</div><div class="tool-copy"><h3>Fascicoli e annotazioni</h3><p>Approfondisci i singoli casi, consulta le informazioni editoriali e organizza le tue note.</p></div><div class="tool-meta">CASE FILES</div><div class="tool-arrow">↗</div></article>
+        <article class="tool-row"><div class="tool-no">05</div><div class="tool-icon">♫</div><div class="tool-copy"><h3>Ascolta il dossier</h3><p>Segui la lettura vocale con controlli di riproduzione, velocità e selezione della lingua.</p></div><div class="tool-meta">AUDIO READER</div><div class="tool-arrow">↗</div></article>
+      </div>
+    </section>
+
+    <section class="method" id="metodo"><div class="wrap method-grid"><div><div class="section-kicker"><span>04 / INTEGRITÀ</span><span>IL CONTESTO CONTA</span></div><h2>Distinguere<br>i fatti dalle <em>ipotesi.</em></h2></div><div class="method-copy"><p>DOSSIER include strumenti editoriali per leggere le informazioni nel loro contesto: fatti confermati, cronaca, dichiarazioni e ipotesi non vengono trattati come la stessa cosa.</p><div class="method-lines"><div><span class="method-mark confirmed">●</span><b>Fatti confermati</b><small>Informazioni supportate da riscontri</small></div><div><span class="method-mark report">●</span><b>Elementi di cronaca</b><small>Informazioni riportate dalle fonti</small></div><div><span class="method-mark statement">●</span><b>Dichiarazioni</b><small>Attribuite ai rispettivi soggetti</small></div><div><span class="method-mark hypothesis">●</span><b>Ipotesi</b><small>Da valutare, non da confondere con i fatti</small></div></div></div></div></section>
+
+    <section class="closing wrap" id="app"><div class="closing-card"><div class="closing-icon"><img src="assets/dossier-icon.png" alt="Icona Dossier"></div><div class="closing-copy"><div class="eyebrow">DOSSIER / DIGITAL CASE ARCHIVE</div><h2>La ricerca<br><em>continua.</em></h2><p>Un archivio, molte prospettive. Scopri DOSSIER e il suo approccio alla documentazione investigativa.</p><span class="coming">LINK DI DISTRIBUZIONE NON ANCORA CONFIGURATO</span></div><div class="closing-index">END OF<br>PREVIEW<br><b>— D</b></div></div></section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark">D</span><span>DOSSIER<span class="brand-dot">.</span></span></a><span>UN ARCHIVIO INVESTIGATIVO DIGITALE</span><span>© 2026 DOSSIER</span><a href="#top">TORNA SU ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
