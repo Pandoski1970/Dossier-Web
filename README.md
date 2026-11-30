@@ -1,15 +1,28 @@
-# DOSSIER — Sito web
+# DOSSIER — sito web
 
-Versione aggiornata della landing page di Dossier.
+Sito statico (HTML, CSS, JavaScript, nessuna dipendenza) dell'app Dossier – True Crime.
 
 ## File
-- `index.html` — pagina principale aggiornata
-- `styles.css` — identità visiva e layout responsive
-- `script.js` — menu, animazioni e anteprime interattive
-- `assets/dossier-icon.png` — icona del progetto
+- `index.html` — pagina principale (hero con torcia UV, fascicoli, laboratorio forense, bacheca, schermate, stili e icone, fonti)
+- `styles.css` — identità visiva e tre stili (`data-theme`: standard, splatter, natale)
+- `script.js` — interazioni: torcia UV, vista esplosa dell'arma, impronte generate, bacheca, esploratore di fascicoli, neve e luci
+- `i18n.js` — traduzioni italiano/inglese (si cambia lingua dal pulsante IT/EN; all'inizio segue la lingua del browser)
+- `cases-data.js` — 12 fascicoli dell'app usati dal sito (testi e fonti dal catalogo)
+- `privacy.html` — informativa sulla privacy (IT/EN), da indicare in App Store Connect
+- `404.html`, `robots.txt`, `sitemap.xml`
+- `assets/` — icona, sei icone alternative dell'app, cinque schermate
 
-## Anteprime dell'app
-La pagina conserva i riferimenti alle cinque schermate in `assets/screenshots/` (`dossier-screen-1.webp` … `dossier-screen-5.webp`). Le immagini originali non erano presenti nei file sorgente disponibili durante questo aggiornamento: quando mancano, la pagina mostra un avviso di anteprima non disponibile. Aggiungi gli screenshot originali in quella cartella per visualizzarli.
+## Note
+- Il tema Natale si attiva da solo dal 1° dicembre al 6 gennaio; la scelta dell'utente resta in `localStorage`.
+- Le illustrazioni del laboratorio (arma, impronte, DNA, reperti) sono schemi generici, non operativi.
+- Le schermate in `assets/screenshots/` sono quelle precedenti: vanno rifatte con la nuova grafica dell'app.
+- La cartella `Dossier-Website/` è una copia più vecchia del sito e può essere eliminata.
+
+## Anteprima in locale
+```bash
+python3 -m http.server 8000
+```
+poi apri http://localhost:8000
 
 ## Pubblicazione
-Il sito è statico: carica `index.html`, `styles.css`, `script.js` e la cartella `assets/` sul tuo hosting o su GitHub Pages. Non è stato pubblicato né inviato al repository GitHub in questo aggiornamento.
+GitHub Pages dal ramo `main`, cartella radice.
