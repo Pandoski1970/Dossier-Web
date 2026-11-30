@@ -424,6 +424,38 @@
     }); });
   }
 
+
+  /* ---------- Dentro la scena: reperti ---------- */
+  const tabs = $$('.ev-tab'), order2 = tabs.map(t => t.dataset.ev), markers = $$('.mk');
+  let curEv = order2[0];
+  function selectEv(id, focus) {
+    if (order2.indexOf(id) < 0) return;
+    curEv = id;
+    tabs.forEach(t => { const on = t.dataset.ev === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    markers.forEach(m => m.classList.toggle('on', m.dataset.ev === id));
+    $$('.viewer .panel').forEach(p => { p.hidden = p.id !== 'p-' + id; });
+    const n = order2.indexOf(id) + 1;
+    const vc = $('#viewerCount'); if (vc) vc.textContent = I18N.t('REPERTO ', 'EXHIBIT ') + String(n).padStart(2, '0') + ' / 06';
+  }
+  tabs.forEach(t => {
+    t.addEventListener('click', () => { selectEv(t.dataset.ev); const v = $('#viewer'); if (v && innerWidth < 1020) v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+    t.addEventListener('keydown', e => {
+      const i = order2.indexOf(t.dataset.ev);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); selectEv(order2[(i + 1) % order2.length], true); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); selectEv(order2[(i + order2.length - 1) % order2.length], true); }
+    });
+  });
+  markers.forEach(m => {
+    m.addEventListener('click', () => { selectEv(m.dataset.ev); const v = $('#viewer'); if (v && innerWidth < 1020) v.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
+    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m.click(); } });
+  });
+  const prevB = $('#evPrev'), nextB = $('#evNext');
+  if (prevB) prevB.addEventListener('click', () => selectEv(order2[(order2.indexOf(curEv) + order2.length - 1) % order2.length]));
+  if (nextB) nextB.addEventListener('click', () => selectEv(order2[(order2.indexOf(curEv) + 1) % order2.length]));
+  document.addEventListener('dossier:lang', () => selectEv(curEv));
+  selectEv(order2[0]);
+  const xr = $('#xray'); if (xr) xr.addEventListener('change', () => $('#gun').classList.toggle('xray', xr.checked));
+
   /* ---------- Lingua ---------- */
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => I18N.apply(b.dataset.lang)));
   let startLang = store.get('dossier-lang');
