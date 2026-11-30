@@ -79,17 +79,74 @@
     const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d);
     Object.keys(attrs || {}).forEach(k => p.setAttribute(k, attrs[k])); parent.appendChild(p); return p;
   }
-  // grande impronta di laboratorio
-  const lp = $('#labPrintG');
-  if (lp) {
-    addPath(lp, printPath(200, 120, 1.05, 1.4, 14, 7), { class: 'ridge', 'stroke-width': '1.6' });
-    const mg = $('#labMinutiae');
-    [[160, 90, '1'], [236, 150, '2'], [198, 188, '3']].forEach(m => {
-      const c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', m[0]); c.setAttribute('cy', m[1]); c.setAttribute('r', 8); c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#d3133b'); c.setAttribute('stroke-width', '1.6');
-      const t = document.createElementNS(NS, 'text'); t.setAttribute('x', +m[0] + 12); t.setAttribute('y', +m[1] - 8); t.setAttribute('fill', '#ff8fa3'); t.setAttribute('font-size', '9'); t.setAttribute('font-family', 'DM Mono,monospace'); t.textContent = m[2];
-      mg.appendChild(c); mg.appendChild(t);
+  // confronto di impronte: la stessa impronta, a sinistra come traccia impolverata, a destra come riferimento
+  const cl = $('#cmpL'), cr = $('#cmpR');
+  if (cl && cr) {
+    addPath(cl, printPath(106, 122, 1.1, 1.45, 13, 7), { 'stroke-width': '2.2' });
+    addPath(cr, printPath(294, 122, 1.1, 1.45, 13, 7), {});
+    const pts = [[-30, -36], [24, -12], [-8, 40], [40, 36], [-46, 12]];
+    const lg = $('#cmpLines');
+    pts.forEach((p, i) => {
+      const l = document.createElementNS(NS, 'line');
+      l.setAttribute('x1', 106 + p[0]); l.setAttribute('y1', 122 + p[1]); l.setAttribute('x2', 294 + p[0]); l.setAttribute('y2', 122 + p[1]);
+      l.setAttribute('stroke', '#d3133b'); l.setAttribute('stroke-width', '.9'); l.setAttribute('stroke-dasharray', '3 3'); l.setAttribute('opacity', '.8'); lg.appendChild(l);
+      [106, 294].forEach(cx => {
+        const g = document.createElementNS(NS, 'g');
+        const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', cx + p[0]); c.setAttribute('cy', 122 + p[1]); c.setAttribute('r', 8); c.setAttribute('fill', '#0d0e12'); c.setAttribute('fill-opacity', '.6'); c.setAttribute('stroke', '#d3133b'); c.setAttribute('stroke-width', '1.5');
+        const t = document.createElementNS(NS, 'text'); t.setAttribute('x', cx + p[0]); t.setAttribute('y', 122 + p[1] + 3); t.setAttribute('text-anchor', 'middle'); t.setAttribute('fill', '#fff'); t.setAttribute('font-size', '8'); t.setAttribute('font-family', 'DM Mono,monospace'); t.textContent = i + 1;
+        g.appendChild(c); g.appendChild(t); lg.appendChild(g);
+      });
     });
+  }
+  // striature sui due proiettili: le stesse righe, con qualche differenza a destra
+  const sl = $('#striL'), sr = $('#striR');
+  if (sl && sr) {
+    const r = rng(21);
+    for (let i = 0; i < 70; i++) {
+      const x0 = 100 + r() * 200, w = .5 + r() * 2.1, o = .25 + r() * .65, slope = (r() - .5) * .12, jit = r() < .3 ? (r() - .5) * 3 : 0;
+      [[sl, 0], [sr, jit]].forEach(pair => {
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', x0 + pair[1] - slope * 100); l.setAttribute('y1', 28); l.setAttribute('x2', x0 + pair[1] + slope * 100); l.setAttribute('y2', 228);
+        l.setAttribute('stroke-width', w.toFixed(2)); l.setAttribute('opacity', o.toFixed(2)); pair[0].appendChild(l);
+      });
+    }
+  }
+  // sezione della canna e proiettile
+  const lands = $('#lands'), grooves = $('#bulletGrooves');
+  if (lands && grooves) {
+    for (let k = 0; k < 6; k++) {
+      const ang = k * 60;
+      const rc = document.createElementNS(NS, 'rect'); rc.setAttribute('x', -9); rc.setAttribute('y', -47); rc.setAttribute('width', 18); rc.setAttribute('height', 9); rc.setAttribute('transform', 'rotate(' + ang + ')'); lands.appendChild(rc);
+      const ln = document.createElementNS(NS, 'line'); const a = (ang + 30) * Math.PI / 180;
+      ln.setAttribute('x1', 30 * Math.sin(a)); ln.setAttribute('y1', -30 * Math.cos(a)); ln.setAttribute('x2', 40 * Math.sin(a)); ln.setAttribute('y2', -40 * Math.cos(a)); grooves.appendChild(ln);
+    }
+  }
+  // elettroferogramma STR (schema)
+  const ep = $('#epg');
+  if (ep) {
+    const rows = [['#4aa3ff', 52, ['D3S1358', 'vWA', 'FGA']], ['#4fd18c', 92, ['D8S1179', 'D21S11', 'D18S51']], ['#e8e0a8', 132, ['D5S818', 'D13S317', 'D7S820']], ['#ff6b7a', 172, ['TH01', 'D16S539', 'CSF1PO']]];
+    const r = rng(5);
+    function peak(x, h) { const pts = []; for (let dx = -9; dx <= 9; dx += 1.5) pts.push((x + dx).toFixed(1) + ' ' + (-h * Math.exp(-dx * dx / 10)).toFixed(1)); return pts; }
+    rows.forEach((row, ri) => {
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', 'translate(0 ' + row[1] + ')');
+      let d = 'M20 0'; const labels = [];
+      row[2].forEach((name, li) => {
+        const x0 = 38 + li * 116, a1 = x0 + 8, a2 = x0 + 8 + 16 + Math.round(r() * 22), h1 = 22 + r() * 12, h2 = 20 + r() * 14;
+        d += ' L' + (a1 - 11) + ' 0'; peak(a1, h1).forEach(p => d += ' L' + p); d += ' L' + (a1 + 11) + ' 0 L' + (a2 - 11) + ' 0'; peak(a2, h2).forEach(p => d += ' L' + p); d += ' L' + (a2 + 11) + ' 0';
+        labels.push([x0 - 2, name]);
+      });
+      d += ' L380 0';
+      const base = document.createElementNS(NS, 'line'); base.setAttribute('x1', 20); base.setAttribute('x2', 380); base.setAttribute('y1', 0); base.setAttribute('y2', 0); base.setAttribute('stroke', row[0]); base.setAttribute('stroke-opacity', '.25'); g.appendChild(base);
+      addPath(g, d, { stroke: row[0], 'stroke-width': '1.4', fill: row[0], 'fill-opacity': '.18', 'stroke-linejoin': 'round' });
+      labels.forEach(l => { const t = document.createElementNS(NS, 'text'); t.setAttribute('x', l[0]); t.setAttribute('y', 10); t.setAttribute('fill', row[0]); t.setAttribute('font-size', '6.5'); t.setAttribute('font-family', 'DM Mono,monospace'); t.setAttribute('opacity', '.9'); t.textContent = l[1]; g.appendChild(t); });
+      ep.appendChild(g);
+    });
+    const tb = $('#alleleTable'); const loci = ['D3S1358', 'vWA', 'FGA', 'D8S1179', 'D21S11', 'TH01'], al = ['15/17', '16/18', '21/24', '13/14', '29/31', '6/9.3'];
+    ['REPERTO', 'CAMPIONE'].forEach((lab, ri) => {
+      const y = 204 + ri * 14; const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 16); t.setAttribute('y', y); t.setAttribute('fill', '#8fd6d0'); t.textContent = lab; tb.appendChild(t);
+      al.forEach((a, i) => { const tt = document.createElementNS(NS, 'text'); tt.setAttribute('x', 86 + i * 50); tt.setAttribute('y', y); tt.setAttribute('fill', '#e5fbf8'); tt.textContent = a; tb.appendChild(tt); });
+    });
+    for (let i = 0; i < 6; i++) { const ck = document.createElementNS(NS, 'text'); ck.setAttribute('x', 86 + i * 50 + 18); ck.setAttribute('y', 232); ck.setAttribute('fill', '#4fd18c'); ck.textContent = '✓'; tb.appendChild(ck); }
   }
   // impronte nascoste sotto la luce UV
   const uvg = $('#uvPrints');
@@ -99,22 +156,6 @@
       g.setAttribute('transform', 'translate(' + a[0] + ' ' + a[1] + ') rotate(' + a[4] + ') scale(' + a[2] + ')');
       addPath(g, printPath(0, 0, 1.05, 1.4, 9, a[3]), { 'stroke-width': '2.2' });
       uvg.appendChild(g);
-    });
-  }
-
-  /* ---------- Gel del DNA ---------- */
-  const gl = $('#gelLanes');
-  if (gl) {
-    const lanes = [96, 148, 200, 252, 304];
-    const bands = { 96: [60, 84, 104, 126, 150, 172], 148: [78, 118, 150], 200: [78, 104, 150, 172], 252: [78, 118, 150], 304: [] };
-    lanes.forEach(x => {
-      const w = document.createElementNS(NS, 'rect'); w.setAttribute('x', x - 14); w.setAttribute('y', 54); w.setAttribute('width', 28); w.setAttribute('height', 8); w.setAttribute('fill', '#06191a'); w.setAttribute('stroke', '#2d6f6f'); gl.appendChild(w);
-      (bands[x] || []).forEach((y, i) => {
-        const b = document.createElementNS(NS, 'rect'); b.setAttribute('x', x - 12); b.setAttribute('y', y + 8); b.setAttribute('width', 24); b.setAttribute('height', 4); b.setAttribute('rx', 2);
-        b.setAttribute('fill', x === 96 ? '#7df9ff' : '#9ff2c6'); b.setAttribute('filter', 'url(#bglow)'); b.setAttribute('opacity', '.9');
-        b.setAttribute('class', 'band-glow'); b.style.animationDelay = (i * .3) + 's'; gl.appendChild(b);
-        const b2 = b.cloneNode(); b2.removeAttribute('filter'); b2.removeAttribute('class'); b2.setAttribute('height', 2.4); b2.setAttribute('y', y + 8.8); b2.setAttribute('fill', '#eafffb'); gl.appendChild(b2);
-      });
     });
   }
 
@@ -154,12 +195,14 @@
       trigger: ['06', 'Grilletto', 'Sulle superfici lisce possono restare impronte o materiale biologico: si repertano per primi, prima di maneggiare l\'arma.', 'Trigger', 'Smooth surfaces can hold prints or biological material: they are collected first, before the weapon is handled.'],
       magazine: ['07', 'Caricatore', 'Confrontare cartucce e bossoli con la capacità del caricatore aiuta a stimare quanti colpi sono stati sparati.', 'Magazine', 'Comparing cartridges and casings with the magazine capacity helps estimate how many shots were fired.'],
       cartridges: ['08', 'Cartucce e bossoli', 'Sulla scena si segnano con i segnaposto gialli e si fotografano con una scala, prima di essere raccolti uno a uno.', 'Cartridges and casings', 'At the scene they are flagged with yellow markers and photographed with a scale before being collected one by one.'],
+      stop: ['10', 'Fermo del carrello', 'Tiene il carrello arretrato quando il caricatore è vuoto: la sua posizione, trovata sulla scena, aiuta a capire se l\'arma era scarica.', 'Slide stop', 'Holds the slide back when the magazine is empty: its position, found at the scene, helps show whether the weapon was out of ammunition.'],
+      pin: ['11', 'Percussore ed estrattore', 'Il percussore lascia un segno circolare sull\'innesco; estrattore ed espulsore segnano il bordo del bossolo: tre firme in un solo meccanismo.', 'Firing pin and extractor', 'The firing pin leaves a round mark on the primer; extractor and ejector mark the rim of the casing: three signatures from a single mechanism.'],
       grip: ['09', 'Guancette', 'Texture e bordi trattengono impronte e DNA da contatto: il laboratorio li analizza con polveri e reagenti.', 'Grip panels', 'Texture and edges hold prints and touch DNA: the lab examines them with powders and reagents.']
     };
     const pn = id => I18N.t(PARTS[id][1], PARTS[id][3]), pt = id => I18N.t(PARTS[id][2], PARTS[id][4]);
     let currentPart = null;
     const list = $('#partList'), note = $('#partNote'), range = $('#explode');
-    const order = ['slide', 'barrel', 'spring', 'frame', 'hammer', 'trigger', 'magazine', 'cartridges', 'grip'];
+    const order = ['slide', 'barrel', 'spring', 'frame', 'hammer', 'trigger', 'magazine', 'cartridges', 'grip', 'stop', 'pin'];
     function renderParts() {
       list.innerHTML = '';
       order.forEach(id => {
@@ -252,19 +295,21 @@
   function openCase(id) {
     const c = CASES.find(x => x.id === id); if (!c || !sheet.showModal) return;
     const stampCls = c.status === 'risolto' ? 'green' : (c.status === 'cold' ? 'blue' : (c.status === 'incorso' ? 'amber' : ''));
-    $('#sheetKicker').textContent = I18N.t('FASCICOLO ', 'FILE ') + c.id;
+    $('#sheetKicker').textContent = I18N.t('FASCICOLO N. ', 'FILE NO. ') + String(CASES.indexOf(c) + 1).padStart(3, '0');
     $('#sheetTitle').textContent = L.title(c);
-    $('#sheetSub').textContent = [I18N.city(c.city), I18N.country(c.country), c.year].join(' · ') + (L.sub(c) ? ' — ' + L.sub(c) : '');
-    const f = c.figures || {};
+    $('#sheetSub').textContent = [I18N.city(c.city), I18N.country(c.country), c.year].join(' · ');
+    const f = c.figures || {}, loc = en() ? 'en-GB' : 'it-IT';
     let html = '<div class="stampline"><span class="stamp ' + stampCls + '">' + STATUS_L(c.status) + '</span><span class="label">' + esc(I18N.category(c.category)) + '</span></div>';
-    html += '<p class="story">' + esc(L.story(c)) + '</p>';
-    if (!en() && c.facts && c.facts.length) html += '<ul class="k">' + c.facts.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
-    if (f.deaths || f.injured) {
-      const loc = en() ? 'en-GB' : 'it-IT';
-      html += '<div class="fig">' + (f.deaths ? '<div><strong>' + f.deaths.toLocaleString(loc) + '</strong><span>' + I18N.t('Morti', 'Dead') + '</span></div>' : '') + (f.injured ? '<div><strong>' + f.injured.toLocaleString(loc) + '</strong><span>' + I18N.t('Feriti', 'Injured') + '</span></div>' : '') + '</div>';
-    }
+    html += '<p class="story">' + esc(L.sum(c)) + '</p>';
+    if (f.deaths || f.injured) html += '<div class="fig">' + (f.deaths ? '<div><strong>' + f.deaths.toLocaleString(loc) + '</strong><span>' + I18N.t('Morti', 'Dead') + '</span></div>' : '') + (f.injured ? '<div><strong>' + f.injured.toLocaleString(loc) + '</strong><span>' + I18N.t('Feriti', 'Injured') + '</span></div>' : '') + '</div>';
+    const inside = en() ? ['Timeline', 'Map', 'People', 'Evidence', 'Sources', 'Evidence board', 'Listen'] : ['Cronologia', 'Mappa', 'Persone', 'Prove', 'Fonti', 'Bacheca', 'Ascolto'];
+    html += '<div class="app-cta"><div class="row"><img src="assets/dossier-icon.png" alt="" width="56" height="56"><div><b>' + I18N.t('Il fascicolo completo è nell\'app', 'The full file is in the app') + '</b><span>' + I18N.t('Racconto per esteso, cronologia, mappa, persone, prove e bacheca: tutto in Dossier.', 'The full story, timeline, map, people, evidence and board: all in Dossier.') + '</span></div></div>' +
+      '<div class="inside">' + inside.map(x => '<i>' + x + '</i>').join('') + '</div>' +
+      '<a class="btn btn-red" href="dossier://case/' + esc(c.id) + '">' + I18N.t('Apri nell\'app', 'Open in the app') + ' <span>↗</span></a>' +
+      '<small>' + I18N.t('Non hai ancora l\'app? È in fase di test: ', 'Don\'t have the app yet? It is being tested: ') + '<a href="#scopri" id="sheetLearn">' + I18N.t('scopri come provarla', 'find out how to try it') + '</a>.</small></div>';
     if (c.source && c.source.url) html += '<div class="src"><span>' + I18N.t('Fonte: ', 'Source: ') + esc(c.source.title || '') + '</span><a href="' + esc(c.source.url) + '" target="_blank" rel="noopener noreferrer">' + I18N.t('Apri la fonte ↗', 'Open the source ↗') + '</a></div>';
     $('#sheetBody').innerHTML = html;
+    const learn = $('#sheetLearn'); if (learn) learn.addEventListener('click', () => sheet.close());
     sheet.showModal();
   }
   $('#sheetClose').addEventListener('click', () => sheet.close());
