@@ -111,7 +111,6 @@
     'Archivio dei casi di cronaca nera': 'True-crime case archive',
     'OSSERVA I DETTAGLI.': 'LOOK AT THE DETAILS.',
     'Ogni caso': 'Every case', 'ha una': 'has a', 'storia.': 'story.',
-    '241 fascicoli da esplorare: cronologie, mappe, connessioni tra i fatti e le fonti pubbliche da cui nascono.': '241 case files to explore: timelines, maps, connections between the facts and the public sources they come from.',
     'Sfoglia i fascicoli': 'Browse the files', 'Entra nel laboratorio ↓': 'Enter the laboratory ↓',
     'Casi · Mappe · Cronologie · Connessioni': 'Cases · Maps · Timelines · Connections',
     'SCRIVANIA / ARCHIVIO N. 001': 'DESK / ARCHIVE NO. 001', 'RISERVATO': 'CONFIDENTIAL',
@@ -126,13 +125,12 @@
     'Il catalogo': 'The catalogue', 'Fascicoli in archivio': 'Files in the archive',
     'Da Lincoln (1865) ai casi del Novecento e di oggi: omicidi, misteri, terrorismo, truffe, criminalità organizzata.': 'From Lincoln (1865) to twentieth-century and present-day cases: murders, mysteries, terrorism, frauds, organised crime.',
     'Stato dei casi': 'Case status', 'IRRISOLTI, FREDDI O IN CORSO': 'UNSOLVED, COLD OR ONGOING', 'RISOLTI': 'SOLVED',
-    'Risolto 168': 'Solved 168', 'Irrisolto 52': 'Unsolved 52', 'Cold case 9': 'Cold case 9', 'In corso 12': 'Ongoing 12',
-    'Geografia': 'Geography', '50 paesi, un solo archivio': '50 countries, one archive',
+    'Risolto 401': 'Solved 401', 'Irrisolto 77': 'Unsolved 77', 'Cold case 9': 'Cold case 9', 'In corso 13': 'Ongoing 13',
+    'Geografia': 'Geography', '66 paesi, un solo archivio': '66 countries, one archive',
     'Un globo e una mappa per leggere dove sono accaduti i fatti, con una mappa di calore e la cronologia animata.': 'A globe and a map to see where events happened, with a heat map and an animated timeline.',
     'Con fonte verificata': 'With a verified source', 'Paesi': 'Countries', '158 anni': '158 years', 'Dal 1865 al 2023': 'From 1865 to 2023',
     '02 / I FASCICOLI': '02 / THE FILES', "UNA SELEZIONE DALL'ARCHIVIO": 'A SELECTION FROM THE ARCHIVE',
     'Apri un': 'Open a', 'fascicolo.': 'file.',
-    "Dodici casi dell'archivio, dai più antichi ai grandi misteri del Novecento. Filtra per stato, cerca per parola e apri la scheda: testo, punti chiave, cifre e fonte.": 'Twelve cases from the archive, from the oldest to the great mysteries of the twentieth century. Filter by status, search by word and open the card: text, key points, figures and source.',
     'Cerca un fascicolo': 'Search a file', 'Cerca per titolo, luogo, anno…': 'Search by title, place, year…', 'Filtra per stato': 'Filter by status',
     'Nessun fascicolo corrisponde alla ricerca.': 'No file matches your search.',
     'Per sfogliare i fascicoli serve JavaScript.': 'JavaScript is needed to browse the files.',
@@ -180,22 +178,18 @@
     'PASSA SU UNA FOTO · TOCCA PER APRIRE': 'HOVER A PHOTO · TAP TO OPEN',
     "06 / DENTRO L'APP": '06 / INSIDE THE APP', 'SCHERMATE REALI': 'REAL SCREENSHOTS',
     'Il progetto,': 'The project,', 'da vicino.': 'up close.',
-    "Dalla panoramica ai fascicoli, dalla mappa alla ricerca e alla timeline: cinque schermate dell'app.": 'From the overview to the files, from the map to search and the timeline: five screens of the app.',
     'Panoramica': 'Overview', 'HOME / ARCHIVIO': 'HOME / ARCHIVE', 'Fascicolo': 'Case file', 'Mappa': 'Map', 'Ricerca': 'Search',
     "Schermate dell'app Dossier in versione di prova: l'aspetto può cambiare prima dell'uscita.": 'Screenshots of the Dossier app in its test version: the look may change before release.',
     '07 / STILI E ICONE': '07 / STYLES AND ICONS', 'DOSSIER, A MODO TUO': 'DOSSIER, YOUR WAY',
-    'Tre stili,': 'Three styles,', 'sei': 'six', 'icone.': 'icons.',
-    "L'app cambia pelle: il classico, uno stile Splatter più grigio e noir, e un tema natalizio che si accende da solo dal 1° dicembre al 6 gennaio. Provali qui: il sito si trasforma.": 'The app changes skin: the classic look, a greyer, noir Splatter style, and a Christmas theme that switches on by itself from 1 December to 6 January. Try them here: the site transforms.',
+    'Due stili,': 'Two styles,', 'sei': 'six', 'icone.': 'icons.',
+    "L'app cambia pelle: il classico e uno stile Splatter più grigio e noir. Provali qui: il sito si trasforma.": 'The app changes skin: the classic look and a greyer, noir Splatter style. Try them here: the site transforms.',
     'Predefinito': 'Default', 'Il fascicolo classico: carta, inchiostro, rosso cremisi.': 'The classic file: paper, ink, crimson red.',
     'Grigio e nero, con rosso sangue misurato: qualche goccia sui bordi, mai sui casi sensibili.': 'Grey and black, with measured blood red: a few drips on the edges, never on sensitive cases.',
-    'Dal 1° dicembre al 6 gennaio': 'From 1 December to 6 January', 'Natale': 'Christmas',
-    'Neve sui bordi, luci, una leggera nevicata e auguri nelle notifiche.': 'Snow on the edges, lights, a light snowfall and greetings in notifications.',
-    'Lo stile scelto resta salvato in questo browser. Il tema Natale si attiva da solo in stagione.': 'Your chosen style is saved in this browser. The Christmas theme switches on by itself in season.',
+    'Lo stile scelto resta salvato in questo browser.': 'Your chosen style is saved in this browser.',
     '08 / FONTI E VERIFICA': '08 / SOURCES AND VERIFICATION', 'DA DOVE VIENE OGNI DATO': 'WHERE EVERY FACT COMES FROM',
     'La verità parte': 'The truth starts', 'dalle fonti.': 'from the sources.',
     "Ogni fascicolo cita le fonti pubbliche da cui nasce. Dove una pagina di riferimento esiste, i fatti sono stati controllati e la data del controllo è indicata nell'app.": 'Every file cites the public sources it comes from. Where a reference page exists, the facts have been checked and the date of the check is shown in the app.',
     'Wikipedia e Wikidata': 'Wikipedia and Wikidata',
-    'Testi, date, luoghi e identificativi dei casi; 237 fascicoli su 241 sono stati confrontati con la pagina di riferimento.': 'Texts, dates, places and identifiers of the cases; 237 of 241 files have been compared with the reference page.',
     'FBI Most Wanted': 'FBI Most Wanted', 'DOMINIO PUBBLICO': 'PUBLIC DOMAIN',
     "L'elenco dei ricercati dell'FBI, aggiornato dal vivo, con avvisi opzionali.": "The FBI's wanted list, updated live, with optional alerts.",
     'Eurostat e Police UK': 'Eurostat and Police UK',
@@ -233,6 +227,65 @@
   var COUNTRY = { 'Stati Uniti': 'United States', 'Francia': 'France', 'Regno Unito': 'United Kingdom', 'Italia': 'Italy', 'Australia': 'Australia', 'Russia': 'Russia' };
   var CITY = { 'Parigi': 'Paris', 'Monti Urali': 'Ural Mountains', 'Longarone (BL)': 'Longarone (BL)', 'San Benedetto Val di Sambro (BO)': 'San Benedetto Val di Sambro (BO)' };
 
+  Object.assign(COUNTRY, {"Belgio": "Belgium", "Bosnia ed Erzegovina": "Bosnia and Herzegovina", "Brasile": "Brazil", "Cina": "China", "Citt\u00e0 del Vaticano": "Vatican City", "Corea del Sud": "South Korea", "Egitto": "Egypt", "Filippine": "Philippines", "Finlandia": "Finland", "Germania": "Germany", "Giamaica": "Jamaica", "Giappone": "Japan", "Irlanda": "Ireland", "Israele": "Israel", "Libano": "Lebanon", "Malesia": "Malaysia", "Messico": "Mexico", "Norvegia": "Norway", "Nuova Zelanda": "New Zealand", "Paesi Bassi": "Netherlands", "Per\u00f9": "Peru", "Polonia": "Poland", "Portogallo": "Portugal", "RD Congo": "DR Congo", "Repubblica Ceca": "Czech Republic", "Repubblica Dominicana": "Dominican Republic", "Ruanda": "Rwanda", "Slovacchia": "Slovakia", "Spagna": "Spain", "Sudafrica": "South Africa", "Svezia": "Sweden", "Svizzera": "Switzerland", "Thailandia": "Thailand", "Turchia": "Turkey", "Ucraina": "Ukraine", "Austria": "Austria", "Argentina": "Argentina"});
+  Object.assign(EN, {
+    "500 fascicoli da 66 paesi. Segui i fatti sulla mappa, consulta i documenti e chiedi a SHADOW di mostrarti le fonti.": "500 case files from 66 countries. Follow events on the map, read the records and ask SHADOW to show you the sources.",
+    "Guarda l’app ↓": "See the app ↓",
+    "Esplora le schermate di Dossier": "Explore Dossier screens",
+    "Tracce invisibili.": "Invisible traces.",
+    "Sposta la luce sulla scrivania con il dito o il mouse. Trova le impronte e leggi il messaggio nascosto.": "Move the light across the desk with your finger or mouse. Find the prints and read the hidden message.",
+    "Irrisolti e cold case": "Unsolved and cold cases",
+    "INDICE COMPLETO": "FULL INDEX",
+    "Cerca un titolo, un luogo, un anno o una categoria. Apri una scheda per leggere la sintesi e consultare i riferimenti.": "Search by title, location, year or category. Open a file to read the summary and follow its references.",
+    "Lo stato indicato è quello del catalogo alla data del controllo editoriale. Per gli sviluppi successivi consulta le fonti originali.": "Status reflects the catalogue at the time of editorial review. See the original sources for later developments.",
+    "Mostra altri fascicoli ↓": "Show more files ↓",
+    "Distingui i riscontri su un singolo passaggio dai riferimenti generali sul caso. La scheda Trasparenza raccoglie fonti, questioni controverse e storico delle revisioni.": "Distinguish support for individual passages from background references. The transparency panel lists sources, disputed points and revision history.",
+    "Le voci enciclopediche aiutano a ricostruire il contesto. I collegamenti negli articoli permettono di risalire ai documenti citati.": "Encyclopedia entries provide context. Follow the links in each article to find the records it cites.",
+    "Gli sviluppi documentati entrano nel fascicolo con gli aggiornamenti del catalogo. Gli avvisi sono facoltativi.": "Documented developments appear in case files with catalogue updates. Alerts are optional.",
+    "Le anteprime web escludono le coordinate dei luoghi.": "Web previews exclude location coordinates.",
+    "Tre stili,": "Three styles,",
+    "Prova i tre temi del sito. Nell’app puoi scegliere l’aspetto chiaro, scuro o nero OLED, oppure seguire le impostazioni del dispositivo.": "Try the three website themes. In the app, select light, dark or OLED black, or follow your device settings.",
+    "Nero assoluto": "Pure black",
+    "Sfondo nero e testo chiaro per la lettura al buio.": "Black background and light text for reading in the dark.",
+    "00 / DENTRO L'APP": "00 / INSIDE THE APP",
+    "Ingrandisci schermata": "Enlarge screen",
+    "Fascicolo": "Case file",
+    "Mappa 3D": "3D map",
+    "Prove": "Evidence",
+    "SHADOW 3.0": "SHADOW 3.0",
+    "Libro": "Book",
+    "Riscontri": "References",
+    "Trasparenza": "Transparency",
+    "Cold Case": "Cold cases",
+    "Indagini": "Investigations",
+    "Sviluppi": "Updates",
+    "Impronta UV": "UV print",
+    "Un caso, più percorsi": "One file, many paths",
+    "Parti dalla copertina. Puoi leggere la storia, ascoltarla o seguire i luoghi della vicenda. Durante l’ascolto, sui dispositivi compatibili, i comandi restano nella Dynamic Island.": "Start with the cover. Read the story, listen to it or explore the locations. On supported devices, playback controls stay in the Dynamic Island.",
+    "Dallas, tappa per tappa": "Dallas, stop by stop",
+    "Segui il corteo di Kennedy sulla vista satellitare. Tre percorsi illustrano luoghi documentati in sequenza. Le linee tra le tappe sono indicative.": "Trace the Kennedy motorcade in satellite view. Three routes show documented locations in order. Lines between stops are illustrative.",
+    "Dentro i documenti": "Inside the records",
+    "Filtra 27 schede in 17 fascicoli per reperti, perizie, testimonianze o atti. Più schede possono rimandare allo stesso documento originale.": "Filter 27 entries across 17 files by exhibit, expert report, testimony or public record. Several entries may refer to the same original document.",
+    "Una domanda alla volta": "One question at a time",
+    "Chiedi cosa è accertato e cosa rimane un’ipotesi. SHADOW mantiene il contesto sul dispositivo e indica quali riferimenti consultare.": "Ask what is established and what remains a hypothesis. SHADOW keeps context on your device and points you to relevant sources.",
+    "Riprendi dal paragrafo": "Pick up where you left off",
+    "Scegli carattere, dimensioni e spaziatura. La modalità libro conserva la posizione e mostra quanto manca alla fine del racconto.": "Choose a font, size and spacing. Book mode saves your place and shows how much of the story remains.",
+    "Dal testo alla fonte": "From text to source",
+    "Nelle storie in italiano, apri i riscontri disponibili sotto i paragrafi. Le fonti generali riguardano il fascicolo nel suo insieme.": "In Italian stories, open the available references beneath each paragraph. General sources cover the case as a whole.",
+    "Cosa sappiamo davvero?": "What do we know?",
+    "Controlla la data della revisione, lo stato del procedimento e i punti controversi. La scheda distingue i rimandi mirati dal totale delle fonti.": "Check the review date, procedural status and disputed issues. The panel separates targeted citations from the source total.",
+    "86 casi senza soluzione": "86 unsolved cases",
+    "Esplora insieme 77 casi irrisolti e 9 cold case. Filtra quelli con uno sviluppo documentato o apri un caso dal widget sulla schermata Home.": "Browse 77 unsolved cases and 9 cold cases together. Filter for documented developments or open a case from the Home Screen widget.",
+    "Che fine ha fatto D. B. Cooper?": "What happened to D. B. Cooper?",
+    "Leggi l’ultima notizia presente in archivio e confrontala con le domande ancora aperte. La data indica fino a quando arrivano le informazioni raccolte.": "Read the last update on file and compare it with the questions still open. The date shows how far the available information goes.",
+    "Le novità del fascicolo": "Case updates",
+    "Consulta data e fonte di uno sviluppo giudiziario. Gli avvisi facoltativi seguono gli aggiornamenti inclusi nell’app.": "Check the date and source of a legal development. Optional alerts follow updates included in the app.",
+    "Il primo indizio": "The first clue",
+    "Una luce viola attraversa un’impronta disegnata per l’apertura. Puoi disattivare le transizioni cinematografiche nelle impostazioni.": "Violet light sweeps across a print created for the opening sequence. You can turn off cinematic transitions in settings.",
+    "Schermata precedente": "Previous screen",
+    "Schermata successiva": "Next screen",
+    "Versione di prova · Schermate in italiano": "Beta version · Screens in Italian"
+});
   var lang = 'it', nodes = [], attrs = [];
   var ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
 
@@ -258,8 +311,8 @@
     document.title = l === 'en' ? 'DOSSIER — The true-crime case archive' : "DOSSIER — L'archivio dei casi di cronaca nera";
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', l === 'en'
-      ? 'Dossier is an archive of 241 true-crime cases, Italian and international: files with timelines, maps, connections and verified public sources. iPhone and iPad app, in testing.'
-      : 'Dossier è un archivio di 241 casi di cronaca nera, italiani e internazionali: fascicoli con cronologie, mappe, connessioni e fonti pubbliche verificate. App per iPhone e iPad, in fase di test.');
+      ? 'Explore 500 case files across 66 countries with public sources. Discover SHADOW 3.0, 3D routes and immersive reading on iPhone and iPad.'
+      : "Esplora 500 fascicoli di 66 paesi con fonti pubbliche. Scopri SHADOW 3.0, percorsi 3D e lettura immersiva in Dossier per iPhone e iPad.");
     document.querySelectorAll('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
     try { localStorage.setItem('dossier-lang', l); } catch (e) { /* ignora */ }
     document.dispatchEvent(new CustomEvent('dossier:lang', { detail: l }));

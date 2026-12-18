@@ -22,7 +22,7 @@
 
   /* ---------- Progresso di lettura + voce di menu attiva ---------- */
   const bar = $('#progress');
-  const sections = ['esperienza', 'archivio', 'laboratorio', 'bacheca', 'stili', 'fonti', 'scopri'].map(id => document.getElementById(id));
+  const sections = ['schermate', 'archivio', 'laboratorio', 'bacheca', 'stili', 'fonti', 'scopri'].map(id => document.getElementById(id));
   function onScroll() {
     const h = document.documentElement;
     bar.style.transform = 'scaleX(' + Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')';
@@ -57,8 +57,10 @@
   /* ---------- Nastri e ticker ---------- */
   const tapeText = 'SCENA DEL CRIMINE — NON OLTREPASSARE — DOSSIER — ';
   [$('#tapeRun1'), $('#tapeRun2')].forEach(el => { if (el) el.innerHTML = Array(14).fill('<span>' + tapeText + '</span>').join(''); });
-  const cats = [['Omicidi', 42], ['Terrorismo', 29], ['Casi giudiziari', 24], ['Serial killer', 22], ['Misteri irrisolti', 16], ['Criminalità organizzata', 15], ['Persone scomparse', 11], ['Rapimenti', 6], ['Truffe celebri', 6], ['Cold case', 2]];
-  function renderTicker() { const tk = cats.map(c => '<span>' + I18N.ticker(c[0]) + '<em>' + c[1] + '</em></span><b>✳</b>').join(''); $('#tickerRun').innerHTML = tk + tk; }
+  const totals = new Map();
+  CASES.forEach(c => totals.set(c.category, (totals.get(c.category) || 0) + 1));
+  const cats = Array.from(totals).sort((a,b) => b[1] - a[1]);
+  function renderTicker() { const tk = cats.map(c => '<span>' + I18N.category(c[0]) + '<em>' + c[1] + '</em></span><b>✳</b>').join(''); $('#tickerRun').innerHTML = tk + tk; }
   renderTicker(); document.addEventListener('dossier:lang', renderTicker);
 
   /* ---------- Impronte: spirale di creste generata ---------- */
@@ -257,28 +259,39 @@
     sum: c => en() ? (c.summaryEN || c.summary) : c.summary,
     story: c => en() ? (c.storyEN || c.summaryEN || c.summary) : (c.story || c.summary)
   };
+  let limit = 9;
   function renderCases() {
-    grid.innerHTML = CASES.map(c =>
-      '<button class="case reveal in" type="button" data-id="' + esc(c.id) + '" data-status="' + esc(c.status) + '" data-q="' + esc(norm([c.title, c.titleEN, c.city, c.country, I18N.country(c.country), c.year, c.category, I18N.category(c.category), c.subtitle].join(' '))) + '">' +
+    const matches = CASES.filter(c => {
+      if (statusFilter !== 'all' && c.status !== statusFilter) return false;
+      const fields = [c.title, c.titleEN, c.city, I18N.city(c.city), c.country, I18N.country(c.country), c.year, c.category, I18N.category(c.category)];
+      return !query || norm(fields.join(' ')).includes(query);
+    });
+    const visible = matches.slice(0, limit);
+    $('#results').textContent = visible.length + I18N.t(' di ', ' of ') + matches.length + I18N.t(' fascicoli',' files');
+    $('#more').hidden = limit >= matches.length;
+    $('#caseEmpty').classList.toggle('show', !matches.length);
+    grid.innerHTML = visible.map(c =>
+      '<button class="case reveal in" type="button" data-id="' + esc(c.id) + '" data-status="' + esc(c.status) + '">' +
       '<div class="meta"><span>' + c.year + ' · ' + esc(I18N.country(c.country)) + '</span><span>' + esc(I18N.category(c.category)) + '</span></div>' +
       '<h3>' + esc(L.title(c)) + '</h3><p>' + esc(L.sum(c)) + '</p>' +
       '<div class="foot"><span class="badge"><i></i>' + STATUS_L(c.status) + '</span><span>' + esc(I18N.city(c.city)) + ' ↗</span></div></button>'
     ).join('');
-    $$('.case', grid).forEach((b, i) => { b.style.transitionDelay = (i % 3) * .06 + 's'; b.addEventListener('click', () => openCase(b.dataset.id)); });
-    filterCases();
   }
-  function filterCases() {
-    let shown = 0;
-    $$('.case', grid).forEach(b => {
-      const ok = (statusFilter === 'all' || b.dataset.status === statusFilter) && (!query || b.dataset.q.indexOf(query) > -1);
-      b.classList.toggle('hide', !ok); if (ok) shown++;
-    });
-    $('#caseEmpty').classList.toggle('show', shown === 0);
-  }
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('[data-id]');
+    if (card) openCase(card.dataset.id);
+  });
+  $('#more').addEventListener('click', () => {
+    const next = limit;
+    limit += 9;
+    renderCases();
+    grid.children[next]?.focus({preventScroll:true});
+  });
+  function filterCases() { limit = 9; renderCases(); }
   function renderChips() {
     const counts = { all: CASES.length }; CASES.forEach(c => { counts[c.status] = (counts[c.status] || 0) + 1; });
     const wrap = $('#statusChips');
-    wrap.innerHTML = ['all', 'risolto', 'irrisolto', 'cold'].filter(k => counts[k]).map(k =>
+    wrap.innerHTML = ['all', 'risolto', 'irrisolto', 'cold', 'incorso'].filter(k => counts[k]).map(k =>
       '<button class="chip" type="button" data-f="' + k + '" aria-pressed="' + (k === statusFilter) + '">' + (k === 'all' ? I18N.t('Tutti', 'All') : STATUS_L(k)) + '<small>' + counts[k] + '</small></button>').join('');
     $$('.chip', wrap).forEach(ch => ch.addEventListener('click', () => {
       statusFilter = ch.dataset.f; $$('.chip', wrap).forEach(x => x.setAttribute('aria-pressed', String(x === ch))); filterCases();
@@ -307,10 +320,14 @@
       '<div class="inside">' + inside.map(x => '<i>' + x + '</i>').join('') + '</div>' +
       '<a class="btn btn-red" href="dossier://case/' + esc(c.id) + '">' + I18N.t('Apri nell\'app', 'Open in the app') + ' <span>↗</span></a>' +
       '<small>' + I18N.t('Non hai ancora l\'app? È in fase di test: ', 'Don\'t have the app yet? It is being tested: ') + '<a href="#scopri" id="sheetLearn">' + I18N.t('scopri come provarla', 'find out how to try it') + '</a>.</small></div>';
-    if (c.source && c.source.url) html += '<div class="src"><span>' + I18N.t('Fonte: ', 'Source: ') + esc(c.source.title || '') + '</span><a href="' + esc(c.source.url) + '" target="_blank" rel="noopener noreferrer">' + I18N.t('Apri la fonte ↗', 'Open the source ↗') + '</a></div>';
+    const date = new Date(c.reviewed + 'T12:00:00Z').toLocaleDateString(loc, {timeZone:'UTC'});
+    html += '<div class="refs"><b>' + I18N.t('Riferimenti pubblici','Public references') + '</b><small>' +
+      I18N.t('Controllo editoriale · ', 'Editorial review · ') + date + '</small>' +
+      c.sources.map((url, n) => '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      (n+1) + ' · ' + esc(new URL(url).hostname) + ' ↗</a>').join('') + '</div>';
     $('#sheetBody').innerHTML = html;
     const learn = $('#sheetLearn'); if (learn) learn.addEventListener('click', () => sheet.close());
-    sheet.showModal();
+    sheet.showModal(); sheet.scrollTop = 0;
   }
   $('#sheetClose').addEventListener('click', () => sheet.close());
   sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
@@ -361,56 +378,19 @@
     if (!reduce) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); paths.forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.transition = 'stroke-dashoffset 1.2s ease ' + (i * .12) + 's'; p.style.strokeDashoffset = 0; }); } }), { threshold: .3 }).observe(board);
   }
 
-  /* ---------- Stili: standard / splatter / natale ---------- */
+  /* ---------- Stili: standard / splatter ---------- */
   const html = document.documentElement;
-  function inSeason(d) { const m = d.getMonth(), g = d.getDate(); return m === 11 || (m === 0 && g <= 6); }
   function applyTheme(t, save) {
     html.setAttribute('data-theme', t);
     $$('[data-theme-pick]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themePick === t)));
-    const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'splatter' ? '#09090a' : '#0a0a0c');
+    const meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'oled' ? '#000000' : t === 'splatter' ? '#09090a' : '#0a0a0c');
     if (save) store.set('dossier-theme', t);
-    if (t === 'natale') startSnow(); else stopSnow();
-    if (t === 'natale') drawLights();
   }
   $$('[data-theme-pick]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick, true)));
 
-  /* neve */
-  const cv = $('#snow'); let snowOn = false, flakes = [], raf = 0;
-  function sizeSnow() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
-  function startSnow() {
-    if (reduce || snowOn) return; snowOn = true; sizeSnow();
-    const n = Math.round(Math.min(110, innerWidth / 12)); flakes = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), r: .8 + Math.random() * 2.4, s: .03 + Math.random() * .07, w: Math.random() * 6.28, a: .35 + Math.random() * .55 }));
-    const ctx = cv.getContext('2d'); let last = performance.now();
-    (function tick(t) {
-      if (!snowOn) return; const dt = Math.min(50, t - last) / 1000; last = t;
-      ctx.clearRect(0, 0, cv.width, cv.height);
-      flakes.forEach(f => {
-        f.y += f.s * dt * 8; f.w += dt * .8; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
-        const x = (f.x + Math.sin(f.w) * .012) * cv.width, y = f.y * cv.height;
-        ctx.globalAlpha = f.a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, f.r * devicePixelRatio, 0, 6.283); ctx.fill();
-      });
-      raf = requestAnimationFrame(tick);
-    })(last);
-  }
-  function stopSnow() { snowOn = false; cancelAnimationFrame(raf); const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height); }
-  addEventListener('resize', () => { if (snowOn) sizeSnow(); if (html.dataset.theme === 'natale') drawLights(); });
-
-  /* luci */
-  function drawLights() {
-    const svg = $('#lights'), w = innerWidth, cols = ['#e63946', '#ffd166', '#3fbf7f', '#5aa0ff'];
-    svg.setAttribute('viewBox', '0 0 ' + w + ' 34'); svg.innerHTML = '';
-    const wire = document.createElementNS(NS, 'path'); wire.setAttribute('d', 'M-4 3 Q' + w / 2 + ' 34 ' + (w + 4) + ' 3'); wire.setAttribute('fill', 'none'); wire.setAttribute('stroke', '#777'); wire.setAttribute('stroke-width', '1'); svg.appendChild(wire);
-    const n = Math.max(8, Math.round(w / 46));
-    for (let i = 0; i < n; i++) {
-      const u = (i + .5) / n, x = u * w, y = 3 + 62 * u * (1 - u);
-      const c = document.createElementNS(NS, 'ellipse'); c.setAttribute('cx', x); c.setAttribute('cy', y + 6); c.setAttribute('rx', 3.4); c.setAttribute('ry', 5); c.setAttribute('fill', cols[i % 4]);
-      c.style.animation = reduce ? 'none' : 'glow ' + (1.6 + (i % 4) * .4) + 's ease-in-out ' + (i * .15) + 's infinite alternate'; svg.appendChild(c);
-    }
-  }
-
-  /* tema iniziale: preferenza salvata, altrimenti natale in stagione */
+  /* tema iniziale: preferenza salvata, altrimenti standard */
   const saved = store.get('dossier-theme');
-  applyTheme(saved && ['standard', 'splatter', 'natale'].indexOf(saved) > -1 ? saved : (inSeason(new Date()) ? 'natale' : 'standard'), false);
+  applyTheme(saved && ['standard', 'splatter', 'oled'].indexOf(saved) > -1 ? saved : 'standard', false);
 
   /* ---------- Icone ---------- */
   const ICONS = [['default', 'Classica', 'Classic'], ['police', 'Polizia', 'Police'], ['tape', 'Nastro giallo', 'Yellow tape'], ['splatter', 'Splatter', 'Splatter'], ['noir', 'Noir', 'Noir'], ['christmas', 'Natale', 'Christmas']];
@@ -457,9 +437,31 @@
   const xr = $('#xray'); if (xr) xr.addEventListener('change', () => $('#gun').classList.toggle('xray', xr.checked));
 
   /* ---------- Lingua ---------- */
-  $$('[data-lang]').forEach(b => b.addEventListener('click', () => I18N.apply(b.dataset.lang)));
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => { I18N.apply(b.dataset.lang); nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
   let startLang = store.get('dossier-lang');
   if (startLang !== 'it' && startLang !== 'en') startLang = /^en/i.test(navigator.language || '') ? 'en' : 'it';
+  const controls = $$('[data-screen]');
+  const preview = $('.preview img'), zoom = $('#zoom');
+  let current = 0;
+  function showScreen(index) {
+    current = (index + controls.length) % controls.length;
+    controls.forEach((b,n) => b.setAttribute('aria-pressed',String(n === current)));
+    $$('.tour article').forEach((a,n) => a.hidden = n !== current);
+    const selected = controls[current];
+    preview.src = 'assets/screenshots/' + selected.dataset.screen + '.webp';
+    preview.alt = selected.textContent;
+    $('.steps span').textContent = String(current+1).padStart(2,'0') + ' / ' + controls.length;
+  }
+  controls.forEach((b,n) => b.addEventListener('click', () => showScreen(n)));
+  $$('.steps button').forEach((b,n) => b.addEventListener('click', () => showScreen(current + (n ? 1 : -1))));
+  document.addEventListener('dossier:lang', () => showScreen(current));
+  $('.preview').addEventListener('click', () => {
+    $('#zoom img').src = preview.src;
+    $('#zoom img').alt = preview.alt;
+    zoom.showModal();
+  });
+  zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+
   I18N.apply(startLang);
 
   /* ---------- Condividi ---------- */

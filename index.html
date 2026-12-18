@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0c">
   <title>DOSSIER — L'archivio dei casi di cronaca nera</title>
-  <meta name="description" content="Dossier è un archivio di 241 casi di cronaca nera, italiani e internazionali: fascicoli con cronologie, mappe, connessioni e fonti pubbliche verificate. App per iPhone e iPad, in fase di test.">
-  <link rel="canonical" href="https://pandoski1970.github.io/Dossier-Web/">
+  <meta name="description" content="Esplora 500 fascicoli di 66 paesi con fonti pubbliche. Scopri SHADOW 3.0, percorsi 3D e lettura immersiva in Dossier per iPhone e iPad.">
+  <link rel="canonical" href="https://dossierarchive.eu/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DOSSIER — L'archivio dei casi di cronaca nera">
-  <meta property="og:description" content="241 fascicoli, 50 paesi, fonti pubbliche. Cronologie, mappe, connessioni e una bacheca delle prove.">
-  <meta property="og:url" content="https://pandoski1970.github.io/Dossier-Web/">
+  <meta property="og:description" content="Esplora 500 fascicoli di 66 paesi con fonti pubbliche. Scopri SHADOW 3.0, percorsi 3D e lettura immersiva in Dossier per iPhone e iPad.">
+  <meta property="og:url" content="https://dossierarchive.eu/">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:image" content="https://pandoski1970.github.io/Dossier-Web/assets/og.jpg">
+  <meta property="og:image" content="https://dossierarchive.eu/assets/og.jpg?v=500">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://pandoski1970.github.io/Dossier-Web/assets/og.jpg">
+  <meta name="twitter:image" content="https://dossierarchive.eu/assets/og.jpg?v=500">
   <link rel="icon" id="favicon" href="assets/dossier-icon.png">
   <link rel="apple-touch-icon" href="assets/dossier-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=500">
   <script>document.documentElement.classList.remove('no-js');</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"Dossier – True Crime","operatingSystem":"iOS, iPadOS","applicationCategory":"BookApplication","description":"Archivio di casi di cronaca nera con cronologie, mappe, connessioni e fonti pubbliche.","inLanguage":["it","en"]}
@@ -31,14 +31,12 @@
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<canvas id="snow" aria-hidden="true"></canvas>
-<svg id="lights" aria-hidden="true"></svg>
 
 <header class="site-header">
   <a class="wordmark" href="#inizio" aria-label="Dossier, torna all'inizio"><img id="brandIcon" src="assets/dossier-icon.png" alt="" width="32" height="32"><span>DOSSIER<span class="accent">.</span></span></a>
   <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Principale">
-    <a href="#esperienza">Esperienza</a>
+    <a href="#schermate">App</a>
     <a href="#archivio">Fascicoli</a>
     <a href="#laboratorio">Laboratorio</a>
     <a href="#bacheca">Bacheca</a>
@@ -56,15 +54,126 @@
     <div class="eyebrow"><span class="live-dot"></span> Archivio dei casi di cronaca nera <span class="label" style="color:#6f6a64">N° 001</span></div>
     <p class="hero-kicker">OSSERVA I DETTAGLI.</p>
     <h1>Ogni caso<br>ha una <em>storia.</em></h1>
-    <p class="hero-lead">241 fascicoli da esplorare: cronologie, mappe, connessioni tra i fatti e le fonti pubbliche da cui nascono.</p>
+    <p class="hero-lead">500 fascicoli da 66 paesi. Segui i fatti sulla mappa, consulta i documenti e chiedi a SHADOW di mostrarti le fonti.</p>
     <div class="hero-actions">
       <a class="btn btn-red" href="#archivio">Sfoglia i fascicoli <span>↗</span></a>
-      <a class="link" href="#laboratorio">Entra nel laboratorio ↓</a>
+      <a class="link" href="#schermate">Guarda l’app ↓</a>
     </div>
     <div class="hero-foot"><span class="label">Casi · Mappe · Cronologie · Connessioni</span><span class="label">1865 — 2023</span></div>
   </div>
 
-  <div class="desk" id="desk" role="img" aria-label="Una scrivania investigativa: un fascicolo, un segnaposto numerato, un righello. Muovendo il cursore una torcia a luce ultravioletta rivela impronte e una scritta nascosta.">
+  <a class="devices" href="#schermate" aria-label="Esplora le schermate di Dossier">
+    <img src="assets/screenshots/39-UV.webp" alt="" width="660" height="1435">
+    <img src="assets/screenshots/44-Percorso.webp" alt="" width="660" height="1435" fetchpriority="high">
+  </a>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="tape-run" id="tapeRun1"></div></div>
+
+<div class="ticker" aria-label="Categorie dell'archivio"><div class="ticker-run" id="tickerRun"></div></div>
+
+<section class="screens section" id="schermate"><div class="wrap">
+  <div class="sec-head"><span>00 / DENTRO L'APP</span><span>SCHERMATE REALI</span></div>
+  <div class="tour">
+    <button class="preview" aria-label="Ingrandisci schermata"><img width="660" height="1435" src="assets/screenshots/43-Copertina.webp" alt="Fascicolo" loading="lazy"></button>
+    <div><div class="choices"><button data-screen="43-Copertina" aria-pressed="true">Fascicolo</button>
+<button data-screen="44-Percorso" aria-pressed="false">Mappa 3D</button>
+<button data-screen="40-Prove" aria-pressed="false">Prove</button>
+<button data-screen="36-Shadow" aria-pressed="false">SHADOW 3.0</button>
+<button data-screen="34-Libro" aria-pressed="false">Libro</button>
+<button data-screen="35-Fonti" aria-pressed="false">Riscontri</button>
+<button data-screen="42-Trasparenza" aria-pressed="false">Trasparenza</button>
+<button data-screen="41-Cold" aria-pressed="false">Cold Case</button>
+<button data-screen="45-Indagine" aria-pressed="false">Indagini</button>
+<button data-screen="38-Sviluppi" aria-pressed="false">Sviluppi</button>
+<button data-screen="39-UV" aria-pressed="false">Impronta UV</button>
+</div><div aria-live="polite"><article ><h2>Un caso, più percorsi</h2><p>Parti dalla copertina. Puoi leggere la storia, ascoltarla o seguire i luoghi della vicenda. Durante l’ascolto, sui dispositivi compatibili, i comandi restano nella Dynamic Island.</p></article>
+<article hidden><h2>Dallas, tappa per tappa</h2><p>Segui il corteo di Kennedy sulla vista satellitare. Tre percorsi illustrano luoghi documentati in sequenza. Le linee tra le tappe sono indicative.</p></article>
+<article hidden><h2>Dentro i documenti</h2><p>Filtra 27 schede in 17 fascicoli per reperti, perizie, testimonianze o atti. Più schede possono rimandare allo stesso documento originale.</p></article>
+<article hidden><h2>Una domanda alla volta</h2><p>Chiedi cosa è accertato e cosa rimane un’ipotesi. SHADOW mantiene il contesto sul dispositivo e indica quali riferimenti consultare.</p></article>
+<article hidden><h2>Riprendi dal paragrafo</h2><p>Scegli carattere, dimensioni e spaziatura. La modalità libro conserva la posizione e mostra quanto manca alla fine del racconto.</p></article>
+<article hidden><h2>Dal testo alla fonte</h2><p>Nelle storie in italiano, apri i riscontri disponibili sotto i paragrafi. Le fonti generali riguardano il fascicolo nel suo insieme.</p></article>
+<article hidden><h2>Cosa sappiamo davvero?</h2><p>Controlla la data della revisione, lo stato del procedimento e i punti controversi. La scheda distingue i rimandi mirati dal totale delle fonti.</p></article>
+<article hidden><h2>86 casi senza soluzione</h2><p>Esplora insieme 77 casi irrisolti e 9 cold case. Filtra quelli con uno sviluppo documentato o apri un caso dal widget sulla schermata Home.</p></article>
+<article hidden><h2>Che fine ha fatto D. B. Cooper?</h2><p>Leggi l’ultima notizia presente in archivio e confrontala con le domande ancora aperte. La data indica fino a quando arrivano le informazioni raccolte.</p></article>
+<article hidden><h2>Le novità del fascicolo</h2><p>Consulta data e fonte di uno sviluppo giudiziario. Gli avvisi facoltativi seguono gli aggiornamenti inclusi nell’app.</p></article>
+<article hidden><h2>Il primo indizio</h2><p>Una luce viola attraversa un’impronta disegnata per l’apertura. Puoi disattivare le transizioni cinematografiche nelle impostazioni.</p></article>
+</div><div class="steps"><button aria-label="Schermata precedente">←</button><span>01 / 11</span><button aria-label="Schermata successiva">→</button></div>
+    <small>Versione di prova · Schermate in italiano</small></div>
+  </div>
+  <dialog id="zoom"><form method="dialog"><button aria-label="Chiudi">×</button></form><img alt=""></dialog>
+</div></section>
+<!-- ============ ESPERIENZA ============ -->
+<section class="section wrap" id="esperienza">
+  <div class="sec-head"><span>01 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
+  <div class="intro">
+    <h2 class="reveal">La complessità<br>messa <em>a fuoco.</em></h2>
+    <p class="reveal d1">Dossier riunisce casi, luoghi, persone e periodi in un'interfaccia pensata per orientarsi: ogni fascicolo è un punto di partenza, non una conclusione.</p>
+  </div>
+  <div class="cards-3">
+    <article class="card stat-card reveal">
+      <div class="row label"><span>Il catalogo</span><span>01—A</span></div>
+      <div class="big" data-count="500">500</div>
+      <h3>Fascicoli in archivio</h3>
+      <p>Da Lincoln (1865) ai casi del Novecento e di oggi: omicidi, misteri, terrorismo, truffe, criminalità organizzata.</p>
+    </article>
+    <article class="card stat-card reveal d1">
+      <div class="row label"><span>Stato dei casi</span><span>02—A</span></div>
+      <div class="pair"><div><strong class="accent" data-count="99">99</strong><span>IRRISOLTI, FREDDI O IN CORSO</span></div><div><strong style="color:var(--green)" data-count="401">401</strong><span>RISOLTI</span></div></div>
+      <div class="bar" aria-hidden="true"><i class="s-irrisolto" data-w="19.8"></i><i class="s-risolto" data-w="80.2"></i></div>
+      <div class="legend-dots"><span><i class="s-risolto"></i>Risolto 401</span><span><i class="s-irrisolto"></i>Irrisolto 77</span><span><i class="s-cold"></i>Cold case 9</span><span><i class="s-incorso"></i>In corso 13</span></div>
+    </article>
+    <article class="card stat-card reveal d2">
+      <div class="row label"><span>Geografia</span><span>03—A</span></div>
+      <div class="mini-map" aria-hidden="true">
+        <svg viewBox="0 0 360 150"><defs><pattern id="mg" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#39414433"/></pattern></defs><rect width="360" height="150" fill="url(#mg)"/>
+          <g fill="#1a2328" stroke="#4d5b55" stroke-width="1"><path d="M22 36l34-14 40 6 14 22-12 22-30 8-14 28-26-10-12-30z"/><path d="M150 30l36-14 52 6 28 18-8 28-38 8-12 32-34-6-20-34z"/><path d="M262 40l42-16 36 18 8 30-24 24-30 2-22 26-26-12-8-34z"/></g>
+          <path d="M58 58Q120 6 190 40T300 72" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 5"/>
+          <g fill="var(--accent)" stroke="#fff6"><circle cx="58" cy="58" r="4"/><circle cx="190" cy="40" r="4"/><circle cx="244" cy="86" r="4"/><circle cx="300" cy="72" r="4"/><circle cx="120" cy="92" r="3.4" fill="var(--green)"/><circle cx="318" cy="112" r="3.4" fill="var(--green)"/></g>
+        </svg>
+      </div>
+      <h3>66 paesi, un solo archivio</h3>
+      <p>Un globo e una mappa per leggere dove sono accaduti i fatti, con una mappa di calore e la cronologia animata.</p>
+    </article>
+  </div>
+  <div class="facts reveal">
+    <div><strong data-count="500">500</strong><span>Fascicoli</span></div>
+    <div><strong data-count="86">86</strong><span>Irrisolti e cold case</span></div>
+    <div><strong data-count="66">66</strong><span>Paesi</span></div>
+    <div><strong>158 anni</strong><span>Dal 1865 al 2023</span></div>
+  </div>
+</section>
+
+<!-- ============ FASCICOLI ============ -->
+<section class="section wrap" id="archivio" style="padding-top:20px">
+  <div class="sec-head"><span>02 / I FASCICOLI</span><span>INDICE COMPLETO</span></div>
+  <div class="intro">
+    <h2 class="reveal">Apri un <em>fascicolo.</em></h2>
+    <p class="reveal d1">Cerca un titolo, un luogo, un anno o una categoria. Apri una scheda per leggere la sintesi e consultare i riferimenti.</p>
+  </div>
+  <div class="explorer-tools reveal">
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Cerca un fascicolo</span><input id="caseSearch" type="search" placeholder="Cerca per titolo, luogo, anno…" autocomplete="off"></label>
+    <div class="chips" id="statusChips" role="group" aria-label="Filtra per stato"></div>
+  </div>
+  <div class="results" role="status" id="results"></div>
+  <div class="case-grid" id="caseGrid"></div>
+  <p class="empty" id="caseEmpty">Nessun fascicolo corrisponde alla ricerca.</p>
+  <button class="btn more" id="more" aria-controls="caseGrid">Mostra altri fascicoli ↓</button>
+  <noscript><p class="note">Per sfogliare i fascicoli serve JavaScript.</p></noscript>
+  <p class="note">Lo stato indicato è quello del catalogo alla data del controllo editoriale. Per gli sviluppi successivi consulta le fonti originali.</p>
+</section>
+
+<section class="band" aria-label="Il metodo">
+  <div class="wrap">
+    <div class="sec-head"><span>03 / IL METODO</span><span>DOCUMENTARE CON ATTENZIONE</span></div>
+    <p class="q reveal">Prima i fatti.<br><em>Poi le connessioni.</em></p>
+    <div class="foot"><span class="label">Osservare · Contestualizzare · Approfondire</span><span class="stamp">Fatti<br>prima<br>di tutto</span></div>
+  </div>
+</section>
+
+<!-- ============ LABORATORIO ============ -->
+<section class="wrap uv-lab">
+<div><span class="label">UV / 365 NM</span><h2>Tracce invisibili.</h2><p>Sposta la luce sulla scrivania con il dito o il mouse. Trova le impronte e leggi il messaggio nascosto.</p></div>  <div class="desk" id="desk" role="img" aria-label="Una scrivania investigativa: un fascicolo, un segnaposto numerato, un righello. Muovendo il cursore una torcia a luce ultravioletta rivela impronte e una scritta nascosta.">
     <div class="desk-top"><span>SCRIVANIA / ARCHIVIO N. 001</span><span>RISERVATO</span></div>
     <svg class="desk-svg" viewBox="0 0 520 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
@@ -128,78 +237,6 @@
     <div class="desk-bottom"><span>FIG. 01 — LA SCRIVANIA</span><span>LUCE UV / 365 NM</span></div>
   </div>
 </section>
-
-<div class="tape" aria-hidden="true"><div class="tape-run" id="tapeRun1"></div></div>
-
-<div class="ticker" aria-label="Categorie dell'archivio"><div class="ticker-run" id="tickerRun"></div></div>
-
-<!-- ============ ESPERIENZA ============ -->
-<section class="section wrap" id="esperienza">
-  <div class="sec-head"><span>01 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
-  <div class="intro">
-    <h2 class="reveal">La complessità<br>messa <em>a fuoco.</em></h2>
-    <p class="reveal d1">Dossier riunisce casi, luoghi, persone e periodi in un'interfaccia pensata per orientarsi: ogni fascicolo è un punto di partenza, non una conclusione.</p>
-  </div>
-  <div class="cards-3">
-    <article class="card stat-card reveal">
-      <div class="row label"><span>Il catalogo</span><span>01—A</span></div>
-      <div class="big" data-count="241">241</div>
-      <h3>Fascicoli in archivio</h3>
-      <p>Da Lincoln (1865) ai casi del Novecento e di oggi: omicidi, misteri, terrorismo, truffe, criminalità organizzata.</p>
-    </article>
-    <article class="card stat-card reveal d1">
-      <div class="row label"><span>Stato dei casi</span><span>02—A</span></div>
-      <div class="pair"><div><strong class="accent" data-count="73">73</strong><span>IRRISOLTI, FREDDI O IN CORSO</span></div><div><strong style="color:var(--green)" data-count="168">168</strong><span>RISOLTI</span></div></div>
-      <div class="bar" aria-hidden="true"><i class="s-irrisolto" data-w="30"></i><i class="s-risolto" data-w="70"></i></div>
-      <div class="legend-dots"><span><i class="s-risolto"></i>Risolto 168</span><span><i class="s-irrisolto"></i>Irrisolto 52</span><span><i class="s-cold"></i>Cold case 9</span><span><i class="s-incorso"></i>In corso 12</span></div>
-    </article>
-    <article class="card stat-card reveal d2">
-      <div class="row label"><span>Geografia</span><span>03—A</span></div>
-      <div class="mini-map" aria-hidden="true">
-        <svg viewBox="0 0 360 150"><defs><pattern id="mg" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#39414433"/></pattern></defs><rect width="360" height="150" fill="url(#mg)"/>
-          <g fill="#1a2328" stroke="#4d5b55" stroke-width="1"><path d="M22 36l34-14 40 6 14 22-12 22-30 8-14 28-26-10-12-30z"/><path d="M150 30l36-14 52 6 28 18-8 28-38 8-12 32-34-6-20-34z"/><path d="M262 40l42-16 36 18 8 30-24 24-30 2-22 26-26-12-8-34z"/></g>
-          <path d="M58 58Q120 6 190 40T300 72" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4 5"/>
-          <g fill="var(--accent)" stroke="#fff6"><circle cx="58" cy="58" r="4"/><circle cx="190" cy="40" r="4"/><circle cx="244" cy="86" r="4"/><circle cx="300" cy="72" r="4"/><circle cx="120" cy="92" r="3.4" fill="var(--green)"/><circle cx="318" cy="112" r="3.4" fill="var(--green)"/></g>
-        </svg>
-      </div>
-      <h3>50 paesi, un solo archivio</h3>
-      <p>Un globo e una mappa per leggere dove sono accaduti i fatti, con una mappa di calore e la cronologia animata.</p>
-    </article>
-  </div>
-  <div class="facts reveal">
-    <div><strong data-count="241">241</strong><span>Fascicoli</span></div>
-    <div><strong data-count="237">237</strong><span>Con fonte verificata</span></div>
-    <div><strong data-count="50">50</strong><span>Paesi</span></div>
-    <div><strong>158 anni</strong><span>Dal 1865 al 2023</span></div>
-  </div>
-</section>
-
-<!-- ============ FASCICOLI ============ -->
-<section class="section wrap" id="archivio" style="padding-top:20px">
-  <div class="sec-head"><span>02 / I FASCICOLI</span><span>UNA SELEZIONE DALL'ARCHIVIO</span></div>
-  <div class="intro">
-    <h2 class="reveal">Apri un <em>fascicolo.</em></h2>
-    <p class="reveal d1">Dodici casi dell'archivio, dai più antichi ai grandi misteri del Novecento. Filtra per stato, cerca per parola e apri la scheda: testo, punti chiave, cifre e fonte.</p>
-  </div>
-  <div class="explorer-tools reveal">
-    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Cerca un fascicolo</span><input id="caseSearch" type="search" placeholder="Cerca per titolo, luogo, anno…" autocomplete="off"></label>
-    <div class="chips" id="statusChips" role="group" aria-label="Filtra per stato"></div>
-  </div>
-  <div class="case-grid" id="caseGrid"></div>
-  <p class="empty" id="caseEmpty">Nessun fascicolo corrisponde alla ricerca.</p>
-  <noscript><p class="note">Per sfogliare i fascicoli serve JavaScript.</p></noscript>
-  <p class="note">Anteprima di una parte del catalogo. Testi, date e fonti sono quelli dell'app; le cifre su morti e feriti sono mostrate solo dove confermate da Wikidata e da Wikipedia.</p>
-</section>
-
-<section class="band" aria-label="Il metodo">
-  <div class="wrap">
-    <div class="sec-head"><span>03 / IL METODO</span><span>DOCUMENTARE CON ATTENZIONE</span></div>
-    <p class="q reveal">Prima i fatti.<br><em>Poi le connessioni.</em></p>
-    <div class="foot"><span class="label">Osservare · Contestualizzare · Approfondire</span><span class="stamp">Fatti<br>prima<br>di tutto</span></div>
-  </div>
-</section>
-
-<!-- ============ LABORATORIO ============ -->
 <section class="section wrap" id="laboratorio">
   <div class="sec-head"><span>04 / IL LABORATORIO</span><span>I DETTAGLI CHE FANNO LA DIFFERENZA</span></div>
   <div class="intro">
@@ -709,30 +746,12 @@
 </section>
 
 <!-- ============ SCHERMATE ============ -->
-<section class="screens section" id="schermate">
-  <div class="wrap">
-    <div class="sec-head"><span>06 / DENTRO L'APP</span><span>SCHERMATE REALI</span></div>
-    <div class="intro">
-      <h2 class="reveal">Il progetto,<br><em>da vicino.</em></h2>
-      <p class="reveal d1">Dalla panoramica ai fascicoli, dalla mappa alla ricerca e alla timeline: cinque schermate dell'app.</p>
-    </div>
-    <div class="phone-row">
-      <figure class="phone reveal"><div class="frame"><img src="assets/screenshots/dossier-screen-1.webp" alt="Schermata principale di Dossier con catalogo e mappa" loading="lazy" width="720" height="1565"></div><figcaption><span>01</span><div><b>Panoramica</b><small>HOME / ARCHIVIO</small></div></figcaption></figure>
-      <figure class="phone reveal d1"><div class="frame"><img src="assets/screenshots/dossier-screen-2.webp" alt="Dettaglio del fascicolo di un caso" loading="lazy" width="720" height="1565"></div><figcaption><span>02</span><div><b>Fascicolo</b><small>CASE DETAIL</small></div></figcaption></figure>
-      <figure class="phone reveal d2"><div class="frame"><img src="assets/screenshots/dossier-screen-3.webp" alt="Mappa globale interattiva dei casi" loading="lazy" width="720" height="1565"></div><figcaption><span>03</span><div><b>Mappa</b><small>GLOBAL MAP</small></div></figcaption></figure>
-      <figure class="phone reveal d1"><div class="frame"><img src="assets/screenshots/dossier-screen-4.webp" alt="Ricerca e categorie nell'app Dossier" loading="lazy" width="720" height="1565"></div><figcaption><span>04</span><div><b>Ricerca</b><small>DISCOVERY</small></div></figcaption></figure>
-      <figure class="phone reveal d2"><div class="frame"><img src="assets/screenshots/dossier-screen-5.webp" alt="Timeline cronologica globale nell'app Dossier" loading="lazy" width="720" height="1565"></div><figcaption><span>05</span><div><b>Timeline</b><small>CHRONOLOGY</small></div></figcaption></figure>
-    </div>
-    <p class="note">Schermate dell'app Dossier in versione di prova: l'aspetto può cambiare prima dell'uscita.</p>
-  </div>
-</section>
-
 <!-- ============ STILI E ICONE ============ -->
 <section class="section wrap" id="stili">
   <div class="sec-head"><span>07 / STILI E ICONE</span><span>DOSSIER, A MODO TUO</span></div>
   <div class="intro">
     <h2 class="reveal">Tre stili,<br>sei <em>icone.</em></h2>
-    <p class="reveal d1">L'app cambia pelle: il classico, uno stile Splatter più grigio e noir, e un tema natalizio che si accende da solo dal 1° dicembre al 6 gennaio. Provali qui: il sito si trasforma.</p>
+    <p class="reveal d1">Prova i tre temi del sito. Nell’app puoi scegliere l’aspetto chiaro, scuro o nero OLED, oppure seguire le impostazioni del dispositivo.</p>
   </div>
   <div class="theme-grid" id="themeGrid">
     <button class="theme-card reveal" data-theme-pick="standard" aria-pressed="true">
@@ -744,13 +763,12 @@
         <svg class="deco" viewBox="0 0 300 190" aria-hidden="true"><g fill="#8e0e19"><path d="M0 0H300V4H0Z"/><rect x="214" y="0" width="7" height="46" rx="3.5"/><circle cx="217.5" cy="50" r="6"/><rect x="262" y="0" width="5" height="26" rx="2.5"/><circle cx="264.5" cy="29" r="4.4"/><rect x="176" y="0" width="5" height="16" rx="2.5"/><circle cx="178.5" cy="19" r="4"/></g><g fill="#8e0e19"><circle cx="250" cy="110" r="22"/><circle cx="236" cy="124" r="10"/><circle cx="268" cy="96" r="9"/><circle cx="214" cy="104" r="4"/><circle cx="286" cy="130" r="3.4"/><circle cx="224" cy="150" r="3"/></g></svg></div>
       <div class="theme-body"><span class="label">Noir</span><b>Splatter</b><span>Grigio e nero, con rosso sangue misurato: qualche goccia sui bordi, mai sui casi sensibili.</span></div>
     </button>
-    <button class="theme-card reveal d2" data-theme-pick="natale" aria-pressed="false">
-      <div class="theme-prev tp-natale"><div class="tt">DOSSIER</div><div class="tl"></div><div class="row" style="width:88%"></div><div class="row" style="width:62%"></div><div class="row" style="width:76%"></div>
-        <svg class="deco" viewBox="0 0 300 190" aria-hidden="true"><path d="M0 0H300V5H0Z" fill="#f6f9ff"/><g fill="#f6f9ff"><circle cx="24" cy="5" r="9"/><circle cx="66" cy="5" r="6"/><circle cx="118" cy="5" r="10"/><circle cx="170" cy="5" r="7"/><circle cx="220" cy="5" r="11"/><circle cx="270" cy="5" r="6"/></g><path d="M-4 16 Q150 52 304 16" fill="none" stroke="#888" stroke-width="1"/><g><circle cx="30" cy="30" r="5" fill="#e63946"/><circle cx="78" cy="38" r="5" fill="#ffd166"/><circle cx="130" cy="42" r="5" fill="#3fbf7f"/><circle cx="182" cy="40" r="5" fill="#5aa0ff"/><circle cx="234" cy="33" r="5" fill="#e63946"/><circle cx="280" cy="24" r="5" fill="#ffd166"/></g><g fill="#fff" opacity=".8"><circle cx="40" cy="120" r="2"/><circle cx="90" cy="150" r="1.6"/><circle cx="160" cy="130" r="2.2"/><circle cx="210" cy="160" r="1.6"/><circle cx="260" cy="110" r="2"/></g></svg></div>
-      <div class="theme-body"><span class="label">Dal 1° dicembre al 6 gennaio</span><b>Natale</b><span>Neve sui bordi, luci, una leggera nevicata e auguri nelle notifiche.</span></div>
+    <button class="theme-card" data-theme-pick="oled" aria-pressed="false">
+      <div class="theme-prev tp-oled"><div class="tt">DOSSIER</div><div class="tl"></div><div class="row" style="width:88%"></div><div class="row" style="width:62%"></div></div>
+      <div class="theme-body"><span class="label">OLED</span><b>Nero assoluto</b><span>Sfondo nero e testo chiaro per la lettura al buio.</span></div>
     </button>
   </div>
-  <p class="note" id="themeNote">Lo stile scelto resta salvato in questo browser. Il tema Natale si attiva da solo in stagione.</p>
+  <p class="note" id="themeNote">Lo stile scelto resta salvato in questo browser.</p>
 
   <div class="icon-row" id="iconRow" role="group" aria-label="Icone dell'app"></div>
 </section>
@@ -760,21 +778,21 @@
   <div class="sec-head"><span>08 / FONTI E VERIFICA</span><span>DA DOVE VIENE OGNI DATO</span></div>
   <div class="intro">
     <h2 class="reveal">La verità parte<br><em>dalle fonti.</em></h2>
-    <p class="reveal d1">Ogni fascicolo cita le fonti pubbliche da cui nasce. Dove una pagina di riferimento esiste, i fatti sono stati controllati e la data del controllo è indicata nell'app.</p>
+    <p class="reveal d1">Distingui i riscontri su un singolo passaggio dai riferimenti generali sul caso. La scheda Trasparenza raccoglie fonti, questioni controverse e storico delle revisioni.</p>
   </div>
   <div class="sources-grid">
     <div class="source-list reveal">
-      <article class="source"><span class="n">01</span><div><h3>Wikipedia e Wikidata</h3><p>Testi, date, luoghi e identificativi dei casi; 237 fascicoli su 241 sono stati confrontati con la pagina di riferimento.</p></div><small>CC BY-SA · CC0</small></article>
+      <article class="source"><span class="n">01</span><div><h3>Wikipedia e Wikidata</h3><p>Le voci enciclopediche aiutano a ricostruire il contesto. I collegamenti negli articoli permettono di risalire ai documenti citati.</p></div><small>CC BY-SA · CC0</small></article>
       <article class="source"><span class="n">02</span><div><h3>FBI Most Wanted</h3><p>L'elenco dei ricercati dell'FBI, aggiornato dal vivo, con avvisi opzionali.</p></div><small>DOMINIO PUBBLICO</small></article>
       <article class="source"><span class="n">03</span><div><h3>Eurostat e Police UK</h3><p>Statistiche europee sui reati e mappa dei reati in Inghilterra, Galles e Irlanda del Nord.</p></div><small>OPEN DATA</small></article>
-      <article class="source"><span class="n">04</span><div><h3>Aggiornamenti e controlli</h3><p>I casi aperti riportano l'ultimo sviluppo noto con fonte e data; le cifre su morti e feriti compaiono solo se confermate in due fonti.</p></div><small>CONTROLLO MANUALE</small></article>
+      <article class="source"><span class="n">04</span><div><h3>Aggiornamenti e controlli</h3><p>Gli sviluppi documentati entrano nel fascicolo con gli aggiornamenti del catalogo. Gli avvisi sono facoltativi.</p></div><small>CONTROLLO MANUALE</small></article>
     </div>
     <aside class="card rules reveal d1">
       <span class="label">Regole di tutela</span>
       <h3>Rispetto, prima di tutto.</h3>
       <ul>
         <li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Nessuna fotografia di persone per i casi con minorenni o per i fatti recenti.</li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 8-9 9-5-1-9-4-9-9V7z"/></svg>Notifiche e widget non propongono casi sensibili o ancora aperti.</li>
+        <li><svg viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 8-9 9-5-1-9-4-9-9V7z"/></svg>Le anteprime web escludono le coordinate dei luoghi.</li>
         <li><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Fatti, resoconti, dichiarazioni e ipotesi restano distinguibili.</li>
         <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>Ogni controllo ha una data. Dove un fatto non è verificato, l'app lo dice.</li>
       </ul>
@@ -816,8 +834,8 @@
   <div class="sheet-body" id="sheetBody"></div>
 </dialog>
 
-<script src="cases-data.js"></script>
-<script src="i18n.js"></script>
-<script src="script.js"></script>
+<script src="cases-data.js?v=500"></script>
+<script src="i18n.js?v=500"></script>
+<script src="script.js?v=500"></script>
 </body>
 </html>
