@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-theme="standard" class="no-js">
+<html lang="it" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,17 +12,17 @@
   <meta property="og:description" content="Esplora 500 fascicoli di 66 paesi con fonti pubbliche. Scopri SHADOW 3.0, percorsi 3D e lettura immersiva in Dossier per iPhone e iPad.">
   <meta property="og:url" content="https://dossierarchive.eu/">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:image" content="https://dossierarchive.eu/assets/og.jpg?v=500">
+  <meta property="og:image" content="https://dossierarchive.eu/assets/og.jpg?v=501">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://dossierarchive.eu/assets/og.jpg?v=500">
+  <meta name="twitter:image" content="https://dossierarchive.eu/assets/og.jpg?v=501">
   <link rel="icon" id="favicon" href="assets/dossier-icon.png">
   <link rel="apple-touch-icon" href="assets/dossier-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=500">
+  <link rel="stylesheet" href="styles.css?v=501">
   <script>document.documentElement.classList.remove('no-js');</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"Dossier – True Crime","operatingSystem":"iOS, iPadOS","applicationCategory":"BookApplication","description":"Archivio di casi di cronaca nera con cronologie, mappe, connessioni e fonti pubbliche.","inLanguage":["it","en"]}
@@ -37,12 +37,10 @@
   <button class="menu-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
   <nav class="nav" id="nav" aria-label="Principale">
     <a href="#schermate">App</a>
-    <a href="#archivio">Fascicoli</a>
+    <a href="#metodo">Metodo</a>
     <a href="#laboratorio">Laboratorio</a>
-    <a href="#bacheca">Bacheca</a>
-    <a href="#stili">Stili</a>
     <a href="#fonti">Fonti</a>
-    <a class="cta" href="#scopri">Scopri Dossier ↗</a>
+    <a class="cta" href="#scopri">Scopri Dossier <span aria-hidden="true">↗</span></a>
     <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </nav>
 </header>
@@ -56,8 +54,8 @@
     <h1>Ogni caso<br>ha una <em>storia.</em></h1>
     <p class="hero-lead">500 fascicoli da 66 paesi. Segui i fatti sulla mappa, consulta i documenti e chiedi a SHADOW di mostrarti le fonti.</p>
     <div class="hero-actions">
-      <a class="btn btn-red" href="#archivio">Sfoglia i fascicoli <span>↗</span></a>
-      <a class="link" href="#schermate">Guarda l’app ↓</a>
+      <a class="btn btn-red" href="#schermate">Esplora l’app <span>↗</span></a>
+      <a class="link" href="#metodo">Il metodo ↓</a>
     </div>
     <div class="hero-foot"><span class="label">Casi · Mappe · Cronologie · Connessioni</span><span class="label">1865 — 2023</span></div>
   </div>
@@ -70,42 +68,41 @@
 
 <div class="tape" aria-hidden="true"><div class="tape-run" id="tapeRun1"></div></div>
 
-<div class="ticker" aria-label="Categorie dell'archivio"><div class="ticker-run" id="tickerRun"></div></div>
-
 <section class="screens section" id="schermate"><div class="wrap">
-  <div class="sec-head"><span>00 / DENTRO L'APP</span><span>SCHERMATE REALI</span></div>
-  <div class="tour">
-    <button class="preview" aria-label="Ingrandisci schermata"><img width="660" height="1435" src="assets/screenshots/43-Copertina.webp" alt="Fascicolo" loading="lazy"></button>
-    <div><div class="choices"><button data-screen="43-Copertina" aria-pressed="true">Fascicolo</button>
-<button data-screen="44-Percorso" aria-pressed="false">Mappa 3D</button>
-<button data-screen="40-Prove" aria-pressed="false">Prove</button>
-<button data-screen="36-Shadow" aria-pressed="false">SHADOW 3.0</button>
-<button data-screen="34-Libro" aria-pressed="false">Libro</button>
-<button data-screen="35-Fonti" aria-pressed="false">Riscontri</button>
-<button data-screen="42-Trasparenza" aria-pressed="false">Trasparenza</button>
-<button data-screen="41-Cold" aria-pressed="false">Cold Case</button>
-<button data-screen="45-Indagine" aria-pressed="false">Indagini</button>
-<button data-screen="38-Sviluppi" aria-pressed="false">Sviluppi</button>
-<button data-screen="39-UV" aria-pressed="false">Impronta UV</button>
-</div><div aria-live="polite"><article ><h2>Un caso, più percorsi</h2><p>Parti dalla copertina. Puoi leggere la storia, ascoltarla o seguire i luoghi della vicenda. Durante l’ascolto, sui dispositivi compatibili, i comandi restano nella Dynamic Island.</p></article>
-<article hidden><h2>Dallas, tappa per tappa</h2><p>Segui il corteo di Kennedy sulla vista satellitare. Tre percorsi illustrano luoghi documentati in sequenza. Le linee tra le tappe sono indicative.</p></article>
-<article hidden><h2>Dentro i documenti</h2><p>Filtra 27 schede in 17 fascicoli per reperti, perizie, testimonianze o atti. Più schede possono rimandare allo stesso documento originale.</p></article>
-<article hidden><h2>Una domanda alla volta</h2><p>Chiedi cosa è accertato e cosa rimane un’ipotesi. SHADOW mantiene il contesto sul dispositivo e indica quali riferimenti consultare.</p></article>
-<article hidden><h2>Riprendi dal paragrafo</h2><p>Scegli carattere, dimensioni e spaziatura. La modalità libro conserva la posizione e mostra quanto manca alla fine del racconto.</p></article>
-<article hidden><h2>Dal testo alla fonte</h2><p>Nelle storie in italiano, apri i riscontri disponibili sotto i paragrafi. Le fonti generali riguardano il fascicolo nel suo insieme.</p></article>
-<article hidden><h2>Cosa sappiamo davvero?</h2><p>Controlla la data della revisione, lo stato del procedimento e i punti controversi. La scheda distingue i rimandi mirati dal totale delle fonti.</p></article>
-<article hidden><h2>86 casi senza soluzione</h2><p>Esplora insieme 77 casi irrisolti e 9 cold case. Filtra quelli con uno sviluppo documentato o apri un caso dal widget sulla schermata Home.</p></article>
-<article hidden><h2>Che fine ha fatto D. B. Cooper?</h2><p>Leggi l’ultima notizia presente in archivio e confrontala con le domande ancora aperte. La data indica fino a quando arrivano le informazioni raccolte.</p></article>
-<article hidden><h2>Le novità del fascicolo</h2><p>Consulta data e fonte di uno sviluppo giudiziario. Gli avvisi facoltativi seguono gli aggiornamenti inclusi nell’app.</p></article>
-<article hidden><h2>Il primo indizio</h2><p>Una luce viola attraversa un’impronta disegnata per l’apertura. Puoi disattivare le transizioni cinematografiche nelle impostazioni.</p></article>
-</div><div class="steps"><button aria-label="Schermata precedente">←</button><span>01 / 11</span><button aria-label="Schermata successiva">→</button></div>
-    <small>Versione di prova · Schermate in italiano</small></div>
+ <div class="sec-head"><span>01 / DENTRO L'APP</span><span>ANTEPRIMA INTERATTIVA</span></div>
+ <div class="exhibit reveal">
+  <div class="lightbox">
+    <div class="reticle" aria-hidden="true"></div>
+    <button class="preview" aria-label="Ingrandisci schermata"><img width="660" height="1435" src="assets/screenshots/40-Prove.webp" alt="Prove"><span aria-hidden="true">⤢</span></button>
   </div>
-  <dialog id="zoom"><form method="dialog"><button aria-label="Chiudi">×</button></form><img alt=""></dialog>
+  <div class="feature">
+    <div class="steps"><span>01 / 08</span><div class="track"><i></i></div><button aria-label="Schermata precedente">←</button><button aria-label="Schermata successiva">→</button></div>
+    <div class="copy" aria-live="polite">
+<article ><span class="feature-title">Prove</span><h2>Dentro i documenti</h2><p>Filtra 27 schede in 17 fascicoli per reperti, perizie, testimonianze o atti. Più schede possono rimandare allo stesso documento originale.</p></article>
+<article hidden><span class="feature-title">Mappa 3D</span><h2>Dallas, tappa per tappa</h2><p>Segui il corteo di Kennedy sulla vista satellitare. Tre percorsi illustrano luoghi documentati in sequenza. Le linee tra le tappe sono indicative.</p></article>
+<article hidden><span class="feature-title">SHADOW 3.0</span><h2>Una domanda alla volta</h2><p>Chiedi cosa è accertato e cosa rimane un’ipotesi. SHADOW mantiene il contesto sul dispositivo e indica quali riferimenti consultare.</p></article>
+<article hidden><span class="feature-title">Libro</span><h2>Riprendi dal paragrafo</h2><p>Scegli carattere, dimensioni e spaziatura. La modalità libro conserva la posizione e mostra quanto manca alla fine del racconto.</p></article>
+<article hidden><span class="feature-title">Riscontri</span><h2>Dal testo alla fonte</h2><p>Nelle storie in italiano, apri i riscontri disponibili sotto i paragrafi. Le fonti generali riguardano il fascicolo nel suo insieme.</p></article>
+<article hidden><span class="feature-title">Trasparenza</span><h2>Cosa sappiamo davvero?</h2><p>Controlla la data della revisione, lo stato del procedimento e i punti controversi. La scheda distingue i rimandi mirati dal totale delle fonti.</p></article>
+<article hidden><span class="feature-title">Cold Case</span><h2>86 casi senza soluzione</h2><p>Esplora insieme 77 casi irrisolti e 9 cold case. Filtra quelli con uno sviluppo documentato o apri un caso dal widget sulla schermata Home.</p></article>
+<article hidden><span class="feature-title">Indagini</span><h2>Che fine ha fatto D. B. Cooper?</h2><p>Leggi l’ultima notizia presente in archivio e confrontala con le domande ancora aperte. La data indica fino a quando arrivano le informazioni raccolte.</p></article>
+    </div>
+    <div class="film"><button data-screen="40-Prove" aria-label="Prove" aria-pressed="true"><img alt="" src="assets/screenshots/40-Prove.webp" loading="lazy" width="100" height="217"><span>01</span></button>
+<button data-screen="44-Percorso" aria-label="Mappa 3D" aria-pressed="false"><img alt="" src="assets/screenshots/44-Percorso.webp" loading="lazy" width="100" height="217"><span>02</span></button>
+<button data-screen="36-Shadow" aria-label="SHADOW 3.0" aria-pressed="false"><img alt="" src="assets/screenshots/36-Shadow.webp" loading="lazy" width="100" height="217"><span>03</span></button>
+<button data-screen="34-Libro" aria-label="Libro" aria-pressed="false"><img alt="" src="assets/screenshots/34-Libro.webp" loading="lazy" width="100" height="217"><span>04</span></button>
+<button data-screen="35-Fonti" aria-label="Riscontri" aria-pressed="false"><img alt="" src="assets/screenshots/35-Fonti.webp" loading="lazy" width="100" height="217"><span>05</span></button>
+<button data-screen="42-Trasparenza" aria-label="Trasparenza" aria-pressed="false"><img alt="" src="assets/screenshots/42-Trasparenza.webp" loading="lazy" width="100" height="217"><span>06</span></button>
+<button data-screen="41-Cold" aria-label="Cold Case" aria-pressed="false"><img alt="" src="assets/screenshots/41-Cold.webp" loading="lazy" width="100" height="217"><span>07</span></button>
+<button data-screen="45-Indagine" aria-label="Indagini" aria-pressed="false"><img alt="" src="assets/screenshots/45-Indagine.webp" loading="lazy" width="100" height="217"><span>08</span></button>
+    </div>
+    <small>Versione di prova · Schermate in italiano</small>
+  </div>
+ </div>
+ <dialog id="zoom"><form method="dialog"><button aria-label="Chiudi">×</button></form><img alt=""></dialog>
 </div></section>
-<!-- ============ ESPERIENZA ============ -->
 <section class="section wrap" id="esperienza">
-  <div class="sec-head"><span>01 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
+  <div class="sec-head"><span>02 / L'ESPERIENZA</span><span>UN ARCHIVIO, MOLTE PROSPETTIVE</span></div>
   <div class="intro">
     <h2 class="reveal">La complessità<br>messa <em>a fuoco.</em></h2>
     <p class="reveal d1">Dossier riunisce casi, luoghi, persone e periodi in un'interfaccia pensata per orientarsi: ogni fascicolo è un punto di partenza, non una conclusione.</p>
@@ -144,34 +141,44 @@
   </div>
 </section>
 
-<!-- ============ FASCICOLI ============ -->
-<section class="section wrap" id="archivio" style="padding-top:20px">
-  <div class="sec-head"><span>02 / I FASCICOLI</span><span>INDICE COMPLETO</span></div>
-  <div class="intro">
-    <h2 class="reveal">Apri un <em>fascicolo.</em></h2>
-    <p class="reveal d1">Cerca un titolo, un luogo, un anno o una categoria. Apri una scheda per leggere la sintesi e consultare i riferimenti.</p>
+<section class="section method" id="metodo">
+<div class="wrap">
+ <div class="sec-head"><span>03 / IL METODO</span><span>NORJAK &nbsp; / &nbsp; 1971</span></div>
+ <div class="intro"><h2 class="reveal">Come si legge<br><em>una fonte.</em></h2>
+ <p class="reveal">D. B. Cooper è un nome noto. L’identità dietro quel nome è una questione diversa. Segui i tre passaggi per leggere il comunicato dell’FBI sul caso.</p></div>
+ <div class="study reveal">
+  <div class="annotations"><button aria-pressed="true" aria-controls="page0"><span>01</span>Individua la fonte<i aria-hidden="true">↗</i></button>
+ <p >L’ufficio di Seattle pubblica un comunicato il 12 luglio 2016. È il documento da consultare per sapere cosa ha deciso l’FBI.</p><button aria-pressed="false" aria-controls="page1"><span>02</span>Ricostruisci le date<i aria-hidden="true">↗</i></button>
+ <p hidden>Il dirottamento risale al novembre 1971. L’FBI riassegna le risorse l’8 luglio 2016 e lo annuncia quattro giorni dopo.</p><button aria-pressed="false" aria-controls="page2"><span>03</span>Riconosci il limite<i aria-hidden="true">↗</i></button>
+ <p hidden>Alla data del comunicato, le segnalazioni raccolte non avevano permesso di identificare il dirottatore. L’identità resta una domanda aperta nel documento.</p><a href="https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper" rel="noopener noreferrer" target="_blank">Leggi il comunicato FBI <span aria-hidden="true">↗</span></a>
   </div>
-  <div class="explorer-tools reveal">
-    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr-only">Cerca un fascicolo</span><input id="caseSearch" type="search" placeholder="Cerca per titolo, luogo, anno…" autocomplete="off"></label>
-    <div class="chips" id="statusChips" role="group" aria-label="Filtra per stato"></div>
+  <div class="bench">
+   <div class="paper">
+    <div class="folio"><strong>DOSSIER.</strong><span>N° 1971 / DB</span></div>
+    <div class="leaf" id="page0">
+      <small>SCHEDA DEL DOCUMENTO</small>
+      <h3>D. B. Cooper</h3>
+      <dl><dt>Autore</dt><dd>FBI Seattle</dd><dt>Pubblicazione</dt><dd>12.07.2016</dd>
+      <dt>Tipologia</dt><dd>Comunicato</dd></dl>
+      <div class="seal">NORJAK</div>
+    </div>
+    <div hidden class="leaf" id="page1">
+     <small>CRONOLOGIA DELLA FONTE</small>
+     <ol><li><b>11.1971</b>Dirottamento del volo</li>
+     <li><b>08.07.2016</b>Risorse riassegnate</li>
+     <li><b>12.07.2016</b>Annuncio pubblico</li></ol>
+    </div>
+    <div hidden class="leaf" id="page2">
+     <small>DOMANDA APERTA</small>
+     <h3>Chi era<br>D. B. Cooper?</h3>
+     <div class="unknown">? </div>
+     <strong class="uncertain">Identità non accertata</strong>
+    </div>
+    <footer>Appunti di lettura <span>· dossierarchive.eu</span></footer>
+   </div>
   </div>
-  <div class="results" role="status" id="results"></div>
-  <div class="case-grid" id="caseGrid"></div>
-  <p class="empty" id="caseEmpty">Nessun fascicolo corrisponde alla ricerca.</p>
-  <button class="btn more" id="more" aria-controls="caseGrid">Mostra altri fascicoli ↓</button>
-  <noscript><p class="note">Per sfogliare i fascicoli serve JavaScript.</p></noscript>
-  <p class="note">Lo stato indicato è quello del catalogo alla data del controllo editoriale. Per gli sviluppi successivi consulta le fonti originali.</p>
-</section>
-
-<section class="band" aria-label="Il metodo">
-  <div class="wrap">
-    <div class="sec-head"><span>03 / IL METODO</span><span>DOCUMENTARE CON ATTENZIONE</span></div>
-    <p class="q reveal">Prima i fatti.<br><em>Poi le connessioni.</em></p>
-    <div class="foot"><span class="label">Osservare · Contestualizzare · Approfondire</span><span class="stamp">Fatti<br>prima<br>di tutto</span></div>
-  </div>
-</section>
-
-<!-- ============ LABORATORIO ============ -->
+ </div>
+</div></section>
 <section class="wrap uv-lab">
 <div><span class="label">UV / 365 NM</span><h2>Tracce invisibili.</h2><p>Sposta la luce sulla scrivania con il dito o il mouse. Trova le impronte e leggi il messaggio nascosto.</p></div>  <div class="desk" id="desk" role="img" aria-label="Una scrivania investigativa: un fascicolo, un segnaposto numerato, un righello. Muovendo il cursore una torcia a luce ultravioletta rivela impronte e una scritta nascosta.">
     <div class="desk-top"><span>SCRIVANIA / ARCHIVIO N. 001</span><span>RISERVATO</span></div>
@@ -728,80 +735,15 @@
 
 </section>
 
-<div class="tape rev" aria-hidden="true"><div class="tape-run" id="tapeRun2"></div></div>
-
-<!-- ============ BACHECA ============ -->
-<section class="section wrap" id="bacheca">
-  <div class="sec-head"><span>05 / LA BACHECA</span><span>COLLEGARE I PUNTI</span></div>
-  <div class="intro">
-    <h2 class="reveal">Il filo<br><em>rosso.</em></h2>
-    <p class="reveal d1">Nell'app ogni fascicolo ha la sua bacheca: persone, luoghi, prove e date legate da un filo. Qui un assaggio: passa su una foto per evidenziare i collegamenti, tocca per aprire il caso.</p>
-  </div>
-  <div class="board-wrap reveal">
-    <div class="board" id="board" aria-label="Bacheca delle prove con sei fascicoli collegati da fili rossi">
-      <svg class="strings" id="strings" aria-hidden="true"></svg>
-      <div class="board-hint">PASSA SU UNA FOTO · TOCCA PER APRIRE</div>
-    </div>
-  </div>
+<section class="section wrap" id="fonti">
+<div class="sec-head"><span>05 / FONTI E VERIFICA</span><span>GUIDA ALLA LETTURA</span></div>
+<div class="intro"><h2 class="reveal">Da dove arrivano<br><em>i fatti?</em></h2>
+<p class="reveal">Apri un esempio per vedere che cosa puoi verificare, dove trovarlo e quali domande richiedono altre fonti.</p></div>
+<div class="library"><details class="reveal" open><summary><small>01 / Atto pubblico</small><b>National Archives</b><span>John F. Kennedy</span></summary>
+ <div><p>Leggi le conclusioni della commissione della Camera sull’assassinio di Kennedy. Per capire come si arriva a una conclusione, consulta anche le sezioni del rapporto dedicate alle prove.</p><a target="_blank" rel="noopener noreferrer" href="https://www.archives.gov/research/jfk/select-committee-report/summary.html">Consulta la fonte <span aria-hidden="true">↗</span></a></div></details><details class="reveal" ><summary><small>02 / Comunicazione ufficiale</small><b>FBI Seattle</b><span>D. B. Cooper</span></summary>
+ <div><p>Il comunicato documenta la scelta investigativa dell’FBI nel luglio 2016. Controlla la data prima di usarlo per descrivere gli sviluppi successivi.</p><a target="_blank" rel="noopener noreferrer" href="https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper">Consulta la fonte <span aria-hidden="true">↗</span></a></div></details><details class="reveal" ><summary><small>03 / Stampa storica</small><b>Library of Congress</b><span>La Gioconda</span></summary>
+ <div><p>La guida raccoglie articoli sul furto della Gioconda. Confronta la data di ciascun articolo con la cronologia per distinguere le prime ricostruzioni dai fatti emersi in seguito.</p><a target="_blank" rel="noopener noreferrer" href="https://guides.loc.gov/chronicling-america-theft-mona-lisa/introduction">Consulta la fonte <span aria-hidden="true">↗</span></a></div></details></div><aside class="limits reveal"><b>Il significato della data</b><p>La data di revisione indica quando la redazione ha controllato la scheda. Un rimando sotto un paragrafo riguarda quel passaggio. Una fonte generale offre contesto e può lasciare alcuni dettagli senza riscontro.</p></aside>
 </section>
-
-<!-- ============ SCHERMATE ============ -->
-<!-- ============ STILI E ICONE ============ -->
-<section class="section wrap" id="stili">
-  <div class="sec-head"><span>07 / STILI E ICONE</span><span>DOSSIER, A MODO TUO</span></div>
-  <div class="intro">
-    <h2 class="reveal">Tre stili,<br>sei <em>icone.</em></h2>
-    <p class="reveal d1">Prova i tre temi del sito. Nell’app puoi scegliere l’aspetto chiaro, scuro o nero OLED, oppure seguire le impostazioni del dispositivo.</p>
-  </div>
-  <div class="theme-grid" id="themeGrid">
-    <button class="theme-card reveal" data-theme-pick="standard" aria-pressed="true">
-      <div class="theme-prev tp-standard"><div class="tt">DOSSIER</div><div class="tl"></div><div class="row" style="width:88%"></div><div class="row" style="width:62%"></div><div class="row" style="width:76%"></div></div>
-      <div class="theme-body"><span class="label">Predefinito</span><b>Standard</b><span>Il fascicolo classico: carta, inchiostro, rosso cremisi.</span></div>
-    </button>
-    <button class="theme-card reveal d1" data-theme-pick="splatter" aria-pressed="false">
-      <div class="theme-prev tp-splatter"><div class="tt">DOSSIER</div><div class="tl"></div><div class="row" style="width:88%"></div><div class="row" style="width:62%"></div><div class="row" style="width:76%"></div>
-        <svg class="deco" viewBox="0 0 300 190" aria-hidden="true"><g fill="#8e0e19"><path d="M0 0H300V4H0Z"/><rect x="214" y="0" width="7" height="46" rx="3.5"/><circle cx="217.5" cy="50" r="6"/><rect x="262" y="0" width="5" height="26" rx="2.5"/><circle cx="264.5" cy="29" r="4.4"/><rect x="176" y="0" width="5" height="16" rx="2.5"/><circle cx="178.5" cy="19" r="4"/></g><g fill="#8e0e19"><circle cx="250" cy="110" r="22"/><circle cx="236" cy="124" r="10"/><circle cx="268" cy="96" r="9"/><circle cx="214" cy="104" r="4"/><circle cx="286" cy="130" r="3.4"/><circle cx="224" cy="150" r="3"/></g></svg></div>
-      <div class="theme-body"><span class="label">Noir</span><b>Splatter</b><span>Grigio e nero, con rosso sangue misurato: qualche goccia sui bordi, mai sui casi sensibili.</span></div>
-    </button>
-    <button class="theme-card" data-theme-pick="oled" aria-pressed="false">
-      <div class="theme-prev tp-oled"><div class="tt">DOSSIER</div><div class="tl"></div><div class="row" style="width:88%"></div><div class="row" style="width:62%"></div></div>
-      <div class="theme-body"><span class="label">OLED</span><b>Nero assoluto</b><span>Sfondo nero e testo chiaro per la lettura al buio.</span></div>
-    </button>
-  </div>
-  <p class="note" id="themeNote">Lo stile scelto resta salvato in questo browser.</p>
-
-  <div class="icon-row" id="iconRow" role="group" aria-label="Icone dell'app"></div>
-</section>
-
-<!-- ============ FONTI ============ -->
-<section class="section wrap" id="fonti" style="padding-top:20px">
-  <div class="sec-head"><span>08 / FONTI E VERIFICA</span><span>DA DOVE VIENE OGNI DATO</span></div>
-  <div class="intro">
-    <h2 class="reveal">La verità parte<br><em>dalle fonti.</em></h2>
-    <p class="reveal d1">Distingui i riscontri su un singolo passaggio dai riferimenti generali sul caso. La scheda Trasparenza raccoglie fonti, questioni controverse e storico delle revisioni.</p>
-  </div>
-  <div class="sources-grid">
-    <div class="source-list reveal">
-      <article class="source"><span class="n">01</span><div><h3>Wikipedia e Wikidata</h3><p>Le voci enciclopediche aiutano a ricostruire il contesto. I collegamenti negli articoli permettono di risalire ai documenti citati.</p></div><small>CC BY-SA · CC0</small></article>
-      <article class="source"><span class="n">02</span><div><h3>FBI Most Wanted</h3><p>L'elenco dei ricercati dell'FBI, aggiornato dal vivo, con avvisi opzionali.</p></div><small>DOMINIO PUBBLICO</small></article>
-      <article class="source"><span class="n">03</span><div><h3>Eurostat e Police UK</h3><p>Statistiche europee sui reati e mappa dei reati in Inghilterra, Galles e Irlanda del Nord.</p></div><small>OPEN DATA</small></article>
-      <article class="source"><span class="n">04</span><div><h3>Aggiornamenti e controlli</h3><p>Gli sviluppi documentati entrano nel fascicolo con gli aggiornamenti del catalogo. Gli avvisi sono facoltativi.</p></div><small>CONTROLLO MANUALE</small></article>
-    </div>
-    <aside class="card rules reveal d1">
-      <span class="label">Regole di tutela</span>
-      <h3>Rispetto, prima di tutto.</h3>
-      <ul>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Nessuna fotografia di persone per i casi con minorenni o per i fatti recenti.</li>
-        <li><svg viewBox="0 0 24 24"><path d="M12 3l9 4v6c0 5-4 8-9 9-5-1-9-4-9-9V7z"/></svg>Le anteprime web escludono le coordinate dei luoghi.</li>
-        <li><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Fatti, resoconti, dichiarazioni e ipotesi restano distinguibili.</li>
-        <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>Ogni controllo ha una data. Dove un fatto non è verificato, l'app lo dice.</li>
-      </ul>
-      <div class="lg"><span><i style="background:var(--green)"></i>Fatti documentati</span><span><i style="background:#c18c3b"></i>Resoconti</span><span><i style="background:#6793b5"></i>Dichiarazioni</span><span><i style="background:var(--accent)"></i>Ipotesi</span></div>
-    </aside>
-  </div>
-  <p class="note">Dossier organizza e contestualizza informazioni pubbliche, ma non sostituisce le fonti originali né costituisce una certificazione dei fatti.</p>
-</section>
-
 <!-- ============ FINALE ============ -->
 <section class="cta wrap" id="scopri">
   <div class="cta-box reveal">
@@ -824,18 +766,7 @@
   <span>© 2026 Dossier</span>
 </footer>
 
-<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
-  <div class="sheet-head">
-    <button class="sheet-close" type="button" aria-label="Chiudi" id="sheetClose">×</button>
-    <div class="label" id="sheetKicker"></div>
-    <h2 id="sheetTitle"></h2>
-    <div class="sub" id="sheetSub"></div>
-  </div>
-  <div class="sheet-body" id="sheetBody"></div>
-</dialog>
-
-<script src="cases-data.js?v=500"></script>
-<script src="i18n.js?v=500"></script>
-<script src="script.js?v=500"></script>
+<script src="i18n.js?v=501"></script>
+<script src="script.js?v=501"></script>
 </body>
 </html>
