@@ -227,8 +227,6 @@
     "500 fascicoli da 66 paesi. Segui i fatti sulla mappa, consulta i documenti e chiedi a SHADOW di mostrarti le fonti.": "500 case files from 66 countries. Follow events on the map, read the records and ask SHADOW to show you the sources.",
     "Guarda l’app ↓": "See the app ↓",
     "Esplora le schermate di Dossier": "Explore Dossier screens",
-    "Tracce invisibili.": "Invisible traces.",
-    "Sposta la luce sulla scrivania con il dito o il mouse. Trova le impronte e leggi il messaggio nascosto.": "Move the light across the desk with your finger or mouse. Find the prints and read the hidden message.",
     "Irrisolti e cold case": "Unsolved and cold cases",
     "INDICE COMPLETO": "FULL INDEX",
     "Cerca un titolo, un luogo, un anno o una categoria. Apri una scheda per leggere la sintesi e consultare i riferimenti.": "Search by title, location, year or category. Open a file to read the summary and follow its references.",
@@ -327,6 +325,37 @@
   "Il significato della data": "What the date means",
   "La data di revisione indica quando la redazione ha controllato la scheda. Un rimando sotto un paragrafo riguarda quel passaggio. Una fonte generale offre contesto e può lasciare alcuni dettagli senza riscontro.": "The review date tells you when the editorial team checked the entry. A paragraph reference concerns that passage. A general source provides context and may leave individual details unconfirmed."
 });
+  Object.assign(EN,{
+  "ATLANTE INTERATTIVO": "INTERACTIVE ATLAS",
+  "Globo dei paesi in archivio": "Globe of countries in the archive",
+  "Ruota a sinistra": "Rotate left",
+  "Ruota il globo": "Rotate the globe",
+  "Ruota a destra": "Rotate right",
+  "Un mondo di": "A world of",
+  "storie.": "stories.",
+  "Scegli un periodo e un paese per esplorare i 500 casi. Ogni punto sul globo rappresenta un paese.": "Choose a period and a country to explore all 500 cases. Each dot marks one country.",
+  "Tutti gli anni": "All years",
+  "Paese": "Country",
+  "Atlante": "Atlas",
+  "Scegli un reperto per osservarlo da vicino. I sei oggetti appartengono a una scena immaginaria, creata con l’IA a scopo illustrativo.": "Select an exhibit for a closer look. These six objects are part of a fictional scene created with AI for illustration.",
+  "Sei reperti su un pavimento in legno": "Six exhibits on a wooden floor",
+  "DETTAGLIO": "CLOSE-UP",
+  "Esamina": "Examine",
+  "Segni sul metallo": "Marks on metal",
+  "Vista interattiva": "Interactive view",
+  "Un esempio illustrato": "An illustrated example",
+  "Dalla domanda": "From question",
+  "alla fonte.": "to source.",
+  "Nell’app SHADOW ti aiuta a leggere il fascicolo. Apri sempre il documento citato e controlla la data e il contesto della risposta.": "In the app, SHADOW helps you read the file. Open the cited document to check the date and context of the answer.",
+  "Esempio guidato · D. B. Cooper": "Guided example · D. B. Cooper",
+  "Cosa è accertato?": "What is established?",
+  "Cosa resta aperto?": "What remains open?",
+  "FATTO DOCUMENTATO": "DOCUMENTED FACT",
+  "L’8 luglio 2016 l’FBI ha destinato ad altre indagini le risorse assegnate al caso Cooper. Lo ha annunciato quattro giorni dopo.": "On July 8, 2016 the FBI redirected resources from the Cooper case to other investigations. It announced this four days later.",
+  "DOMANDA APERTA": "OPEN QUESTION",
+  "Chi era il dirottatore? Nel comunicato del 2016 l’FBI precisa che le segnalazioni ricevute fino ad allora non avevano consentito di identificarlo con certezza.": "Who was the hijacker? The FBI’s 2016 statement says the tips received up to that point had not led to a definitive identification."
+});
+  EN["Ingrandisci il reperto"]="Enlarge exhibit";
   var lang = 'it', nodes = [], attrs = [];
   var ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
 
