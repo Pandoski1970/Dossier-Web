@@ -356,6 +356,48 @@
   "Chi era il dirottatore? Nel comunicato del 2016 l’FBI precisa che le segnalazioni ricevute fino ad allora non avevano consentito di identificarlo con certezza.": "Who was the hijacker? The FBI’s 2016 statement says the tips received up to that point had not led to a definitive identification."
 });
   EN["Ingrandisci il reperto"]="Enlarge exhibit";
+  Object.assign(EN,{
+  "Modello illustrativo di una pistola": "Illustrative handgun model",
+  "Montata": "Assembled",
+  "Esplosa": "Exploded",
+  "Vista esplosa": "Exploded view",
+  "Riproduci": "Replay",
+  "Raggi X": "X-ray",
+  "Ripristina vista": "Reset view",
+  "Ruota verso sinistra": "Rotate to the left",
+  "Ruota verso destra": "Rotate to the right",
+  "SIMULAZIONE VISIVA": "VISUAL SIMULATION",
+  "Trascina per ruotare, tocca un pezzo per identificarlo.": "Drag to rotate. Tap a part to identify it.",
+  "Linea di confronto": "Comparison line",
+  "Panoramica": "Overview",
+  "Dettaglio": "Detail",
+  "Striature": "Striations",
+  "Sposta la linea per confrontare due porzioni della superficie.": "Move the dividing line to compare two areas of the surface.",
+  "Intera": "Full",
+  "Centro": "Core",
+  "Margine": "Edge",
+  "Impronta digitale": "Fingerprint",
+  "Esplora la forma delle creste e i piccoli spazi tra le linee.": "Explore the ridge patterns and the small spaces between lines.",
+  "Punta": "Toe",
+  "Tallone": "Heel",
+  "Impronta di scarpa": "Shoe print",
+  "Segui il disegno della suola dalla punta al tallone.": "Trace the tread pattern from toe to heel.",
+  "Tutte": "All",
+  "A": "A",
+  "B": "B",
+  "C": "C",
+  "D": "D",
+  "Profilo del DNA": "DNA profile",
+  "Seleziona un colore per isolare una traccia del grafico simulato.": "Select a colour to isolate a trace on the simulated chart.",
+  "Raccolta": "Collection",
+  "Sigillo": "Seal",
+  "Archivio": "Storage",
+  "09.12 · Reperto registrato": "09.12 · Exhibit logged",
+  "09.20 · Busta sigillata": "09.20 · Bag sealed",
+  "11.45 · Consegna registrata": "11.45 · Transfer logged",
+  "Catena di custodia": "Chain of custody",
+  "Il registro segue il reperto dalla raccolta all’archivio.": "The log follows the exhibit from collection to storage."
+});
   var lang = 'it', nodes = [], attrs = [];
   var ATTRS = ['aria-label', 'placeholder', 'alt', 'title'];
 
