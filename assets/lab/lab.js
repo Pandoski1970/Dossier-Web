@@ -51,7 +51,7 @@
   };
   board.appendChild(label);
   localize();captions();
-  let sceneMix=0,closeup=0,subject=-1;
+  let travel=0,focusOpacity=0,sceneMix=0,closeup=0,subject=-1;
   const callout=document.createElement('span');
   callout.className='callout';callout.hidden=true;
   callout.append(document.createElement('i'),document.createElement('b'));board.append(callout);
@@ -92,13 +92,17 @@
     range.style.setProperty('--progress',range.value+'%');
     if(!draw)return;
     const inside=solo?0:Math.max(Number(glass),sceneMix);
-    const marker=draw(k,yaw,pitch,inside,solo,solo?0:closeup,subject);
+    const marker=draw(k,yaw,pitch,inside,solo,solo?0:closeup,subject,travel);
     board.style.setProperty('--beam',inside);
     board.classList.toggle('scanning',inside>.01);
     $('#xray').setAttribute('aria-pressed',String(inside>.5));
+    board.style.setProperty('--focus',marker?focusOpacity:0);
     callout.hidden=!marker || solo || picked>=0;
-    callout.style.opacity=Math.min(1,closeup*3);
+    callout.style.opacity=focusOpacity;
     if(!callout.hidden){
+      board.style.setProperty('--focus-x',marker[0]+'%');
+      board.style.setProperty('--focus-y',marker[1]+'%');
+      callout.style.setProperty('--lock',1.65-.65*focusOpacity);
       callout.style.left=marker[0]+'%';callout.style.top=marker[1]+'%';
       callout.classList.toggle('leftSide',marker[0]>54);
       callout.lastChild.textContent=I18N.t(...names[subject]);
@@ -125,7 +129,19 @@
   const scale=$('#p-gun .scale'), clock=document.createElement('div');
   clock.className='filmClock';clock.hidden=true;
   clock.innerHTML='<span></span><output></output>';scale.after(clock);
+  const slow=document.createElement('button');
+  slow.type='button';slow.className='slowMode';
+  clock.firstChild.after(slow);
+  let speed=1;
+  function speedLabel(){
+    clock.firstChild.textContent=I18N.t('Velocità','Speed');
+    slow.setAttribute('aria-label',I18N.t('Rallentatore','Slow motion'));
+    slow.setAttribute('aria-pressed',String(speed===.5));
+    slow.textContent=speed===1?'1×':I18N.t('0,5×','0.5×');
+  }
+  slow.onclick=()=>{speed=speed===1?.5:1;speedLabel()};
   function movieMode(){
+    speedLabel();
     const visible=Boolean(flight && draw);
     scrub.hidden=clock.hidden=!visible;
     scale.hidden=range.hidden=visible;
@@ -136,7 +152,7 @@
     scrub.value=elapsed;
     scrub.style.setProperty('--progress',Math.min(100,elapsed*100/scrub.max)+'%');
     clock.lastChild.textContent=(elapsed/1000).toFixed(1)+' / '+(scrub.max/1000).toFixed(1)+' s';
-    clock.firstChild.textContent=I18N.t('Animazione','Animation');
+
       const t=elapsed-plan.close;
       const ramp=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
       const fit=ramp(-Math.max(1,plan.close),680);
@@ -145,8 +161,10 @@
       yaw=plan.yaw+(yawHome-.14-plan.yaw)*fit+.31*swing-.63*reveal;
       pitch=plan.pitch+(.055-plan.pitch)*fit+.12*swing+.105*reveal;
       sceneMix=plan.initial*(1-fit)+ramp(620,2100)-ramp(6800,8810);
-      closeup=ramp(1950,2740)-ramp(3260,3910)+ramp(3990,4550)-ramp(5180,5940);
-      subject=t>=1950&&t<=3910?3:t>=3990&&t<=5940?6:-1;
+      travel=ramp(3160,4580);
+      closeup=ramp(1760,2770)-ramp(5130,6110)-.44*Math.sin(Math.PI*travel)**2;
+      focusOpacity=ramp(2310,2750)-ramp(3160,3550)+ramp(4230,4600)-ramp(5200,5630);
+      subject=closeup>0?(travel<.5?3:6):-1;
       range.value=t<0?plan.from*(1-ramp(-plan.close,0)):100*ramp(6060,9540);
       paint();
   }
@@ -175,10 +193,11 @@
     playing=true;movieMode();
     play.classList.add('playing');
     captions();
-    const start=performance.now()-plan.time;
+    let previous=performance.now();
     function tick(now){
       if(!playing)return;
-      const elapsed=plan.time=Math.max(now-start,0);
+      const elapsed=plan.time+=Math.max(0,now-previous)*speed;
+      previous=Math.max(previous,now);
       frameAt(plan,Math.min(elapsed,9540+plan.close));
       if(elapsed<9540+plan.close)animation=requestAnimationFrame(tick);
       else stop();
@@ -267,7 +286,7 @@
   function script(src){
     return new Promise((ok,fail)=>{
       const tag=document.createElement('script');
-      tag.src='assets/lab/'+src+'.js?v=505';tag.onload=ok;tag.onerror=fail;
+      tag.src='assets/lab/'+src+'.js?v=506';tag.onload=ok;tag.onerror=fail;
       document.head.appendChild(tag);
     });
   }

@@ -116,3 +116,11 @@
 .callout:before{bottom:4px}
 .callout b{font-size:clamp(10px,1.3vw,15px)}
 @media(max-width:850px){#p-gun .instruments p{margin:4px 0 10px}#p-gun .instruments small{font-size:9px}#p-gun .instruments h3{font-size:29px}#p-gun .instruments{padding-top:12px}}
+#blueprint:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--focus-x,50%) var(--focus-y,50%),transparent 23%,#02070e88 83%);opacity:var(--focus,0)}
+.callout i:before,.callout i:after{content:'';position:absolute;left:50%;top:50%;border:1px solid #d5faffbc;border-radius:50%;width:24px;height:24px;transform:translate(-50%,-50%) scale(var(--lock))}
+.callout i:after{width:34px;height:34px;border-color:#94eaff99 transparent;transform:translate(-50%,-50%) scale(var(--lock)) rotate(36deg)}
+#p-gun .filmClock{align-items:center;font-size:clamp(10px,2.7vw,12px);gap:10px}
+#p-gun .slowMode{position:relative;flex:0 0 64px;margin-right:auto;min-height:32px;min-width:58px;padding:4px 9px;color:#b9ecff;border-color:#68cde66b;font-size:12px}
+#p-gun .slowMode:after{content:'';position:absolute;inset:-6px 0}
+#p-gun .slowMode[aria-pressed=true]{color:#04121d;background:#91e8fb}
+#p-gun .slowMode:before{content:'▷';margin-right:5px}

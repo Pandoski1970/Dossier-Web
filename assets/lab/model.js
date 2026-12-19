@@ -216,7 +216,7 @@ window.createExhibit = function(canvas) {
       else o.material=base===black?base:(i===3 || base===steel && i===6?silver:amber);
     }));
   }
-  function draw(k,yaw,pitch,xray,isolate=false,closeup=0,subject=-1){
+  function draw(k,yaw,pitch,xray,isolate=false,closeup=0,subject=-1,travel=0){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     if(w!==width||h!==height){
       width=w;height=h;engine.setPixelRatio(Math.min(2,devicePixelRatio));engine.setSize(w,h,false);
@@ -246,8 +246,12 @@ window.createExhibit = function(canvas) {
     }
     const tracked=subject>=0?groups[subject]:null;
     if(tracked&&!isolate){
+      // Glide between the two moving focal points in world space.
+      const start=groups[3], end=groups[6];
+      pin.copy(start.pivot).applyMatrix4(start.g.matrixWorld);
+      pin.lerp(target.copy(end.pivot).applyMatrix4(end.g.matrixWorld),travel);
       target.copy(tracked.pivot).applyMatrix4(tracked.g.matrixWorld);
-      center.lerp(target,.68*closeup);
+      center.lerp(pin,.72*closeup);
     }
     camera.position.copy(center);
     const depth=Math.max(extent.y,extent.x/camera.aspect)*2.34+extent.z*.45;
