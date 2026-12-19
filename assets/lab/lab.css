@@ -76,3 +76,19 @@
 .partLabel{position:absolute;bottom:12px;left:12px;background:#110d0bd9;color:#ffcb98;pointer-events:none;border:1px solid #ffc77955;border-radius:20px;padding:7px 11px;font:11px var(--mono)}
 .pickPart{border:1px solid #ffffff30;color:var(--ink);background:#161619;border-radius:24px;padding:0 10px;height:44px;font:12px var(--mono);cursor:pointer}
 .angle{gap:10px}
+
+/* Studio 3D */
+#p-gun .gun{background:radial-gradient(ellipse at 42% 42%,#353e49,#10161f 72%,#0b0f16)}
+#p-gun .retina{pointer-events:none;position:absolute;inset:5%;border-radius:50%;border:1px dashed #a8c9ea23;aspect-ratio:1;margin:auto;max-height:88%;box-shadow:0 0 0 22px #cadfff03}
+#gun{filter:drop-shadow(0 11px 9px #0009)}
+#inspectPart{position:absolute;right:10px;bottom:10px;background:#efe9dd;color:#161517;padding:10px 14px;border:0;border-radius:20px;font:12px var(--mono);min-height:40px}
+#p-gun .instruments button:disabled,#explode:disabled{opacity:.42;cursor:default}
+#p-gun .scale output{font-variant-numeric:tabular-nums}
+#p-gun .partLabel{bottom:11px;left:10px;line-height:20px}
+#p-gun .commands button:first-child{min-width:98px}
+#explode{appearance:none;-webkit-appearance:none;background:transparent}
+#explode::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(to right,#ed254c var(--progress,100%),#ffffff35 var(--progress,100%))}
+#explode::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fbf6ed;border:4px solid #ed254c;box-shadow:0 0 14px #f62c5655}
+#explode::-moz-range-progress{background:#ed254c;height:5px}
+@media(max-width:850px){#p-gun .studio{max-height:none}#blueprint{aspect-ratio:1.04;max-width:570px}}
+@media(max-width:360px){#p-gun .commands button:first-child{min-width:88px}#inspectPart{padding:9px;font-size:11px}}

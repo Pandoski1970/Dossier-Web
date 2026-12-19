@@ -13,9 +13,9 @@ window.createExhibit = function(canvas) {
   function light(color,power,x,y,z){
     const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);
   }
-  light(0xe4f1ff,3,-4,8,5);light(0x9dcfff,5,4,4,-3);light(0xffcd93,2,6,-3,3);
+  light(0xe4f1ff,3,-4,8,5);light(0x9dcfff,5,4,4,-3);light(0xffcd93,3,6,-3,3);
   scene.add(new T.HemisphereLight(0xc3d7ff,0x443b33,.55));
-  light(0xe1eaff,2.4,-5,2,6);
+  light(0xe1eaff,2.1,-5,1.3,6);
   const metal=document.createElement('canvas');
   metal.width=metal.height=512;
   const brush=metal.getContext('2d');
@@ -29,10 +29,11 @@ window.createExhibit = function(canvas) {
     brush.fillRect(noise()*512,noise()*512,noise()*42,.7);
   }
   const grain=new T.CanvasTexture(metal);grain.wrapS=grain.wrapT=T.RepeatWrapping;
-  grain.repeat.set(.27,.42);
+  grain.repeat.set(.163,.30);grain.offset.set(.47,.52);
   const mat=(color,metalness=.7,roughness=.38)=>new T.MeshStandardMaterial({color,metalness,roughness});
-  const blue=mat(0x8192a5),iron=mat(0x555f69),steel=mat(0x9da4ab,.9,.29),black=mat(0x080a0c,.32,.72),rubber=mat(0x1e1e1e,.16,.71),trim=mat(0xa69d8c);
-  for(const m of [blue,iron,steel,trim]){m.map=grain;m.bumpMap=grain;m.bumpScale=.035}
+  const blue=mat(0x596572),iron=mat(0x434b54),steel=mat(0x9da4ab,.9,.29),black=mat(0x080a0c,.32,.72),rubber=mat(0x292a2c,.16,.71),trim=mat(0x918679);
+  const brass=mat(0xd2a36e,.79,.31);
+  for(const m of [blue,iron,steel,trim]){m.map=grain;m.bumpMap=grain;m.bumpScale=.074}
   const tile=document.createElement('canvas');tile.width=tile.height=256;
   const pen=tile.getContext('2d');
   pen.fillStyle='#111';pen.fillRect(0,0,256,256);
@@ -40,8 +41,8 @@ window.createExhibit = function(canvas) {
     pen.fillStyle='#999';pen.beginPath();pen.moveTo(i,k+8);pen.lineTo(i+8,k);pen.lineTo(i+16,k+8);pen.lineTo(i+8,k+16);pen.fill();
     pen.fillStyle='#fff';pen.beginPath();pen.moveTo(i,k+8);pen.lineTo(i+8,k);pen.lineTo(i+16,k+8);pen.fill();
   }
-  const check=new T.CanvasTexture(tile);check.wrapS=check.wrapT=T.RepeatWrapping;check.repeat.set(.85,.85);
-  const stipple=mat(0x42413f,.23,.61);stipple.bumpMap=check;stipple.bumpScale=.046;stipple.map=check;
+  const check=new T.CanvasTexture(tile);check.wrapS=check.wrapT=T.RepeatWrapping;check.repeat.set(1.48,1.48);
+  const stipple=mat(0x5d5851,.23,.61);stipple.bumpMap=check;stipple.bumpScale=.046;stipple.map=check;
   const groups=[];
   function part(x,y,z,angle=0){
     const g=new T.Group();model.add(g);groups.push({g,to:new V(x,y,z),angle});return g;
@@ -65,94 +66,153 @@ window.createExhibit = function(canvas) {
   function tube(g,points,r,m,segments=40){
     return attach(g,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new V(...p))),segments,r,10,false),m);
   }
-  const body=part(0,-.28,0);
-  plate(body,[[-2.52,.68],[2.25,.68],[2.17,.41],[1.94,.34],[.51,.34],[.38,.22],[-.87,.22],[-1.02,-.08],[-1.46,-1.92],[-1.39,-2.14],[-2.93,-2.14],[-2.27,.03],[-2.34,.26],[-2.72,.38],[-2.84,.53]],.67,iron,0,.055);
-  tube(body,[[-1.28,-.48,0],[-.75,-.53,0],[.13,-.53,0],[.39,-.41,0],[.46,.34,0]],.077,iron);
-  for(const z of [-.035,.035])tube(body,[[-1.28,-.48,z],[-.75,-.53,z],[.13,-.53,z],[.39,-.41,z],[.46,.34,z]],.068,iron);
-  const slide=part(-1.28,1.82,0);
-  plate(slide,[[-2.44,.78],[2.7,.78],[2.8,.89],[2.8,1.41],[2.61,1.58],[-2.37,1.58],[-2.52,1.4],[-2.52,.92]],.72,blue,0,.055);
-  block(slide,.1,1.59,0,4.92,.045,.53,iron);
-  block(slide,-2.17,1.69,0,.32,.135,.43,iron);
-  block(slide,2.4,1.675,0,.16,.11,.14,iron);
-  for(const side of [1,-1]){
-    for(let n=0;n<11;n++){
-      const bar=block(slide,-2.25+n*.082,1.16,.421*side,.036,.59,.009,iron,.006);
-      bar.rotation.z=-.2;
-    }
-    block(slide,.16,.867,.418*side,4.96,.018,.006,iron,.002);
-    block(slide,.19,1.352,.42*side,1,.35,.015,black);
-    block(slide,.19,1.37,.439*side,.94,.285,.014,trim);
-    block(slide,.19,1.29,.447*side,.92,.012,.007,iron,.002);
-    for(let n=0;n<4;n++) block(slide,2.03+n*.11,1.23,.42*side,.046,.4,.01,iron,.006).rotation.z=-.25;
-    for(const [x,y,r] of [[-2.27,.48,.076],[-1.41,.4,.09],[-.95,.49,.06]])cyl(body,x,y,.367*side,r,.08,steel,'z');
-    block(body,-1.62,.52,.414*side,.66,.095,.07,blue);
-    block(body,1.43,.506,.36*side,1.23,.05,.024,black);
+  // Sculpted contours and engraved surfaces of an imaginary museum prop.
+  function contour(group,path,depth,material,z=0,bevel=.02){
+    const shape=new T.Shape();
+    for(const [op,...values] of path)shape[op](...values);
+    return attach(group,new T.ExtrudeGeometry(shape,{curveSegments:12,depth,bevelThickness:bevel,bevelSize:bevel,bevelSegments:5}),material,0,0,z-depth/2);
   }
-  cyl(slide,2.84,1.24,0,.264,.05,black);
-  const shaft=part(1.68,.78,.09);
-  cyl(shaft,1.21,1.24,0,.214,3.36,steel);
-  block(shaft,-.34,1.24,0,.78,.42,.49,trim);
-  cyl(shaft,2.9,1.24,0,.169,.02,black);
-  const spring=part(1.45,.49,.15);
-  cyl(spring,1.25,.89,0,.061,2.71,iron);
+  const M="moveTo",L="lineTo",Q="quadraticCurveTo",C="bezierCurveTo";
+  function stud(g,x,y,z,r,side){
+    cyl(g,x,y,z,r,.026,black,'z');
+    cyl(g,x,y,z+side*.014,r*.82,.026,steel,'z');
+    cyl(g,x,y,z+side*.029,r*.64,.009,iron,'z');
+    block(g,x,y,z+side*.037,r*.94,.016,.005,black,.002).rotation.z=.62;
+  }
+  const body=part(0,-.29,0);
+  contour(body,[[M,-2.61,.69],[L,2.38,.69],[L,2.34,.4],[Q,2.31,.29,2.16,.29],[L,.72,.29],[Q,.47,.29,.45,.14],[L,.38,.09],[L,-.83,.09],[Q,-1.02,.08,-1.06,-.31],[L,-1.51,-1.9],[Q,-1.53,-2.02,-1.41,-2.13],[L,-2.96,-2.13],[Q,-2.89,-1.31,-2.53,-.42],[C,-2.24,.19,-2.48,.29,-2.91,.37],[Q,-3.04,.49,-3,.58],[Q,-2.75,.52,-2.61,.69]],.65,iron,0,.052);
+  contour(body,[[M,-1.2,-.55],[Q,-.87,-.46,-.56,-.52],[L,.06,-.55],[Q,.41,-.55,.39,-.27],[L,.34,.21],[L,.57,.26],[L,.53,-.38],[Q,.53,-.73,.11,-.72],[L,-.85,-.68],[Q,-1.05,-.65,-1.31,-.85]],.29,iron,0,.032);
+  for(const side of [1,-1]){
+    plate(body,[[-2.62,-1.92],[-2.02,-.16],[-1.41,-.16],[-1.85,-1.92]],.012,black,.384*side,.014);
+    plate(body,[[-2.44,-1.78],[-1.96,-.26],[-1.54,-.26],[-1.95,-1.78]],.012,iron,.404*side,.01);
+    for(const [x,y] of [[-1.74,-.31],[-2.16,-1.71]])stud(body,x,y,.421*side,.108,side);
+  }
+  const slide=part(-1.06,1.93,0);
+  contour(slide,[[M,-2.38,.79],[L,2.59,.79],[Q,2.83,.79,2.83,1.03],[L,2.83,1.38],[Q,2.78,1.57,2.46,1.59],[L,-2.37,1.59],[Q,-2.58,1.55,-2.58,1.33],[L,-2.58,.95],[Q,-2.54,.8,-2.38,.79]],.67,blue,0,.076);
+  block(slide,.08,1.62,0,4.84,.046,.44,iron);
+  plate(slide,[[-2.4,1.62],[-2.38,1.8],[-2.24,1.83],[-1.95,1.65]],.5,iron,0,.018);
+  block(slide,2.43,1.688,0,.19,.108,.15,iron);
+  cyl(slide,2.45,1.704,0,.032,.17,brass,'z');
+  for(const side of [1,-1]){
+    const Z=side*.418;
+    plate(slide,[[-2.46,1.46],[2.65,1.46],[2.46,1.57],[-2.36,1.57]],.012,iron,Z,.006);
+    block(slide,.09,.868,Z,5.04,.036,.014,iron,.006);
+    block(slide,.68,.97,Z,2.29,.018,.018,steel,.003);
+    for(let n=0;n<16;n++){
+      const x=-2.38+n*.069;
+      block(slide,x,1.18,Z,.035,.532,.016,black,.005).rotation.z=-.26;
+      block(slide,x+.024,1.18,Z,.009,.532,.019,blue,.002).rotation.z=-.26;
+    }
+    for(let n=0;n<6;n++)block(slide,1.86+n*.104,1.16,Z,.037,.471,.009,iron,.01).rotation.z=-.26;
+    plate(slide,[[-.27,1.14],[.68,1.14],[.76,1.51],[-.27,1.51]],.022,black,Z,.01);
+    plate(slide,[[-.23,1.18],[.65,1.18],[.71,1.51],[-.23,1.51]],.026,trim,Z+side*.014,.012);
+    block(slide,.23,1.257,side*.463,.87,.014,.006,iron,.002);
+    for(const [x,y,r] of [[-2.31,.473,.078],[-1.43,.41,.09],[-.91,.39,.065],[-1.17,.23,.053]])stud(body,x,y,.374*side,r,side);
+    plate(body,[[-2.15,.42],[-2.07,.59],[-1.59,.61],[-1.53,.5],[-1.63,.43]],.079,blue,.409*side,.021);
+    for(let i=0;i<8;i++)block(body,-2.04+.052*i,.526,side*.475,.018,.08,.008,iron,.005).rotation.z=-.22;
+    plate(body,[[-.42,.51],[.19,.51],[.34,.61],[-.42,.61]],.056,blue,.4*side,.019);
+    stud(body,-.45,.54,side*.41,.115,side);
+    block(body,1.43,.535,side*.382,1.69,.062,.015,black,.004);
+    for(let k=0;k<4;k++)block(body,1.43+k*.233,.335,side*.338,.09,.089,.056,black,.006);
+    for(let k=0;k<12;k++)block(body,-1.159-k*.026,-.75-.095*k,side*.227,.044,.024,.19,rubber,.006);
+  }
+  cyl(slide,2.866,1.247,0,.268,.086,iron);
+  cyl(slide,2.91,1.247,0,.226,.018,steel);
+  cyl(slide,2.923,1.247,0,.179,.018,black);
+  const shaft=part(1.69,.832,.04);
+  cyl(shaft,1.21,1.24,0,.211,3.349,steel);
+  block(shaft,-.34,1.24,0,.78,.42,.49,trim,.04);
+  for(let k=0;k<3;k++)cyl(shaft,.127+.079*k,1.24,0,.22,.036,iron);
+  cyl(shaft,2.89,1.24,0,.157,.021,black);
+  const spring=part(1.61,.36,.19);
+  cyl(spring,1.25,.89,0,.052,2.71,iron);
   const spiral=Array.from({length:400},(_,n)=>[.03+n*.0063,.89+.107*Math.sin(n*.32),.107*Math.cos(n*.32)]);
   tube(spring,spiral,.023,steel,480);
-  cyl(spring,2.57,.89,0,.134,.09,trim);
-  const trigger=part(3.21,-1.45,.24);
-  tube(trigger,[[-.56,.31,0],[-.54,-.04,0],[-.39,-.29,0],[-.22,-.37,0]],.092,blue);
-  const back=part(-1.15,.42,.27);
-  plate(back,[[-2.56,.55],[-2.78,1.14],[-2.97,1.26],[-2.83,1.4],[-2.58,1.17],[-2.42,.84]],.25,trim);
-  const mag=part(.21,-2.16,0);
+  for(const x of [-.045,2.57])cyl(spring,x,.89,0,.147,.101,trim);
+  const trigger=part(3.54,-1.32,.24);
+  contour(trigger,[[M,-.69,.25],[L,-.4,.25],[Q,-.56,-.15,-.21,-.37],[Q,-.46,-.41,-.6,-.19],[Q,-.7,.01,-.69,.25]],.194,blue);
+  const back=part(-1.06,.51,.28);
+  contour(back,[[M,-2.54,.59],[Q,-2.74,1.11,-2.99,1.14],[L,-2.9,1.33],[Q,-2.43,1.22,-2.42,.84]],.25,trim);
+  const mag=part(.69,-2.56,0);
   plate(mag,[[-2.64,-2.16],[-2.07,-.21],[-1.24,-.21],[-1.8,-2.16]],.49,blue);
-  for(let n=0;n<5;n++)cyl(mag,-1.66-n*.092,-.44-n*.31,.284,.056,.014,black,'z');
-  block(mag,-2.18,-2.24,0,1.49,.104,.75,iron,.032);
-  for(const side of [1,-1]){
-    const panel=part(side===1?3.21:-3.24,-.56,side*1.16);
-    plate(panel,[[-2.78,-2.03],[-2.2,-.01],[-2.06,.1],[-1.21,.1],[-1.13,-.07],[-1.61,-2.03]],.122,rubber,.446*side,.054);
-    plate(panel,[[-2.65,-1.91],[-2.12,-.07],[-1.26,-.07],[-1.71,-1.91]],.012,stipple,.571*side,.014);
-    for(const [x,y] of [[-1.74,-.31],[-2.16,-1.71]]){
-      cyl(panel,x,y,.598*side,.122,.025,black,'z');
-      cyl(panel,x,y,.618*side,.087,.028,trim,'z');
-      block(panel,x,y,.639*side,.13,.025,.009,black,.002).rotation.z=.62;
-    }
+  for(let side of [-1,1]){
+    for(let n=0;n<5;n++)cyl(mag,-1.66-n*.092,-.44-n*.31,.284*side,.056,.014,black,'z');
+    for(let x of [-2.27,-1.73])block(mag,x,-1.23,.275*side,.035,1.67,.022,iron,.008).rotation.z=-.297;
   }
-  const bounds=new T.Box3(),center=new V(),extent=new V();
-  let width=0,height=0;
-  function draw(k,yaw,pitch,xray){
+  block(mag,-2.18,-2.24,0,1.49,.104,.75,iron,.043);
+  for(const side of [1,-1]){
+    const panel=part(side===1?3.52:-3.94,-.82,side*1.03);
+    contour(panel,[[M,-2.78,-1.99],[Q,-2.72,-1.5,-2.2,-.07],[Q,-2.13,.14,-1.96,.14],[L,-1.36,.14],[Q,-1.19,.08,-1.23,-.15],[L,-1.64,-1.99],[Q,-1.67,-2.05,-1.79,-2.05],[L,-2.7,-2.05]],.122,rubber,.446*side,.062);
+    plate(panel,[[-2.64,-1.92],[-2.12,-.07],[-1.32,-.07],[-1.75,-1.92]],.012,stipple,.575*side,.022);
+    plate(panel,[[-2.65,-1.95],[-2.1,-.01],[-1.28,-.01],[-1.72,-1.95]],.018,iron,.322*side,.012);
+    for(let n=0;n<6;n++)block(panel,-1.76-n*.072,-.35-n*.255,.299*side,.49,.079,.014,black,.012);
+    for(const [x,y] of [[-1.74,-.31],[-2.16,-1.71]])stud(panel,x,y,.609*side,.122,side);
+    cyl(panel,-1.935,-.965,.603*side,.22,.03,black,'z');
+    cyl(panel,-1.935,-.965,.625*side,.185,.022,trim,'z');
+    cyl(panel,-1.935,-.965,.64*side,.151,.02,iron,'z');
+    for(let n=0;n<3;n++)block(panel,-2.003+n*.065,-.966,.657*side,.021,.131,.013,brass,.005).rotation.z=-.3;
+  }
+  // Cache local bounds once. Keep the framing stable while the camera turns.
+  const box=new T.Box3(),center=new V(),extent=new V(),scratch=new T.Box3();
+  const phases=[[0,.94],[0,.76],[.18,.87],[.31,.98],[.2,.96],[.13,.77],[.01,.76],[.04,.84],[.06,.86]];
+  const accents=[0,-.045,.038,.045,.18,-.21,.04,.13,-.14];
+  const shell=mat(0x84b2cc,.18,.23);
+  shell.transparent=true;shell.opacity=.22;shell.depthWrite=false;
+  const highlight=mat(0xd0a974,.67,.29);
+  highlight.emissive.set(0x503017);
+  const ray = new T.Raycaster();
+  let selected=-1,previous, width=0,height=0;
+  groups.forEach(item=>{
+    item.bounds=new T.Box3().setFromObject(item.g);
+    item.pivot=item.bounds.getCenter(new V());
+    item.g.traverse(o=>{if(o.isMesh)o.userData.original=o.material});
+  });
+  function tint(xray,isolate){
+    const token=selected+':'+xray+':'+isolate;
+    if(previous===token)return;
+    previous=token;
+    groups.forEach(({g},i)=>g.traverse(o=>{
+      if(!o.isMesh)return;
+      const base=o.userData.original;
+      o.material=!isolate && i===selected && base!==black?highlight:xray&&[0,1,7,8].includes(i)?shell:base;
+    }));
+  }
+  function draw(k,yaw,pitch,xray,isolate=false){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     if(w!==width||h!==height){
       width=w;height=h;engine.setPixelRatio(Math.min(2,devicePixelRatio));engine.setSize(w,h,false);
       camera.aspect=w/h;camera.updateProjectionMatrix();
     }
-    groups.forEach(({g,to})=>g.position.copy(to).multiplyScalar(k));
-    for(const m of [blue,iron,rubber,stipple]) {
-      m.transparent=xray;m.opacity=xray?.32:1;m.depthWrite=!xray;
+    tint(xray&&!isolate,isolate);
+    groups.forEach(({g,to,pivot},i)=>{
+      const [a,b]=phases[i];
+      const u=Math.min(1,Math.max(0,(k-a)/(b-a)));
+      const f=u*u*(3-2*u);
+      const arc=Math.sin(f*Math.PI);
+      g.rotation.set(0,arc*accents[i],accents[i]*f);
+      g.position.copy(pivot).applyQuaternion(g.quaternion).negate().add(pivot).addScaledVector(to,f);
+      g.position.z+=arc*accents[i]*2;
+    });
+    model.rotation.set(pitch,yaw,-.035,'YXZ');
+    model.updateMatrixWorld(true);
+    box.makeEmpty();
+    groups.forEach(({bounds,g})=>box.union(scratch.copy(bounds).applyMatrix4(g.matrixWorld)));
+    box.getCenter(center);box.getSize(extent);
+    groups.forEach(({g},i)=>g.visible=!isolate||selected<0||selected===i);
+    if(isolate&&selected>=0){
+      const item=groups[selected];
+      scratch.copy(item.bounds).applyMatrix4(item.g.matrixWorld);
+      scratch.getCenter(center);scratch.getSize(extent);
     }
-    model.rotation.set(pitch,yaw+.14*Math.sin(k*Math.PI),-.035,'YXZ');
-    bounds.setFromObject(model);bounds.getCenter(center);bounds.getSize(extent);
     camera.position.copy(center);
-    camera.position.z+=Math.max(extent.y,extent.x/camera.aspect)*2.38+extent.z*.48;
+    const depth=Math.max(extent.y,extent.x/camera.aspect)*2.34+extent.z*.45;
+    camera.position.z+=depth;
     engine.render(scene,camera);
   }
-  const ray = new T.Raycaster();
-  let selected = -1;
-  draw.select = (index) => {
-    if(selected>=0) groups[selected].g.traverse(obj=>{
-      if(!obj.isMesh)return;
-      obj.material.dispose();
-      obj.material=obj.userData.base;
-    });
-    selected=index;
-    if(index>=0) groups[index].g.traverse(obj=>{
-      if(!obj.isMesh)return;
-      obj.userData.base=obj.material;
-      obj.material=obj.material.clone();
-      obj.material.emissive.set(0x86391a);
-    });
-  };
-  draw.pick = (x,y) => {
+  draw.select=index=>{selected=index};
+  draw.pick=(x,y)=>{
     ray.setFromCamera({x,y},camera);
-    const hit=ray.intersectObject(model,true)[0];
+    const hit=ray.intersectObject(model,true).find(h=>h.object.parent.visible);
     const index=hit?groups.findIndex(item=>item.g===hit.object.parent):-1;
     return index===selected?-1:index;
   };

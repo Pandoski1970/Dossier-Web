@@ -1,6 +1,5 @@
 (() => {
   const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas=$('#gun'), board=$('#blueprint'), range=$('#explode'), play=$('#playModel');
   let draw, yaw=-.46, pitch=.28, glass=false, animation, drag, touched=false;
   const label=document.createElement('output');
@@ -18,67 +17,160 @@
     picker.value=String(picked);
     label.textContent=picked>=0?I18N.t(...names[picked]):'';
   }
+  const inspect=document.createElement('button');
+  inspect.id='inspectPart';
+  inspect.hidden=true;
+  board.appendChild(inspect);
+  let solo=false, flight=null, gestureFrame, playing=false;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const homeYaw=-.46,homePitch=.28;
+  function captions(){
+    play.textContent=playing?I18N.t('Pausa','Pause'):flight?I18N.t('Riprendi','Resume'):motion.matches?
+      (range.valueAsNumber>=50?I18N.t('Chiudi','Close'):I18N.t('Apri','Open')):I18N.t('Riproduci','Replay');
+    inspect.textContent=solo?I18N.t('Torna al modello','Full model'):I18N.t('Isola pezzo','Isolate part');
+    inspect.hidden=picked<0;
+    label.hidden=picked<0;
+    range.disabled=solo;
+    $('#xray').disabled=solo;
+    board.classList.toggle('solo',solo);
+  }
   function choose(index){
     picked=index;
+    if(index<0)solo=false;
     if(draw)draw.select(index);
     picker.value=String(index);
-    label.hidden=index<0;
     label.textContent=index>=0?I18N.t(...names[index]):'';
-    paint();
+    captions();paint();
   }
-  picker.onchange=()=>choose(Number(picker.value));
+  picker.onchange=()=>{interact();choose(Number(picker.value))};
+  inspect.onclick=()=>{
+    interact();
+    solo=!solo;
+    if(!motion.matches)canvas.animate([{opacity:.3,transform:'scale(.89)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'});
+    captions();paint();
+  };
   board.appendChild(label);
-  localize();
+  localize();captions();
   function paint(){
     const k=range.valueAsNumber/100;
-    $('#percentage').textContent=range.value+'%';
+    $('#percentage').textContent=Math.round(range.valueAsNumber)+'%';
     board.style.setProperty('--amount', k);
-    if(draw)draw(k,yaw,pitch,glass);
+    range.style.setProperty('--progress',range.value+'%');
+    if(draw)draw(k,yaw,pitch,glass,solo);
   }
-  function stop(){
-    cancelAnimationFrame(animation);
+  function stop(keep=false){
+    cancelAnimationFrame(animation);cancelAnimationFrame(gestureFrame);
+    playing=false;
+    if(!keep)flight=null;
     play.classList.remove('playing');
-    play.textContent=I18N.t('Riproduci','Replay');
+    captions();
   }
+  function interact(){touched=true;stop()}
+  const ease=t=>t*t*(3-2*t);
   function replay(){
-    if(play.classList.contains('playing')){stop();return}
-    if(reduce){range.value=range.valueAsNumber>50?0:100;paint();return}
-    play.classList.add('playing');
-    play.textContent=I18N.t('Pausa','Pause');
-    const start=performance.now(),from=range.valueAsNumber;
-    function tick(now){
-      const f=Math.min(1,(now-start)/2700);
-      const x=f<.38?from*(1+Math.cos(Math.PI*f/.38))/2:50*(1-Math.cos(Math.PI*(f-.38)/.62));
-      range.value=Math.round(x);paint();
-      if(f<1)animation=requestAnimationFrame(tick);else stop();
+    touched=true;
+    if(playing){stop(true);return}
+    cancelAnimationFrame(gestureFrame);
+    if(picked>=0)choose(-1);
+    if(motion.matches){
+      range.value=range.valueAsNumber>=50?0:100;
+      stop();paint();return;
     }
-    tick(start);
+    if(!flight){
+      const from=range.valueAsNumber;
+      flight={time:0,from,yaw,pitch,close:from*16};
+    }
+    const plan=flight;
+    playing=true;
+    play.classList.add('playing');
+    captions();
+    const start=performance.now()-plan.time;
+    function tick(now){
+      if(!playing)return;
+      const elapsed=plan.time=Math.max(now-start,0);
+      const closing=plan.close ? Math.min(1,elapsed/plan.close) : 1;
+      const opening=Math.max(0,Math.min(1,(elapsed-plan.close-480)/3400));
+      const sweep=Math.sin(Math.PI*opening);
+      yaw=plan.yaw-.22*Math.sin(Math.PI*closing)+.25*sweep;
+      pitch=plan.pitch+.085*sweep;
+      range.value=closing<1?plan.from*(1-ease(closing)):100*(opening-.11*Math.sin(2*Math.PI*opening));
+      paint();
+      if(opening<1)animation=requestAnimationFrame(tick);
+      else stop();
+    }
+    tick(performance.now());
   }
-  range.oninput=()=>{touched=true;stop();paint()};
-  play.onclick=()=>{touched=true;replay()};
-  $('#xray').onclick=e=>{choose(-1);glass=!glass;e.currentTarget.setAttribute('aria-pressed',String(glass));paint()};
-  $('#recenter').onclick=()=>{stop();choose(-1);yaw=-.46;pitch=.28;glass=false;$('#xray').setAttribute('aria-pressed','false');paint()};
-  all('.angle button').forEach((btn,n)=>btn.onclick=()=>{yaw+=(n?1:-1)*.34;paint()});
-  canvas.onpointerdown=e=>{
-    touched=true;stop();canvas.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,yaw,pitch};
-  };
-  canvas.onpointermove=e=>{
-    if(!drag)return;
-    yaw=drag.yaw+(e.clientX-drag.x)*4/canvas.clientWidth;
-    pitch=Math.max(-1,Math.min(1,drag.pitch+(e.clientY-drag.y)*3/canvas.clientHeight));
+  board.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&solo){interact();solo=false;captions();paint();inspect.focus()}
+  });
+  range.step='0.1';
+  range.oninput=()=>{interact();paint()};
+  range.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();interact();
+    range.value=range.valueAsNumber+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1);
     paint();
   };
+  play.onclick=replay;
+  $('#xray').onclick=e=>{
+    interact();glass=!glass;
+    e.currentTarget.setAttribute('aria-pressed',String(glass));choose(-1);
+  };
+  function turnTo(y,p,duration=410){
+    cancelAnimationFrame(gestureFrame);
+    const start=performance.now(),a=yaw,b=pitch;
+    function turn(now){
+      const f=motion.matches?1:Math.min(1,Math.max(0,(now-start)/duration));
+      yaw=a+(y-a)*ease(f);pitch=b+(p-b)*ease(f);
+      paint();
+      if(f<1)gestureFrame=requestAnimationFrame(turn);
+    }
+    turn(start);
+  }
+  $('#recenter').onclick=()=>{
+    interact();glass=false;$('#xray').setAttribute('aria-pressed','false');
+    choose(-1);turnTo(yaw+Math.atan2(Math.sin(homeYaw-yaw),Math.cos(homeYaw-yaw)),homePitch);
+  };
+  all('.angle button').forEach((btn,n)=>btn.onclick=()=>{interact();turnTo(yaw+(n?1:-1)*.52,pitch)});
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary)return;
+    interact();canvas.setPointerCapture(e.pointerId);
+    drag={x:e.clientX,y:e.clientY,yaw,pitch,last:performance.now(),velocity:0,moved:false};
+  };
+  canvas.onpointermove=e=>{
+    if(!drag||!e.isPrimary)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    if(!drag.moved && Math.hypot(dx,dy)<5)return;
+    drag.moved=true;
+    const next=drag.yaw+dx*4/canvas.clientWidth,now=performance.now();
+    drag.velocity=.6*drag.velocity+.4*(next-yaw)/Math.max(5,now-drag.last);
+    drag.last=now;yaw=next;
+    pitch=Math.max(-1.12,Math.min(1.12,drag.pitch+dy*2.7/canvas.clientHeight));
+    cancelAnimationFrame(gestureFrame);gestureFrame=requestAnimationFrame(paint);
+  };
   canvas.onpointercancel=()=>drag=null;
+
   canvas.onpointerup=e=>{
-    if(drag && draw && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) {
+    if(!drag||!e.isPrimary)return;
+    if(!drag.moved&&draw){
       const r=canvas.getBoundingClientRect();
       choose(draw.pick(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height));
+    }else if(!motion.matches&&performance.now()-drag.last<65){
+      const a=yaw,carry=Math.max(-.55,Math.min(.55,drag.velocity*96)),start=performance.now();
+      cancelAnimationFrame(gestureFrame);
+      function coast(now){
+        const t=Math.min(1,Math.max(0,(now-start)/390));
+        yaw=a+carry*(1-(1-t)**3);paint();
+        if(t<1)gestureFrame=requestAnimationFrame(coast);
+      }
+      gestureFrame=requestAnimationFrame(coast);
     }
     drag=null;
   };
+  motion.addEventListener('change',()=>stop());
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(true)});
   function fallback(){
-    label.hidden=true;draw=null;canvas.hidden=true;$('.still').hidden=false;
+    draw=null;solo=false;picked=-1;stop();canvas.hidden=true;$('.still').hidden=false;
     for(const s of ['.angle','#recenter','#xray'])$(s).hidden=true;
     $('#p-gun p').textContent=I18N.t('Confronta le due viste con il cursore.','Compare the two views with the slider.');
   }
@@ -88,7 +180,7 @@
   function script(src){
     return new Promise((ok,fail)=>{
       const tag=document.createElement('script');
-      tag.src='assets/lab/'+src+'.js';tag.onload=ok;tag.onerror=fail;
+      tag.src='assets/lab/'+src+'.js?v=504';tag.onload=ok;tag.onerror=fail;
       document.head.appendChild(tag);
     });
   }
@@ -104,10 +196,10 @@
     new IntersectionObserver(([e],watch)=>{
       if(!e.isIntersecting)return;
       watch.disconnect();
-      if(!reduce&&!touched&&draw)replay();
+      if(!motion.matches&&!touched&&draw){range.value=0;paint();replay()}
     },{threshold:.48}).observe(board);
   },{rootMargin:'500px'}).observe(board);
-  new MutationObserver(()=>{if($('#p-gun').hidden)stop();else paint()}).observe($('#p-gun'),{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>{if($('#p-gun').hidden)stop(true);else paint()}).observe($('#p-gun'),{attributes:true,attributeFilter:['hidden']});
   function choices(id,action){
     const options=all('#'+id+' button');
     options.forEach((b,k)=>b.onclick=()=>{

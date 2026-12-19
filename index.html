@@ -22,12 +22,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=503">
+  <link rel="stylesheet" href="styles.css?v=504">
   <script>document.documentElement.classList.remove('no-js');</script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"Dossier – True Crime","operatingSystem":"iOS, iPadOS","applicationCategory":"BookApplication","description":"Archivio di casi di cronaca nera con cronologie, mappe, connessioni e fonti pubbliche.","inLanguage":["it","en"]}
   </script>
-<link rel="stylesheet" href="assets/lab/lab.css?v=503">
+<link rel="stylesheet" href="assets/lab/lab.css?v=504">
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
@@ -63,8 +63,12 @@
   </div>
 
   <a class="devices" href="#schermate" aria-label="Esplora le schermate di Dossier">
-    <img src="assets/screenshots/39-UV.webp" alt="" width="660" height="1435">
-    <img src="assets/screenshots/44-Percorso.webp" alt="" width="660" height="1435" fetchpriority="high">
+    <span class="handset violet" aria-hidden="true">
+      <span class="rim"><span class="glass"><img src="assets/screenshots/39-UV.webp" alt="" width="660" height="1435"><i></i></span></span>
+    </span>
+    <span class="handset city" aria-hidden="true">
+      <span class="rim"><span class="glass"><img src="assets/screenshots/44-Percorso.webp" alt="" width="660" height="1435" fetchpriority="high"><i></i></span></span>
+    </span>
   </a>
 </section>
 
@@ -211,7 +215,7 @@
       <span class="viewer-nav"><button type="button" id="evPrev" aria-label="Reperto precedente">←</button><button type="button" id="evNext" aria-label="Reperto successivo">→</button></span>
     </div>
     <div class="panel exhibit-panel" id="p-gun" role="tabpanel" aria-labelledby="t-gun" >
-     <div class="studio gun"><div id="blueprint"><div class="still"><img src="assets/lab/prop0.webp" alt=""><img src="assets/lab/prop1.webp" alt=""></div>
+     <div class="studio gun"><div id="blueprint"><div class="retina" aria-hidden="true"></div><div class="still"><img src="assets/lab/prop0.webp?v=504" alt=""><img src="assets/lab/prop1.webp?v=504" alt=""></div>
 <canvas id="gun" aria-label="Modello illustrativo di una pistola"></canvas></div></div>
      <div class="instruments">
       <small>SIMULAZIONE VISIVA</small>
@@ -330,6 +334,6 @@
 <script src="i18n.js?v=503"></script>
 <script src="atlas.js?v=503"></script>
 <script src="script.js?v=503"></script>
-<script src="assets/lab/lab.js?v=503"></script>
+<script src="assets/lab/lab.js?v=504"></script>
 </body>
 </html>

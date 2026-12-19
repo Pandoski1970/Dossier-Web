@@ -260,20 +260,14 @@ em{font-style:italic}
 
 /* Edizione 500 */
 [hidden]{display:none!important}
-.devices{display:block;width:100%;max-width:530px;aspect-ratio:.96;position:relative;isolation:isolate;margin:auto}
-.devices:before{content:"";position:absolute;inset:-15%;background:radial-gradient(ellipse at 32% 40%,#7137bd55,transparent 58%),radial-gradient(ellipse at 68% 66%,#84294655,transparent 50%);z-index:-1}
-.devices img,.preview img{display:block;width:100%;height:auto;border-radius:14% / 6.5%;border:5px solid #222228;box-shadow:0 0 0 1px #9998,0 0 0 3px #35343b,0 34px 60px #000b}
-.devices img{width:44%;position:absolute;left:6%;top:1%;transform:rotate(-9deg);transition:transform .5s}
-.devices img+img{left:49%;top:10%;transform:rotate(8deg)}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.devices:hover img{transform:translateY(-8px) rotate(-5deg)}.devices:hover img+img{transform:translateY(-15px) rotate(4deg)}}
+.preview img{display:block;width:100%;height:auto;border-radius:14% / 6.5%;border:5px solid #222228;box-shadow:0 0 0 1px #9998,0 0 0 3px #35343b,0 34px 60px #000b}
 @media(max-width:1020px){.devices{max-width:420px}.hero{padding-bottom:68px}.hero-foot{margin-top:28px}}
 @media(max-width:700px){
  .hero{padding-top:32px;gap:36px}.hero-kicker{margin:25px 0 10px}.hero-actions{gap:16px}.hero-foot{display:none}
- .devices{max-width:340px}.devices:before{inset:-6%}
+ .devices{max-width:340px}
 }
 .preview{background:transparent;padding:0;border:0;border-radius:14% / 6.5%}
 main{overflow-x:clip}
-.devices:before{inset:-10%}
 @media(min-width:701px) and (max-width:1020px){
  .site-header{padding:0 24px}
  .menu-toggle{display:block}
@@ -379,7 +373,6 @@ main{overflow-x:clip}
 @media(prefers-reduced-motion:no-preference){
  .hero-copy>*{animation:appear .72s both cubic-bezier(.18,.75,.22,1)}
  .hero-copy h1{animation-delay:.09s}.hero-lead{animation-delay:.16s}.hero-actions{animation-delay:.23s}
- .devices{animation:appear 1s .14s both}
  .reveal{transition:opacity .68s,transform .74s cubic-bezier(.2,.8,.2,1)}
  .reticle{animation:orbit 85s linear infinite}
  .annotations p,.leaf,.library details[open]>div,#zoom[open]{animation:appear .42s both}
@@ -504,3 +497,37 @@ main{overflow-x:clip}
 .close-detail{position:absolute;top:10px;right:10px;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;background:#101014db;color:white;font-size:24px;z-index:2}
 @media(min-width:1200px){.eras{gap:7px}.eras button{font-size:11px;padding:11px 10px}}
 @media(max-width:540px){.macro{width:66px;height:44px}.focus-strip{gap:7px}}
+
+/* Apertura · cornici proporzionali ai display originali */
+.devices{display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:.96;max-width:530px;margin:auto;perspective:1150px}
+.devices:before{content:"";position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(ellipse 42% 55% at 32% 45%,#623faa54,transparent),radial-gradient(ellipse 41% 50% at 68% 60%,#ac26412e,transparent);mask-image:radial-gradient(ellipse,black 30%,transparent 71%)}
+.handset{display:block;position:absolute;aspect-ratio:1/2.09;width:46%;border-radius:16% / 7.65%;transform-style:preserve-3d;transform:rotateZ(var(--roll)) rotateY(var(--yaw)) rotateX(3deg);filter:drop-shadow(0 20px 20px #000b);transition:transform .68s cubic-bezier(.15,.77,.25,1)}
+.violet{top:0;left:6.5%;--roll:-9deg;--yaw:13deg;--tint:#b8a4df}
+.city{right:6.5%;top:9%;--roll:8deg;--yaw:-12deg;--tint:#c3d8ef}
+.rim,.glass{display:block;position:absolute;overflow:hidden}
+.rim{inset:0;border-radius:inherit;background:linear-gradient(112deg,#9d999e,#47444d 7%,#cccbd0 19%,#46444c 37%,#18181d 56%,#817d81 80%,#aba8ac 95%,#2d2930);box-shadow:inset 0 0 0 1px #e6e2eb55,0 1px 0 1px #1a191e,0 4px 2px #0008}
+.rim:before{content:"";position:absolute;inset:1% 2%;border-radius:15% / 7.2%;background:#050508;box-shadow:0 0 2px 1px #000b}
+.glass{inset:2% 4.1%;border-radius:14% / 6.7%;background:#09090b}
+.glass img{width:100%;height:100%;display:block;object-fit:cover}
+.glass i{position:absolute;z-index:2;top:1.55%;left:34%;width:32%;height:4.15%;background:#030305;border-radius:99px;box-shadow:0 0 0 .5px #ffffff18}
+.glass i:before{position:absolute;content:"";height:54%;aspect-ratio:1;right:6.4%;top:23%;border-radius:50%;background:radial-gradient(at 62% 34%,#595083,#101323 30%,#060814 62%,#242331)}
+.handset:before,.handset:after{content:"";position:absolute;top:21%;height:6%;width:2.6%;left:-1.1%;background:linear-gradient(90deg,#16151b,#a4a0ad 52%,#393640);box-shadow:0 0 1px #eee6;border-radius:4px}
+.handset:after{top:29%;height:6%}
+.city:before{left:auto;right:-1.1%;height:10%;top:25%}.city:after{display:none}
+.glass:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff15,transparent 32%,#fff0 55%,#fff1 64%,#fff0 74%);background-size:230% 100%;background-position:82% center;pointer-events:none}
+.violet .glass:before{content:"";position:absolute;top:45%;left:18%;height:.65%;width:64%;border-radius:50%;background:linear-gradient(90deg,transparent,#d8bbff,white,#d8bbff,transparent);box-shadow:0 0 12px 3px #ab75ff9e;mix-blend-mode:screen;opacity:0}
+@media(min-width:701px) and (max-width:1020px){.devices{max-width:400px}}
+@media(max-width:700px){.devices{max-width:370px;aspect-ratio:1.01}.handset{width:45%}.violet{left:7%;--roll:-8deg}.city{right:7%;top:7%;--roll:7deg}}
+@media(prefers-reduced-motion:no-preference){
+ .handset{animation:unveil .95s .06s cubic-bezier(.18,.75,.22,1) backwards}
+ .city{animation-delay:.21s}
+ .glass:after{animation:glassLight 2s .48s backwards}
+ .violet .glass:before{animation:uvSweep 3.8s 1.1s 2 ease-in-out}
+ @keyframes unveil{from{opacity:0;transform:translateY(28px) rotateZ(0) rotateY(0)}}
+ @keyframes glassLight{from{background-position:0 50%}}
+ @keyframes uvSweep{0%,100%{opacity:0;top:31%}18%,60%{opacity:.68}82%{opacity:0;top:55%}}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .devices:hover .handset{transform:translateY(-7px) rotateZ(calc(var(--roll)*.7)) rotateY(calc(var(--yaw)*.38))}
+ .devices:hover .city{transform:translateY(-14px) rotateZ(5deg) rotateY(-5deg)}
+}
