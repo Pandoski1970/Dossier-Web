@@ -51,51 +51,136 @@
   };
   board.appendChild(label);
   localize();captions();
+  let sceneMix=0,closeup=0,subject=-1;
+  const callout=document.createElement('span');
+  callout.className='callout';callout.hidden=true;
+  callout.append(document.createElement('i'),document.createElement('b'));board.append(callout);
+  const rail=document.createElement('div');
+  rail.className='chapters';
+  const views=[['Esterno','Exterior'],['Interno','Inside'],['Esplosa','Exploded']];
+  const chapters=views.map((view,i)=>{
+    const button=document.createElement('button');
+    button.onclick=()=>chapter(i);rail.append(button);return button;
+  });
+  function chapterLanguage(){chapters.forEach((b,i)=>b.textContent=I18N.t(...views[i]))}
+  chapterLanguage();
+  $('#p-gun .scale').before(rail);
+  function chapter(n){
+    stop();touched=true;
+    const initial=Math.max(Number(glass),sceneMix), k=range.valueAsNumber;
+    const start=performance.now(),a=yaw,b=pitch;
+    const dest=n===1?-.13:homeYaw;
+    const delta=Math.atan2(Math.sin(dest-a),Math.cos(dest-a));
+    glass=false;solo=false;subject=-1;closeup=0;sceneMix=initial;choose(-1);
+    function slide(now){
+      const f=motion.matches?1:Math.min(1,Math.max(0,(now-start)/1350));
+      const u=ease(f);
+      yaw=a+delta*u;pitch=b+((n===1?.06:homePitch)-b)*u;
+      sceneMix=initial+((n===1?1:0)-initial)*u;
+      range.value=k+((n===2?100:0)-k)*u;
+      if(f===1){glass=n===1;sceneMix=0}
+      paint();
+      if(f<1)gestureFrame=requestAnimationFrame(slide);
+    }
+    slide(start);
+  }
+
   function paint(){
     const k=range.valueAsNumber/100;
     $('#percentage').textContent=Math.round(range.valueAsNumber)+'%';
     board.style.setProperty('--amount', k);
     range.style.setProperty('--progress',range.value+'%');
-    if(draw)draw(k,yaw,pitch,glass,solo);
+    if(!draw)return;
+    const inside=solo?0:Math.max(Number(glass),sceneMix);
+    const marker=draw(k,yaw,pitch,inside,solo,solo?0:closeup,subject);
+    board.style.setProperty('--beam',inside);
+    board.classList.toggle('scanning',inside>.01);
+    $('#xray').setAttribute('aria-pressed',String(inside>.5));
+    callout.hidden=!marker || solo || picked>=0;
+    callout.style.opacity=Math.min(1,closeup*3);
+    if(!callout.hidden){
+      callout.style.left=marker[0]+'%';callout.style.top=marker[1]+'%';
+      callout.classList.toggle('leftSide',marker[0]>54);
+      callout.lastChild.textContent=I18N.t(...names[subject]);
+    }
+    chapters.forEach((b,n)=>b.setAttribute('aria-pressed',String((k>.02?2:inside>.5?1:0)===n)));
   }
   function stop(keep=false){
     cancelAnimationFrame(animation);cancelAnimationFrame(gestureFrame);
     playing=false;
     if(!keep)flight=null;
+    movieMode();
     play.classList.remove('playing');
     captions();
   }
-  function interact(){touched=true;stop()}
+  function interact(){
+    touched=true;stop();
+    glass=glass||sceneMix>.5;
+    sceneMix=0;closeup=0;subject=-1;
+  }
   const ease=t=>t*t*(3-2*t);
+  const scrub=document.createElement('input');
+  scrub.type='range';scrub.step='10';scrub.min='0';scrub.id='movieTime';
+  range.after(scrub);scrub.hidden=true;
+  const scale=$('#p-gun .scale'), clock=document.createElement('div');
+  clock.className='filmClock';clock.hidden=true;
+  clock.innerHTML='<span></span><output></output>';scale.after(clock);
+  function movieMode(){
+    const visible=Boolean(flight && draw);
+    scrub.hidden=clock.hidden=!visible;
+    scale.hidden=range.hidden=visible;
+    scrub.setAttribute('aria-label',I18N.t('Tempo animazione','Animation time'));
+  }
+  function frameAt(plan,elapsed){
+    scrub.max=plan.close+9540;
+    scrub.value=elapsed;
+    scrub.style.setProperty('--progress',Math.min(100,elapsed*100/scrub.max)+'%');
+    clock.lastChild.textContent=(elapsed/1000).toFixed(1)+' / '+(scrub.max/1000).toFixed(1)+' s';
+    clock.firstChild.textContent=I18N.t('Animazione','Animation');
+      const t=elapsed-plan.close;
+      const ramp=(a,b)=>ease(Math.max(0,Math.min(1,(t-a)/(b-a))));
+      const fit=ramp(-Math.max(1,plan.close),680);
+      const yawHome=plan.yaw+Math.atan2(Math.sin(-plan.yaw),Math.cos(-plan.yaw));
+      const swing=ramp(1750,5100), reveal=ramp(6100,9100);
+      yaw=plan.yaw+(yawHome-.14-plan.yaw)*fit+.31*swing-.63*reveal;
+      pitch=plan.pitch+(.055-plan.pitch)*fit+.12*swing+.105*reveal;
+      sceneMix=plan.initial*(1-fit)+ramp(620,2100)-ramp(6800,8810);
+      closeup=ramp(1950,2740)-ramp(3260,3910)+ramp(3990,4550)-ramp(5180,5940);
+      subject=t>=1950&&t<=3910?3:t>=3990&&t<=5940?6:-1;
+      range.value=t<0?plan.from*(1-ramp(-plan.close,0)):100*ramp(6060,9540);
+      paint();
+  }
+  scrub.oninput=()=>{
+    if(!flight)return;
+    stop(true);flight.time=scrub.valueAsNumber;
+    frameAt(flight,flight.time);
+    if(flight.time>=Number(scrub.max))stop();
+  };
   function replay(){
     touched=true;
     if(playing){stop(true);return}
     cancelAnimationFrame(gestureFrame);
     if(picked>=0)choose(-1);
-    if(motion.matches){
+    if(motion.matches||!draw){
+      sceneMix=0;glass=false;closeup=0;subject=-1;
       range.value=range.valueAsNumber>=50?0:100;
       stop();paint();return;
     }
     if(!flight){
       const from=range.valueAsNumber;
-      flight={time:0,from,yaw,pitch,close:from*16};
+      flight={time:0,from,yaw,pitch,close:from*15,initial:Math.max(Number(glass),sceneMix)};
+      glass=false;
     }
     const plan=flight;
-    playing=true;
+    playing=true;movieMode();
     play.classList.add('playing');
     captions();
     const start=performance.now()-plan.time;
     function tick(now){
       if(!playing)return;
       const elapsed=plan.time=Math.max(now-start,0);
-      const closing=plan.close ? Math.min(1,elapsed/plan.close) : 1;
-      const opening=Math.max(0,Math.min(1,(elapsed-plan.close-480)/3400));
-      const sweep=Math.sin(Math.PI*opening);
-      yaw=plan.yaw-.22*Math.sin(Math.PI*closing)+.25*sweep;
-      pitch=plan.pitch+.085*sweep;
-      range.value=closing<1?plan.from*(1-ease(closing)):100*(opening-.11*Math.sin(2*Math.PI*opening));
-      paint();
-      if(opening<1)animation=requestAnimationFrame(tick);
+      frameAt(plan,Math.min(elapsed,9540+plan.close));
+      if(elapsed<9540+plan.close)animation=requestAnimationFrame(tick);
       else stop();
     }
     tick(performance.now());
@@ -104,7 +189,7 @@
     if(e.key==='Escape'&&solo){interact();solo=false;captions();paint();inspect.focus()}
   });
   range.step='0.1';
-  range.oninput=()=>{interact();paint()};
+  range.oninput=()=>{interact();glass=false;paint()};
   range.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
     e.preventDefault();interact();
@@ -113,8 +198,8 @@
   };
   play.onclick=replay;
   $('#xray').onclick=e=>{
-    interact();glass=!glass;
-    e.currentTarget.setAttribute('aria-pressed',String(glass));choose(-1);
+    if(range.valueAsNumber<1){chapter(glass||sceneMix>.5?0:1);return}
+    interact();glass=!glass;choose(-1);
   };
   function turnTo(y,p,duration=410){
     cancelAnimationFrame(gestureFrame);
@@ -134,13 +219,14 @@
   all('.angle button').forEach((btn,n)=>btn.onclick=()=>{interact();turnTo(yaw+(n?1:-1)*.52,pitch)});
   canvas.onpointerdown=e=>{
     if(!e.isPrimary)return;
-    interact();canvas.setPointerCapture(e.pointerId);
+    touched=true;stop(true);canvas.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,yaw,pitch,last:performance.now(),velocity:0,moved:false};
   };
   canvas.onpointermove=e=>{
     if(!drag||!e.isPrimary)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     if(!drag.moved && Math.hypot(dx,dy)<5)return;
+    if(!drag.moved)interact();
     drag.moved=true;
     const next=drag.yaw+dx*4/canvas.clientWidth,now=performance.now();
     drag.velocity=.6*drag.velocity+.4*(next-yaw)/Math.max(5,now-drag.last);
@@ -154,7 +240,8 @@
     if(!drag||!e.isPrimary)return;
     if(!drag.moved&&draw){
       const r=canvas.getBoundingClientRect();
-      choose(draw.pick(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height));
+      const hit=draw.pick(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height);
+      interact();choose(hit);
     }else if(!motion.matches&&performance.now()-drag.last<65){
       const a=yaw,carry=Math.max(-.55,Math.min(.55,drag.velocity*96)),start=performance.now();
       cancelAnimationFrame(gestureFrame);
@@ -167,20 +254,20 @@
     }
     drag=null;
   };
-  motion.addEventListener('change',()=>stop());
+  motion.addEventListener('change',()=>{interact();paint()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(true)});
   function fallback(){
-    draw=null;solo=false;picked=-1;stop();canvas.hidden=true;$('.still').hidden=false;
-    for(const s of ['.angle','#recenter','#xray'])$(s).hidden=true;
+    draw=null;solo=false;picked=-1;stop();callout.hidden=true;canvas.hidden=true;$('.still').hidden=false;
+    for(const s of ['.chapters','.angle','#recenter','#xray'])$(s).hidden=true;
     $('#p-gun p').textContent=I18N.t('Confronta le due viste con il cursore.','Compare the two views with the slider.');
   }
   canvas.addEventListener('webglcontextlost',fallback);
-  document.addEventListener('dossier:lang',()=>{stop();localize();if(canvas.hidden)fallback()});
+  document.addEventListener('dossier:lang',()=>{stop(true);localize();chapterLanguage();if(canvas.hidden)fallback();else paint()});
   new ResizeObserver(paint).observe(board);
   function script(src){
     return new Promise((ok,fail)=>{
       const tag=document.createElement('script');
-      tag.src='assets/lab/'+src+'.js?v=504';tag.onload=ok;tag.onerror=fail;
+      tag.src='assets/lab/'+src+'.js?v=505';tag.onload=ok;tag.onerror=fail;
       document.head.appendChild(tag);
     });
   }
@@ -199,6 +286,9 @@
       if(!motion.matches&&!touched&&draw){range.value=0;paint();replay()}
     },{threshold:.48}).observe(board);
   },{rootMargin:'500px'}).observe(board);
+  new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting&&playing)stop(true);
+  }).observe($('#p-gun'));
   new MutationObserver(()=>{if($('#p-gun').hidden)stop(true);else paint()}).observe($('#p-gun'),{attributes:true,attributeFilter:['hidden']});
   function choices(id,action){
     const options=all('#'+id+' button');

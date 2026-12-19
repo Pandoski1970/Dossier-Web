@@ -156,8 +156,43 @@ window.createExhibit = function(canvas) {
   const box=new T.Box3(),center=new V(),extent=new V(),scratch=new T.Box3();
   const phases=[[0,.94],[0,.76],[.18,.87],[.31,.98],[.2,.96],[.13,.77],[.01,.76],[.04,.84],[.06,.86]];
   const accents=[0,-.045,.038,.045,.18,-.21,.04,.13,-.14];
-  const shell=mat(0x84b2cc,.18,.23);
-  shell.transparent=true;shell.opacity=.22;shell.depthWrite=false;
+  // Glass pass over the existing prop, controlled by a travelling light plane.
+  const scan={value:0};
+  const shell=mat(0x688195,.64,.34);
+  shell.transparent=true;shell.depthWrite=false;
+  shell.onBeforeCompile=program=>{
+    program.uniforms.uScan=scan;
+    program.vertexShader='varying vec3 vSurface;\n'+program.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\n vSurface=(modelMatrix*vec4(transformed,1.)).xyz;');
+    program.fragmentShader='uniform float uScan; varying vec3 vSurface;\n'+program.fragmentShader.replace('#include <opaque_fragment>',`
+      float edge = pow(1.0-abs(dot(normal,normalize(vViewPosition))),2.1);
+      float pos = vSurface.x + vSurface.y*.25;
+      float plane = mix(-6.,6.,uScan);
+      float transition = 1.-smoothstep(plane-.44,plane+.44,pos);
+      float beam = exp(-24.*abs(pos-plane)) * step(.005,uScan)*(1.-step(.995,uScan));
+      vec2 grid = abs(fract(vSurface.xy*3.0)-.5);
+      float line = 1.-smoothstep(.0,.018,min(grid.x,grid.y));
+      vec3 tint = vec3(.035,.38,.55);
+      outgoingLight = mix(outgoingLight,vec3(.012,.065,.10)+outgoingLight*.34+tint*(2.2*edge+.09*line),transition);
+      outgoingLight += vec3(.12,.95,1.)*beam*3.;
+      diffuseColor.a = mix(1.,clamp(.115+edge*.79+.036*line,.1,.91),transition);
+      diffuseColor.a=max(diffuseColor.a,beam);
+      #include <opaque_fragment>
+    `);
+  };
+  const amber=mat(0xe2924b,.72,.3), silver=mat(0xb7d6e0,.82,.22);
+  amber.emissive.set(0x572308);
+  const target=new V(),pin=new V();
+  const overlays=new Map();
+  function glassFor(base){
+    if(!overlays.has(base)){
+      const copy=base.clone();
+      copy.transparent=true;copy.depthWrite=false;
+      copy.onBeforeCompile=shell.onBeforeCompile;
+      overlays.set(base,copy);
+    }
+    return overlays.get(base);
+  }
   const highlight=mat(0xd0a974,.67,.29);
   highlight.emissive.set(0x503017);
   const ray = new T.Raycaster();
@@ -174,16 +209,21 @@ window.createExhibit = function(canvas) {
     groups.forEach(({g},i)=>g.traverse(o=>{
       if(!o.isMesh)return;
       const base=o.userData.original;
-      o.material=!isolate && i===selected && base!==black?highlight:xray&&[0,1,7,8].includes(i)?shell:base;
+      const outside=[0,1,7,8].includes(i);
+      if(!isolate && i===selected && base!==black)o.material=highlight;
+      else if(!xray)o.material=base;
+      else if(outside)o.material=glassFor(base);
+      else o.material=base===black?base:(i===3 || base===steel && i===6?silver:amber);
     }));
   }
-  function draw(k,yaw,pitch,xray,isolate=false){
+  function draw(k,yaw,pitch,xray,isolate=false,closeup=0,subject=-1){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
     if(w!==width||h!==height){
       width=w;height=h;engine.setPixelRatio(Math.min(2,devicePixelRatio));engine.setSize(w,h,false);
       camera.aspect=w/h;camera.updateProjectionMatrix();
     }
-    tint(xray&&!isolate,isolate);
+    scan.value=isolate?0:xray;
+    tint(xray>0&&!isolate,isolate);
     groups.forEach(({g,to,pivot},i)=>{
       const [a,b]=phases[i];
       const u=Math.min(1,Math.max(0,(k-a)/(b-a)));
@@ -204,15 +244,24 @@ window.createExhibit = function(canvas) {
       scratch.copy(item.bounds).applyMatrix4(item.g.matrixWorld);
       scratch.getCenter(center);scratch.getSize(extent);
     }
+    const tracked=subject>=0?groups[subject]:null;
+    if(tracked&&!isolate){
+      target.copy(tracked.pivot).applyMatrix4(tracked.g.matrixWorld);
+      center.lerp(target,.68*closeup);
+    }
     camera.position.copy(center);
     const depth=Math.max(extent.y,extent.x/camera.aspect)*2.34+extent.z*.45;
-    camera.position.z+=depth;
+    camera.position.z+=depth/(1+closeup*.75);
     engine.render(scene,camera);
+    if(tracked&&!isolate){
+      pin.copy(target).project(camera);
+      return [(pin.x+1)*50,(1-pin.y)*50];
+    }
   }
   draw.select=index=>{selected=index};
   draw.pick=(x,y)=>{
     ray.setFromCamera({x,y},camera);
-    const hit=ray.intersectObject(model,true).find(h=>h.object.parent.visible);
+    const hit=ray.intersectObject(model,true).find(h=>h.object.parent.visible && (scan.value<.9 || !h.object.material.transparent));
     const index=hit?groups.findIndex(item=>item.g===hit.object.parent):-1;
     return index===selected?-1:index;
   };
